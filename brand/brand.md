@@ -67,6 +67,16 @@ Never recolour or stretch the logo. Logo intro 3 s or less (lessons); end card 2
 - Lead with the problem; be honest about limits.
 - Narration: TTS draft for internal review; the lesson owner records the final voice-over.
 
+## Recording set-up (same on all three Macs)
+
+See `runbook/PSense-Academy-Plan.md` Appendix C.3 for the full list. In short:
+
+- PSense SCD 1.2.84 from the same DMG. **TO DECIDE:** record its SHA-256 here.
+- **TO DECIDE:** the AI preset in Settings ▸ AI Models. Choose a preset whose models are installed, or pull the default preset's models, so no fallback notices appear on screen.
+- Default conversation layout, window at 1920×1080; switch to the classic layout only when a lesson needs the full canvas, and say so.
+- Not signed in to Cerebra; local `demo` org, so *Sandbox as* personas show.
+- A separate macOS user for recording; no personal names, paths, tokens or account emails on screen.
+
 ## Formats
 
 | | Lessons | Quick Bytes (YouTube Shorts) |

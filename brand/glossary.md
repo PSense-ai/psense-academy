@@ -21,7 +21,13 @@ One word for each thing, used the same way in every lesson. The rule is: **use t
 | **Replay live** | re-run a captured message for real, after a confirmation | — | seed |
 | **Dead-letter queue (DLQ)** | where messages that still fail are parked | — | seed |
 | **Error code** | the code on every runtime error, with the failed node and a fix hint | — | seed |
-| **Servers tab** | where the local services are started, stopped and their logs read | — | seed |
+| **Servers tab** | where the local services are started, stopped and their logs read. It names them *Config API*, *AI flow builder*, *AI hub service* and *Workflow API* | "SLM", "PCF" on screen | seed |
+| **Server Logs** | the bottom-panel tab with the running flows' output (the shipped guides call it "Terminal") | "Terminal" | seed |
+| **Shell** | a terminal tab opened in the project folder | — | seed |
+| **Conversation layout / classic layout** | the default layout, with the assistant docked on the right; View ▸ *Use classic layout* switches back | — | seed |
+| **Assistant** | the right-hand AI column, with the scopes *Flow*, *App* and *DevOps* (also called the AI panel in the guides) | — | to settle |
+| **Start from a Template** | the Welcome-page entry to the 10 sample flows that ship with the app | "sample gallery" | seed |
+| **Sandbox as** | the persona switch in My Tasks (Requester, Manager, Ops), shown in the local `demo` org | — | seed |
 | **Workflow API** | the service behind tickets, My Tasks, approvals and SLAs; started from the Servers tab | — | seed |
 | **Ticket** | a piece of human work a flow creates | "case" | seed |
 | **Ticket type / ticket label** | the identifier (`CLIENT_SIGNOFF`) and the name people use (*Client signoff*) | — | seed |
