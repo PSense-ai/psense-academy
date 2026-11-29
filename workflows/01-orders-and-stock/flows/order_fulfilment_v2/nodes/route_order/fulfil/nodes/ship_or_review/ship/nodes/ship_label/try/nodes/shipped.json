@@ -1,0 +1,49 @@
+{
+  "id": "216f6727-260a-5547-a2e1-d2d63c11bca4",
+  "node_name": "shipped",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "shipped",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "fulfilled"
+          },
+          {
+            "target": "stock_taken",
+            "const": true
+          },
+          {
+            "target": "label",
+            "compute": {
+              "op": "expr",
+              "expr": "record.get('result') or record"
+            }
+          },
+          {
+            "target": "ticket_id",
+            "const": ""
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "[]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "shipped"
+}

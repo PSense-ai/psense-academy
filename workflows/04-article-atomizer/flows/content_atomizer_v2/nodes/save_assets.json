@@ -1,0 +1,70 @@
+{
+  "id": "95cf0d46-c427-5831-a814-35e5c3f5e09f",
+  "node_name": "save_assets",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": true,
+      "return_inserted_documents": true,
+      "return_updated_document": true,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "content_assets"
+    },
+    "operation": {
+      "operation_type": "UPDATE_ONE",
+      "operation_name": "save_assets",
+      "data": {
+        "filter": {
+          "content_id": "${header.doc.content_id}"
+        },
+        "update": {
+          "$set": {
+            "status": "${input.status}",
+            "summary": "${input.summary}",
+            "newsletter_blurb": "${input.newsletter_blurb}",
+            "newsletter_blurb_words": "${input.newsletter_blurb_words}",
+            "blurb_rewritten": "${input.blurb_rewritten}",
+            "first_blurb_words": "${input.first_blurb_words}",
+            "quote_cards": "${input.quote_cards}",
+            "quotes_not_verified": "${input.quotes_not_verified}",
+            "sections": "${input.sections}",
+            "section_count": "${input.section_count}",
+            "title": "${header.doc.title}",
+            "url": "${header.doc.url}",
+            "sections_cut": "${header.doc.sections_cut}",
+            "flow": "content_atomizer_v2"
+          }
+        }
+      }
+    }
+  },
+  "label": "save_assets"
+}

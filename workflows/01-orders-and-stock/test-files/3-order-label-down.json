@@ -1,0 +1,20 @@
+{
+  "order_id": "ORD-2003",
+  "customer": {
+    "name": "Imran Sheikh",
+    "email": "imran@quillstone.example"
+  },
+  "ship_to": {
+    "city": "Testville",
+    "postcode": "00000",
+    "country": "US"
+  },
+  "currency": "USD",
+  "items": [
+    {
+      "sku": "MUG-BLUE",
+      "qty": 1,
+      "unit_price": 12.5
+    }
+  ]
+}

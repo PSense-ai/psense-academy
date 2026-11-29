@@ -1,0 +1,52 @@
+{
+  "id": "36095f79-5934-5a8c-aa68-db4dd8e04e0d",
+  "node_name": "read_ledger",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "order_ledger"
+    },
+    "operation": {
+      "operation_type": "FIND_ONE",
+      "operation_name": "read_ledger",
+      "data": {
+        "filter": {
+          "order_id": "${header.order.order_id}"
+        }
+      }
+    }
+  },
+  "label": "read_ledger"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "91891739-7fce-568d-97d7-c08ce2bc2438",
+  "node_name": "slack_text",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "slack_text",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "text",
+            "source": "text"
+          }
+        ]
+      }
+    }
+  },
+  "label": "slack_text"
+}

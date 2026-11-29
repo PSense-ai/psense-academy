@@ -1,0 +1,4 @@
+{
+  "path_name": "repeat",
+  "condition": "result.status == 'duplicate_order'"
+}

@@ -1,0 +1,88 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "order_in",
+      "connection_name": "start_marker_to_order_in",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "order_in",
+      "to_node": "shape_order",
+      "connection_name": "order_in_to_shape_order",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "shape_order",
+      "to_node": "check_stock",
+      "connection_name": "shape_order_to_check_stock",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "check_stock",
+      "to_node": "join_stock",
+      "connection_name": "check_stock_to_join_stock",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "join_stock",
+      "to_node": "check_lines",
+      "connection_name": "join_stock_to_check_lines",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "check_lines",
+      "to_node": "assess",
+      "connection_name": "check_lines_to_assess",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "assess",
+      "to_node": "decide",
+      "connection_name": "assess_to_decide",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "decide",
+      "to_node": "plan_order",
+      "connection_name": "decide_to_plan_order",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "plan_order",
+      "to_node": "remember_order",
+      "connection_name": "plan_order_to_remember_order",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "remember_order",
+      "to_node": "route_order",
+      "connection_name": "remember_order_to_route_order",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_order",
+      "to_node": "settle",
+      "connection_name": "route_order_to_settle",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "settle",
+      "to_node": "save_ledger",
+      "connection_name": "settle_to_save_ledger",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_ledger",
+      "to_node": "reply",
+      "connection_name": "save_ledger_to_reply",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply",
+      "to_node": "end_marker",
+      "connection_name": "reply_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "23ffa1cc-b21a-5d25-b4f0-8788615e0cf9",
+  "node_name": "pick_path",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "pick_path",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "chosen",
+            "compute": {
+              "op": "expr",
+              "expr": "record['missing']['data']['proto_data'] if 'missing' in record else record['audit']['data']['proto_data'] if 'audit' in record else record['post']['data']['proto_data']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "pick_path"
+}

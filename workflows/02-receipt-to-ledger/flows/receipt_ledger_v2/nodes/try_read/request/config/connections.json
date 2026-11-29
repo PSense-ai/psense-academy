@@ -1,0 +1,10 @@
+{
+  "connections": [
+    {
+      "from_node": "try_read",
+      "to_node": "end_marker",
+      "connection_name": "try_read_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "cdf0224f-91ca-5a33-b8a6-684179eadd8f",
+  "node_name": "write_ledger",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": true,
+      "return_inserted_documents": true,
+      "return_updated_document": true,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "order_ledger"
+    },
+    "operation": {
+      "operation_type": "UPDATE_ONE",
+      "operation_name": "write_ledger",
+      "data": {
+        "filter": {
+          "order_id": "${header.order.order_id}"
+        },
+        "update": {
+          "$set": {
+            "status": "${input.result.status}",
+            "stock_taken": "${input.result.stock_taken}",
+            "label": "${input.result.label}",
+            "ticket_id": "${input.result.ticket_id}",
+            "problems": "${input.result.problems}",
+            "customer_name": "${header.order.customer_name}",
+            "customer_email": "${header.order.customer_email}",
+            "ship_to": "${header.order.ship_to}",
+            "currency": "${header.order.currency}",
+            "lines": "${header.order.lines}",
+            "low_stock": "${header.order.low_stock}",
+            "flow": "order_fulfilment_v2"
+          }
+        }
+      }
+    }
+  },
+  "label": "write_ledger"
+}

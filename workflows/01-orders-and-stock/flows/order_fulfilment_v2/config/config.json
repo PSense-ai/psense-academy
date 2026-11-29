@@ -1,0 +1,6 @@
+{
+  "flow_name": "order_fulfilment_v2",
+  "flow_description": "Paid order -> stock, label and ledger, built from nodes with no scripts: schema check, mappings, database stock checks and atomic stock takes, a decision node (fulfil / hold / duplicate), a try-catch for the courier, review tickets, and the database keeps the ledger and adds up the total. Trigger: POST /order_paid_v2.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

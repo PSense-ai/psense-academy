@@ -1,0 +1,46 @@
+{
+  "id": "fa63b5f9-c93d-5733-9017-efe4c09ee906",
+  "node_name": "compare",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "compare",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "changes",
+            "compute": {
+              "op": "expr",
+              "expr": "{k: {'before': str(((record.get('previous') or {}).get('metrics') or {})[k]), 'change': ('+' if (float(record['metrics'][k]) - float(((record.get('previous') or {}).get('metrics') or {})[k])) >= 0 else '') + (('%.2f' % (float(record['metrics'][k]) - float(((record.get('previous') or {}).get('metrics') or {})[k]))) if k == 'revenue' else str(int((float(record['metrics'][k]) - float(((record.get('previous') or {}).get('metrics') or {})[k]))))), 'percent': (None if float(((record.get('previous') or {}).get('metrics') or {})[k]) == 0 else ('%.1f' % ((float(record['metrics'][k]) - float(((record.get('previous') or {}).get('metrics') or {})[k])) * 100 / float(((record.get('previous') or {}).get('metrics') or {})[k]))))} for k in record['metrics'] if k in ((record.get('previous') or {}).get('metrics') or {})}"
+            }
+          },
+          {
+            "target": "created_at",
+            "compute": {
+              "op": "expr",
+              "expr": "datetime.now().astimezone().isoformat(timespec='seconds')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "compare"
+}

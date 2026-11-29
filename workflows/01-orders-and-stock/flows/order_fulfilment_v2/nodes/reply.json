@@ -1,0 +1,100 @@
+{
+  "id": "222f7c2a-61c7-5122-bba2-68ac2211640d",
+  "node_name": "reply",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "reply",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order_id",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('order_id')"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "'duplicate_order' if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('status')"
+            }
+          },
+          {
+            "target": "order_total",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('order_total')"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('currency')"
+            }
+          },
+          {
+            "target": "stock_taken",
+            "compute": {
+              "op": "expr",
+              "expr": "False if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('stock_taken')"
+            }
+          },
+          {
+            "target": "lines",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('lines')"
+            }
+          },
+          {
+            "target": "label",
+            "compute": {
+              "op": "expr",
+              "expr": "None if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('label')"
+            }
+          },
+          {
+            "target": "low_stock",
+            "compute": {
+              "op": "expr",
+              "expr": "[] if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('low_stock')"
+            }
+          },
+          {
+            "target": "ticket_id",
+            "compute": {
+              "op": "expr",
+              "expr": "'' if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('ticket_id')"
+            }
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "(['already processed (first result: ' + str(((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('status')) + '); nothing was done again'] if ('repeat' in record) and ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('status') != 'in_progress' else (['an earlier request for this order is still being processed; nothing was done again'] if ('repeat' in record) else ((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('problems')))"
+            }
+          },
+          {
+            "target": "repeats",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('document') or (((record.get('record') or record.get('repeat') or {}).get('data') or {}).get('proto_data', {}).get('operation_result') or {}).get('updated_document') or {}).get('repeats') or 0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "reply"
+}

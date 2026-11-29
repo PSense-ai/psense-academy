@@ -1,0 +1,49 @@
+{
+  "id": "46ffa03b-89b9-5790-981a-2212463adf75",
+  "node_name": "rewrite_blurb",
+  "node_nature": "ML",
+  "node_type": "PROCESS",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "rewrite_blurb",
+      "operation_params": {
+        "prompt_inline": "This newsletter teaser for the article \"{{ data.title }}\" has {{ data.blurb_words }} words:\n\n{{ data.first_blurb }}\n\nRewrite it so it has between 40 and 70 words. Use only facts from these notes:\n\n{{ data.section_notes }}\n\nReturn newsletter_blurb. No hashtags and no emojis.",
+        "system_prompt": "You write short marketing copy from notes. You use only facts that are in the notes.",
+        "output_contract": {
+          "type": "object",
+          "required": [
+            "newsletter_blurb"
+          ],
+          "properties": {
+            "newsletter_blurb": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 700
+            }
+          }
+        },
+        "retries": 2,
+        "output_key": "rewrite"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "qwen2.5:latest",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0.3,
+      "max_tokens": 400
+    }
+  },
+  "label": "rewrite_blurb"
+}

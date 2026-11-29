@@ -1,0 +1,53 @@
+{
+  "id": "54faaff7-27f7-59e8-8ce4-fd684252b142",
+  "node_name": "after_take",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "after_take",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "order.data.proto_data"
+              ]
+            }
+          },
+          {
+            "target": "untaken_count",
+            "compute": {
+              "op": "expr",
+              "expr": "len([s for s in (record['take']['data']['proto_data'].get('line') or []) if ('_psense_error' in ((s.get('data') or {}).get('proto_data') or {}))])"
+            }
+          },
+          {
+            "target": "taken_count",
+            "compute": {
+              "op": "expr",
+              "expr": "len([s for s in (record['take']['data']['proto_data'].get('line') or []) if not ('_psense_error' in ((s.get('data') or {}).get('proto_data') or {}))])"
+            }
+          },
+          {
+            "target": "untaken",
+            "compute": {
+              "op": "expr",
+              "expr": "[record['order']['data']['proto_data']['to_take'][min(int(s['data']['proto_data'].get('_failed_batch_id') or 0), len(record['order']['data']['proto_data']['to_take']) - 1)]['sku'] for s in (record['take']['data']['proto_data'].get('line') or []) if ('_psense_error' in ((s.get('data') or {}).get('proto_data') or {}))]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "after_take"
+}

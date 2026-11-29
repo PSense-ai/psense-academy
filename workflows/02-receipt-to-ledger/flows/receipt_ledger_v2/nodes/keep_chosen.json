@@ -1,0 +1,51 @@
+{
+  "id": "eec67804-0bad-5d62-864c-81aa1745149a",
+  "node_name": "keep_chosen",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "keep_chosen",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "(record.get('chosen') or {}).get('status') or ('audit_ticket_failed' if '_psense_error' in (record.get('chosen') or {}) else 'unknown')"
+            }
+          },
+          {
+            "target": "posted",
+            "compute": {
+              "op": "expr",
+              "expr": "(record.get('chosen') or {}).get('status') == 'posted'"
+            }
+          },
+          {
+            "target": "ticket_id",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('chosen') or {}).get('ticket_id') or '')"
+            }
+          },
+          {
+            "target": "journal",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('chosen') or {}).get('journal') or []) if (record.get('chosen') or {}).get('status') == 'posted' else []"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "keep_chosen"
+}

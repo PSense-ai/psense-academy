@@ -1,0 +1,88 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "article_in",
+      "connection_name": "start_marker_to_article_in",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "article_in",
+      "to_node": "split_sections",
+      "connection_name": "article_in_to_split_sections",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "split_sections",
+      "to_node": "number_sections",
+      "connection_name": "split_sections_to_number_sections",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "number_sections",
+      "to_node": "each_section",
+      "connection_name": "number_sections_to_each_section",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "each_section",
+      "to_node": "collect_notes",
+      "connection_name": "each_section_to_collect_notes",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "collect_notes",
+      "to_node": "write_assets",
+      "connection_name": "collect_notes_to_write_assets",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_assets",
+      "to_node": "count_words",
+      "connection_name": "write_assets_to_count_words",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "count_words",
+      "to_node": "fix_blurb",
+      "connection_name": "count_words_to_fix_blurb",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "fix_blurb",
+      "to_node": "pick_path",
+      "connection_name": "fix_blurb_to_pick_path",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "pick_path",
+      "to_node": "keep_chosen",
+      "connection_name": "pick_path_to_keep_chosen",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "keep_chosen",
+      "to_node": "build_record",
+      "connection_name": "keep_chosen_to_build_record",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "build_record",
+      "to_node": "save_assets",
+      "connection_name": "build_record_to_save_assets",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_assets",
+      "to_node": "reply",
+      "connection_name": "save_assets_to_reply",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply",
+      "to_node": "end_marker",
+      "connection_name": "reply_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

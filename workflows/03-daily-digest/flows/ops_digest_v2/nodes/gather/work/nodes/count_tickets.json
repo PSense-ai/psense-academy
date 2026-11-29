@@ -1,0 +1,84 @@
+{
+  "id": "c9ee9a7f-b281-5212-b142-a7517ba16b3e",
+  "node_name": "count_tickets",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ticket_db",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "tickets"
+    },
+    "operation": {
+      "operation_type": "AGGREGATE",
+      "operation_name": "count_tickets",
+      "data": {
+        "pipeline": [
+          {
+            "$match": {
+              "status": "PENDING",
+              "registered_process_id": "ops_automations_v1"
+            }
+          },
+          {
+            "$group": {
+              "_id": null,
+              "open_tickets": {
+                "$sum": 1
+              },
+              "urgent_tickets": {
+                "$sum": {
+                  "$cond": [
+                    {
+                      "$gte": [
+                        "$priority",
+                        7
+                      ]
+                    },
+                    1,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "count_tickets"
+}

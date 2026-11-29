@@ -1,0 +1,31 @@
+{
+  "id": "8f0fef32-0106-5bad-a967-e7cb2324c221",
+  "node_name": "label_request",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "label_request",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order_id",
+            "source": "order_id"
+          },
+          {
+            "target": "postcode",
+            "source": "postcode"
+          }
+        ]
+      }
+    }
+  },
+  "label": "label_request"
+}

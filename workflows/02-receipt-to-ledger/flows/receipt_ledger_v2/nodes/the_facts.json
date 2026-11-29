@@ -1,0 +1,102 @@
+{
+  "id": "62801fc3-26c1-5034-9dc2-0d7e923f520b",
+  "node_name": "the_facts",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "the_facts",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "request.data.proto_data"
+              ]
+            }
+          },
+          {
+            "target": "read_error",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record['read']['data']['proto_data'].get('_psense_error') or {}).get('error_message') or '')"
+            }
+          },
+          {
+            "target": "file_missing",
+            "compute": {
+              "op": "expr",
+              "expr": "'neither an existing file path' in str((record['read']['data']['proto_data'].get('_psense_error') or {}).get('error_message') or '') or 'No such file' in str((record['read']['data']['proto_data'].get('_psense_error') or {}).get('error_message') or '')"
+            }
+          },
+          {
+            "target": "vendor",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record['read']['data']['proto_data'].get('extracted') or {}).get('vendor') or '').strip()"
+            }
+          },
+          {
+            "target": "date_printed",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record['read']['data']['proto_data'].get('extracted') or {}).get('date') or '').strip()"
+            }
+          },
+          {
+            "target": "date",
+            "compute": {
+              "op": "expr",
+              "expr": "([datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat() for m in [re_search(r'^(\\d{4})-(\\d{1,2})-(\\d{1,2})$', str((record['read']['data']['proto_data'].get('extracted') or {}).get('date') or '').strip())] if m] + [datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))).date().isoformat() for m in [re_search(r'^(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4})$', str((record['read']['data']['proto_data'].get('extracted') or {}).get('date') or '').strip())] if m] + [datetime(int(m.group(3)), ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].index(m.group(2)[:3].lower()) + 1, int(m.group(1))).date().isoformat() for m in [re_search(r'^(\\d{1,2}) ([A-Za-z]{3,9})\\.? (\\d{4})$', str((record['read']['data']['proto_data'].get('extracted') or {}).get('date') or '').strip())] if m and m.group(2)[:3].lower() in ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']] + [datetime(int(m.group(3)), ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].index(m.group(1)[:3].lower()) + 1, int(m.group(2))).date().isoformat() for m in [re_search(r'^([A-Za-z]{3,9})\\.? (\\d{1,2}), (\\d{4})$', str((record['read']['data']['proto_data'].get('extracted') or {}).get('date') or '').strip())] if m and m.group(1)[:3].lower() in ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']] + [None])[0]"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record['read']['data']['proto_data'].get('extracted') or {}).get('currency') or '').strip().upper()"
+            }
+          },
+          {
+            "target": "line_items",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'description': str(i.get('description') or '').strip(), 'amount': (None if i.get('amount') is None or i.get('amount') is True or i.get('amount') is False else str(i.get('amount')))} for i in ((record['read']['data']['proto_data'].get('extracted') or {}).get('line_items') or []) if i]"
+            }
+          },
+          {
+            "target": "subtotal_printed",
+            "compute": {
+              "op": "expr",
+              "expr": "(None if (record['read']['data']['proto_data'].get('extracted') or {}).get('subtotal') is None or (record['read']['data']['proto_data'].get('extracted') or {}).get('subtotal') is True or (record['read']['data']['proto_data'].get('extracted') or {}).get('subtotal') is False else str((record['read']['data']['proto_data'].get('extracted') or {}).get('subtotal')))"
+            }
+          },
+          {
+            "target": "tax_printed",
+            "compute": {
+              "op": "expr",
+              "expr": "(None if (record['read']['data']['proto_data'].get('extracted') or {}).get('tax') is None or (record['read']['data']['proto_data'].get('extracted') or {}).get('tax') is True or (record['read']['data']['proto_data'].get('extracted') or {}).get('tax') is False else str((record['read']['data']['proto_data'].get('extracted') or {}).get('tax')))"
+            }
+          },
+          {
+            "target": "total_printed",
+            "compute": {
+              "op": "expr",
+              "expr": "(None if (record['read']['data']['proto_data'].get('extracted') or {}).get('total') is None or (record['read']['data']['proto_data'].get('extracted') or {}).get('total') is True or (record['read']['data']['proto_data'].get('extracted') or {}).get('total') is False else str((record['read']['data']['proto_data'].get('extracted') or {}).get('total')))"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "the_facts"
+}

@@ -1,0 +1,4 @@
+{
+  "path_name": "fulfil",
+  "condition": "decision == 'fulfil'"
+}

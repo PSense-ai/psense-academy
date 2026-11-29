@@ -1,0 +1,51 @@
+{
+  "id": "203adc3c-bee2-5e86-8a1b-1c7f3ad3d157",
+  "node_name": "collect_notes",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "collect_notes",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "rows",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'section_index': r.get('section_index'), 'heading': r.get('heading'), 'tldr': r.get('tldr'), 'key_quote': r.get('key_quote'), 'quote_found': r.get('quote_found')} for r in [r for r in [(((s.get('data') or {}).get('proto_data') or {}) if 'data' in s else s) for s in (record.get('section') or [])] if '_psense_error' not in r and r.get('tldr')]]"
+            }
+          },
+          {
+            "target": "failed",
+            "compute": {
+              "op": "expr",
+              "expr": "len((record.get('section') or [])) - len([r for r in [(((s.get('data') or {}).get('proto_data') or {}) if 'data' in s else s) for s in (record.get('section') or [])] if '_psense_error' not in r and r.get('tldr')])"
+            }
+          },
+          {
+            "target": "title",
+            "compute": {
+              "op": "expr",
+              "expr": "([r.get('title') for r in [r for r in [(((s.get('data') or {}).get('proto_data') or {}) if 'data' in s else s) for s in (record.get('section') or [])] if '_psense_error' not in r and r.get('tldr')]] + [''])[0]"
+            }
+          },
+          {
+            "target": "section_notes",
+            "compute": {
+              "op": "expr",
+              "expr": "'\\n'.join([str(r.get('section_index')) + '. ' + str(r.get('heading')) + ': ' + r.get('tldr') for r in [r for r in [(((s.get('data') or {}).get('proto_data') or {}) if 'data' in s else s) for s in (record.get('section') or [])] if '_psense_error' not in r and r.get('tldr')]])"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "collect_notes"
+}

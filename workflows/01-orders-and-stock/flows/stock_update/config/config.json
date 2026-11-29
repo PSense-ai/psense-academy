@@ -1,0 +1,6 @@
+{
+    "flow_name": "stock_update",
+    "flow_description": "",
+    "flow_type": "INTEGRATION",
+    "flow_nature": "MAIN_FLOW"
+}

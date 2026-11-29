@@ -1,0 +1,46 @@
+{
+  "id": "ed5569c2-bdd0-530f-96c3-bc0514d719a8",
+  "node_name": "as_duplicate",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "as_duplicate",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "duplicate_order"
+          },
+          {
+            "target": "stock_taken",
+            "const": false
+          },
+          {
+            "target": "ticket_id",
+            "const": ""
+          },
+          {
+            "target": "label",
+            "const": null
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "['this order was already processed; nothing was done again']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "as_duplicate"
+}

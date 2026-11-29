@@ -1,0 +1,6 @@
+{
+  "flow_name": "ops_digest_v2",
+  "flow_description": "The daily digest, built from nodes with no scripts: MongoDB counts orders, revenue, leads and this project's open tickets at the same time, mappings compare with the last digest and lay out the text, Slack only when asked and switched on, and MongoDB stores it. Trigger: POST /digest_now_v2.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

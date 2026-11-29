@@ -1,0 +1,4 @@
+{
+  "path_name": "review",
+  "condition": "twin == `false` && untaken_count > `0`"
+}

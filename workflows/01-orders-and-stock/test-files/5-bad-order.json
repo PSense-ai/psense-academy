@@ -1,0 +1,8 @@
+{
+  "order_id": "ORD-2005",
+  "customer": {
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@riverbend.example"
+  },
+  "items": []
+}

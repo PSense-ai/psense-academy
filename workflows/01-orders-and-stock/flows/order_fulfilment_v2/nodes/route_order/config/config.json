@@ -1,0 +1,6 @@
+{
+  "flow_name": "route_order",
+  "flow_description": "Container node - route_order",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

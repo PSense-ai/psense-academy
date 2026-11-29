@@ -1,0 +1,46 @@
+{
+  "id": "f1324a9e-a4a2-59da-828f-677a5b49a61f",
+  "node_name": "remember_digest",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "remember_digest",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "digest",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "remember_digest"
+}

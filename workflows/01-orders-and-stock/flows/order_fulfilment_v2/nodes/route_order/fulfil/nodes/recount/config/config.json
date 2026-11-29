@@ -1,0 +1,6 @@
+{
+  "flow_name": "recount",
+  "flow_description": "Container node - recount",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

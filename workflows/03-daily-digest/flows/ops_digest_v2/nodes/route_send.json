@@ -1,0 +1,36 @@
+{
+  "id": "d182b424-a5a4-5a0e-b9fd-ae3117c2e424",
+  "node_name": "route_send",
+  "node_nature": "CONTAINER",
+  "node_type": "GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "if_else",
+      "default_path": "quiet"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "slack",
+          "condition": "send == `true` && (slack_switch == `true` || slack_switch == 'true')"
+        },
+        {
+          "path_name": "quiet",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "route_send",
+  "node_format": "subflow"
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "check_stock",
+  "flow_description": "Container node - check_stock",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "6feee114-d704-5cd8-9a82-dd642edd722f",
+  "node_name": "save_digest",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": true,
+      "return_inserted_documents": true,
+      "return_updated_document": true,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "digest_history"
+    },
+    "operation": {
+      "operation_type": "UPDATE_ONE",
+      "operation_name": "save_digest",
+      "data": {
+        "filter": {
+          "digest_id": "${header.digest.digest_id}"
+        },
+        "update": {
+          "$set": {
+            "created_at": "${header.digest.created_at}",
+            "created_label": "${header.digest.created_label}",
+            "trigger": "${header.digest.trigger}",
+            "status": "${header.digest.status}",
+            "sources_failed": "${header.digest.sources_failed}",
+            "metrics": "${header.digest.metrics}",
+            "changes": "${header.digest.changes}",
+            "compared_with": "${header.digest.compared_with}",
+            "text": "${header.digest.text}",
+            "html": "${header.digest.html}",
+            "delivery": "${input.delivery}",
+            "flow": "ops_digest_v2"
+          }
+        }
+      }
+    }
+  },
+  "label": "save_digest"
+}

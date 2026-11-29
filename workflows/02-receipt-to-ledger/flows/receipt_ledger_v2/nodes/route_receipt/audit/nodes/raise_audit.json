@@ -1,0 +1,22 @@
+{
+  "id": "dc252fe8-fad3-5385-a993-d43fb8150da8",
+  "node_name": "raise_audit",
+  "node_nature": "TASK",
+  "node_type": "TASK",
+  "module_path": "workflow.psense.task_node",
+  "class_name": "TaskNode",
+  "node_config": {
+    "ticket_type": "EXPENSE_AUDIT",
+    "engine_config": {
+      "env": "DEMO",
+      "connection_string": "mongodb://localhost:27017",
+      "db_name": "ticket_db",
+      "collection_name": "tickets"
+    },
+    "operation": {
+      "operation_type": "CREATE_TICKET",
+      "operation_name": "raise_audit"
+    }
+  },
+  "label": "raise_audit"
+}

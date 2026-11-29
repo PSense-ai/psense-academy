@@ -1,0 +1,100 @@
+{
+  "id": "8706a82f-9fe1-58d0-9282-42c5868b06e2",
+  "node_name": "reply",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "reply",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "content_id",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('content_id')"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('status')"
+            }
+          },
+          {
+            "target": "title",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('title')"
+            }
+          },
+          {
+            "target": "section_count",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('section_count')"
+            }
+          },
+          {
+            "target": "summary",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('summary')"
+            }
+          },
+          {
+            "target": "newsletter_blurb",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('newsletter_blurb')"
+            }
+          },
+          {
+            "target": "newsletter_blurb_words",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('newsletter_blurb_words')"
+            }
+          },
+          {
+            "target": "blurb_rewritten",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('blurb_rewritten')"
+            }
+          },
+          {
+            "target": "quote_cards",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('quote_cards')"
+            }
+          },
+          {
+            "target": "quotes_not_verified",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('quotes_not_verified')"
+            }
+          },
+          {
+            "target": "sections",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('sections')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "reply"
+}

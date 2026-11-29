@@ -1,0 +1,16 @@
+{
+  "connections": [
+    {
+      "from_node": "save_ledger",
+      "to_node": "count_repeat",
+      "connection_name": "save_ledger_to_count_repeat",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "count_repeat",
+      "to_node": "end_marker",
+      "connection_name": "count_repeat_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

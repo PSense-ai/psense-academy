@@ -1,0 +1,49 @@
+{
+  "id": "3b91c771-aa2d-5575-9f56-829d649b87ad",
+  "node_name": "stock_changed",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "stock_changed",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "stock_changed"
+          },
+          {
+            "target": "stock_taken",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('ticket') or {}).get('domain_payload') or {}).get('taken_count') or 0) > 0"
+            }
+          },
+          {
+            "target": "ticket_id",
+            "source": "ticket_id"
+          },
+          {
+            "target": "label",
+            "const": null
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "['stock changed before it could be taken: ' + ', '.join(((record.get('ticket') or {}).get('domain_payload') or {}).get('untaken') or [])]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "stock_changed"
+}

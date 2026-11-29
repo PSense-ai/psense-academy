@@ -1,0 +1,40 @@
+{
+  "id": "7b3d4ec7-0f86-5bc0-8af7-aad7bc629e2b",
+  "node_name": "ship_or_review",
+  "node_nature": "CONTAINER",
+  "node_type": "GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "if_else",
+      "default_path": "review"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "twin",
+          "condition": "twin == `true`"
+        },
+        {
+          "path_name": "review",
+          "condition": "twin == `false` && untaken_count > `0`"
+        },
+        {
+          "path_name": "ship",
+          "condition": "untaken_count == `0`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "ship_or_review",
+  "node_format": "subflow"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "4c3d5a44-8b69-57d0-9b07-8a0dadfa1e16",
+  "node_name": "check_lines",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "check_lines",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "lines",
+            "compute": {
+              "op": "expr",
+              "expr": "[{**l, 'name': (record['stock'].get(l['sku']) or {}).get('name'), 'stock_before': (record['stock'].get(l['sku']) or {}).get('left'), 'taken_before': bool((record['stock'].get(l['sku']) or {}).get('taken_before')), 'problem': (('unknown product ' + l['sku']) if l['sku'] not in record['stock'] else ((l['sku'] + ' is on more than one line') if record['skus'].count(l['sku']) > 1 else (None if (record['stock'].get(l['sku']) or {}).get('taken_before') else (('not enough stock for ' + l['sku'] + ': ' + str((record['stock'].get(l['sku']) or {}).get('left')) + ' left, ' + str(l['qty']) + ' ordered') if ((record['stock'].get(l['sku']) or {}).get('left') or 0) < l['qty'] else None))))} for l in record['lines']]"
+            }
+          },
+          {
+            "target": "order_problems",
+            "compute": {
+              "op": "expr",
+              "expr": "(['the stock could not be read'] if record.get('stock_read_failed') else []) + (['this order took part of its stock before'] if 0 < len([s for s in record['skus'] if (record['stock'].get(s) or {}).get('taken_before')]) < len(record['lines']) else [])"
+            }
+          },
+          {
+            "target": "already_processed",
+            "compute": {
+              "op": "expr",
+              "expr": "len(record['lines']) > 0 and len([s for s in record['skus'] if (record['stock'].get(s) or {}).get('taken_before')]) == len(record['lines'])"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "check_lines"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "c8427dfc-b2cb-5078-9d76-715bde6e8bbe",
+  "node_name": "needs_audit",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "needs_audit",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "ticket.domain_payload"
+              ]
+            }
+          },
+          {
+            "target": "ticket_id",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('ticket_id') or '')"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "'needs_audit' if record.get('ticket_id') else 'audit_ticket_failed'"
+            }
+          },
+          {
+            "target": "journal",
+            "compute": {
+              "op": "expr",
+              "expr": "[]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "needs_audit"
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "ship_label",
+  "flow_description": "Container node - ship_label",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

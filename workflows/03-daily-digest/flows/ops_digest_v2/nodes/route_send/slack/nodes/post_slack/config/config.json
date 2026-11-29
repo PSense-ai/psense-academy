@@ -1,0 +1,6 @@
+{
+  "flow_name": "post_slack",
+  "flow_description": "Container node - post_slack",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

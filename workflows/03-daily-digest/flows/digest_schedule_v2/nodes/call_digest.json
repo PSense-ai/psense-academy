@@ -1,0 +1,28 @@
+{
+  "id": "64a33305-f733-5d2c-ba36-66eff0b39c66",
+  "node_name": "call_digest",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.http.http_outbound",
+  "class_name": "HTTPOutbound",
+  "node_config": {
+    "operation": {
+      "operation_type": "POST",
+      "operation_name": "digest_now_v2",
+      "operation_params": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "optional_properties": {
+      "host": "localhost",
+      "port": 8000,
+      "ssl": false,
+      "timeout": 120,
+      "retries": 0,
+      "response_type": "auto"
+    }
+  },
+  "label": "call_digest"
+}

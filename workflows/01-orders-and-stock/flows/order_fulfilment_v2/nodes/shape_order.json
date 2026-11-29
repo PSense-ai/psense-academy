@@ -1,0 +1,100 @@
+{
+  "id": "6ad52ce4-bf31-5912-a2ab-944d13fd1b06",
+  "node_name": "shape_order",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "shape_order",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order_id",
+            "source": "order_id"
+          },
+          {
+            "target": "customer_name",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('customer') or {}).get('name') or '').strip()"
+            }
+          },
+          {
+            "target": "customer_email",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('customer') or {}).get('email') or '').strip().lower()"
+            }
+          },
+          {
+            "target": "ship_to",
+            "source": "ship_to"
+          },
+          {
+            "target": "postcode",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('ship_to') or {}).get('postcode') or '').strip()"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "(str(record.get('currency') or '').strip() or 'USD').upper()"
+            }
+          },
+          {
+            "target": "lines[]",
+            "source": "items[]",
+            "each": [
+              {
+                "target": "sku",
+                "compute": {
+                  "op": "expr",
+                  "expr": "str(record.get('sku') or '').strip().upper()"
+                }
+              },
+              {
+                "target": "qty",
+                "compute": {
+                  "op": "expr",
+                  "expr": "int(record.get('qty') or 0)"
+                }
+              },
+              {
+                "target": "unit_price",
+                "compute": {
+                  "op": "expr",
+                  "expr": "round(float(record.get('unit_price') or 0), 2)"
+                }
+              },
+              {
+                "target": "line_total",
+                "compute": {
+                  "op": "expr",
+                  "expr": "round(int(record.get('qty') or 0) * float(record.get('unit_price') or 0), 2)"
+                }
+              }
+            ]
+          },
+          {
+            "target": "skus",
+            "compute": {
+              "op": "expr",
+              "expr": "[str(i.get('sku') or '').strip().upper() for i in (record.get('items') or [])]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "shape_order"
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "each_section",
+  "flow_description": "Container node - each_section",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

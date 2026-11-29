@@ -1,0 +1,382 @@
+{
+  "id": "0caa43ad-54f7-5a35-8e65-900252153df8",
+  "node_name": "check_sums",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "expense_ledger"
+    },
+    "operation": {
+      "operation_type": "AGGREGATE",
+      "operation_name": "check_sums",
+      "data": {
+        "pipeline": [
+          {
+            "$match": {
+              "receipt_id": "{{operation_result.updated_document.receipt_id}}"
+            }
+          },
+          {
+            "$set": {
+              "amounts": {
+                "$map": {
+                  "input": {
+                    "$ifNull": [
+                      "$line_items",
+                      []
+                    ]
+                  },
+                  "in": {
+                    "$convert": {
+                      "input": "$$this.amount",
+                      "to": "decimal",
+                      "onError": null,
+                      "onNull": null
+                    }
+                  }
+                }
+              },
+              "tax_d": {
+                "$ifNull": [
+                  {
+                    "$convert": {
+                      "input": "$tax_printed",
+                      "to": "decimal",
+                      "onError": null,
+                      "onNull": null
+                    }
+                  },
+                  {
+                    "$toDecimal": "0"
+                  }
+                ]
+              },
+              "total_d": {
+                "$convert": {
+                  "input": "$total_printed",
+                  "to": "decimal",
+                  "onError": null,
+                  "onNull": null
+                }
+              },
+              "subtotal_d": {
+                "$convert": {
+                  "input": "$subtotal_printed",
+                  "to": "decimal",
+                  "onError": null,
+                  "onNull": null
+                }
+              }
+            }
+          },
+          {
+            "$set": {
+              "items_total_d": {
+                "$add": [
+                  {
+                    "$toDecimal": "0"
+                  },
+                  {
+                    "$sum": "$amounts"
+                  }
+                ]
+              },
+              "unreadable_lines": {
+                "$size": {
+                  "$filter": {
+                    "input": "$amounts",
+                    "cond": {
+                      "$eq": [
+                        "$$this",
+                        null
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$set": {
+              "computed_d": {
+                "$add": [
+                  "$items_total_d",
+                  "$tax_d"
+                ]
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 0,
+              "receipt_id": 1,
+              "file_name": 1,
+              "submitted_by": 1,
+              "note": 1,
+              "read_error": 1,
+              "file_missing": 1,
+              "vendor": 1,
+              "date_printed": 1,
+              "date": 1,
+              "currency": 1,
+              "unreadable_lines": 1,
+              "line_items": {
+                "$map": {
+                  "input": {
+                    "$ifNull": [
+                      "$line_items",
+                      []
+                    ]
+                  },
+                  "in": {
+                    "description": "$$this.description",
+                    "amount": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$convert": {
+                                "input": "$$this.amount",
+                                "to": "decimal",
+                                "onError": null,
+                                "onNull": null
+                              }
+                            },
+                            null
+                          ]
+                        },
+                        null,
+                        {
+                          "$toString": {
+                            "$round": [
+                              {
+                                "$convert": {
+                                  "input": "$$this.amount",
+                                  "to": "decimal",
+                                  "onError": null,
+                                  "onNull": null
+                                }
+                              },
+                              2
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "items_total": {
+                "$toString": {
+                  "$round": [
+                    "$items_total_d",
+                    2
+                  ]
+                }
+              },
+              "tax": {
+                "$toString": {
+                  "$round": [
+                    "$tax_d",
+                    2
+                  ]
+                }
+              },
+              "total": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$total_d",
+                      null
+                    ]
+                  },
+                  null,
+                  {
+                    "$toString": {
+                      "$round": [
+                        "$total_d",
+                        2
+                      ]
+                    }
+                  }
+                ]
+              },
+              "subtotal_printed": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$subtotal_d",
+                      null
+                    ]
+                  },
+                  null,
+                  {
+                    "$toString": {
+                      "$round": [
+                        "$subtotal_d",
+                        2
+                      ]
+                    }
+                  }
+                ]
+              },
+              "computed_total": {
+                "$toString": {
+                  "$round": [
+                    "$computed_d",
+                    2
+                  ]
+                }
+              },
+              "total_positive": {
+                "$gt": [
+                  {
+                    "$ifNull": [
+                      "$total_d",
+                      0
+                    ]
+                  },
+                  0
+                ]
+              },
+              "variance": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$total_d",
+                      null
+                    ]
+                  },
+                  null,
+                  {
+                    "$toString": {
+                      "$round": [
+                        {
+                          "$abs": {
+                            "$subtract": [
+                              "$computed_d",
+                              "$total_d"
+                            ]
+                          }
+                        },
+                        2
+                      ]
+                    }
+                  }
+                ]
+              },
+              "total_matches": {
+                "$lt": [
+                  {
+                    "$abs": {
+                      "$subtract": [
+                        "$computed_d",
+                        {
+                          "$ifNull": [
+                            "$total_d",
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$toDecimal": "0.02"
+                  }
+                ]
+              },
+              "subtotal_matches": {
+                "$or": [
+                  {
+                    "$eq": [
+                      "$subtotal_d",
+                      null
+                    ]
+                  },
+                  {
+                    "$lt": [
+                      {
+                        "$abs": {
+                          "$subtract": [
+                            "$items_total_d",
+                            "$subtotal_d"
+                          ]
+                        }
+                      },
+                      {
+                        "$toDecimal": "0.02"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "expenses": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$total_d",
+                      null
+                    ]
+                  },
+                  null,
+                  {
+                    "$toString": {
+                      "$round": [
+                        {
+                          "$subtract": [
+                            "$total_d",
+                            "$tax_d"
+                          ]
+                        },
+                        2
+                      ]
+                    }
+                  }
+                ]
+              },
+              "tax_positive": {
+                "$gt": [
+                  "$tax_d",
+                  0
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "check_sums"
+}

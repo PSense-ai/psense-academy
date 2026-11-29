@@ -1,0 +1,37 @@
+{
+  "id": "3510bc75-d0fa-5208-ba88-f116c7b160fe",
+  "node_name": "each_section",
+  "node_nature": "CONTAINER",
+  "node_type": "FOR_EACH",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "records_per_batch": 1,
+    "input_contract": {
+      "iterate_path": "sections",
+      "expected_kind": "list",
+      "on_empty": "produce_empty_result"
+    },
+    "iteration": {
+      "on_item_error": "error_per_item"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "section",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "each_section",
+  "node_format": "subflow"
+}

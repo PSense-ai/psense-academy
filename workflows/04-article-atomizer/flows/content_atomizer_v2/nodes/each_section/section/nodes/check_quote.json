@@ -1,0 +1,56 @@
+{
+  "id": "048a5f8b-bc5b-5c34-a7cb-1f1a2d4cd4b7",
+  "node_name": "check_quote",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "check_quote",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "section_index",
+            "source": "section_index"
+          },
+          {
+            "target": "heading",
+            "source": "heading"
+          },
+          {
+            "target": "title",
+            "source": "title"
+          },
+          {
+            "target": "tldr",
+            "compute": {
+              "op": "expr",
+              "expr": "re_sub(r'\\s+', ' ', str((record.get('extract') or {}).get('tldr') or '')).strip()"
+            }
+          },
+          {
+            "target": "key_quote",
+            "compute": {
+              "op": "expr",
+              "expr": "re_sub(r'\\s+', ' ', str((record.get('extract') or {}).get('key_quote') or '')).strip().strip('\"')"
+            }
+          },
+          {
+            "target": "quote_found",
+            "compute": {
+              "op": "expr",
+              "expr": "bool(re_sub(r'\\s+', ' ', str((record.get('extract') or {}).get('key_quote') or '')).strip().strip('\"')) and re_sub(r'[*_`]', '', re_sub(r'\\s+', ' ', str((record.get('extract') or {}).get('key_quote') or '')).strip().strip('\"')).rstrip('.!?') in re_sub(r'[*_`]', '', re_sub(r'\\s+', ' ', str(record.get('content') or '')))"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "check_quote"
+}

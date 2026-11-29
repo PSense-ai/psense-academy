@@ -1,0 +1,46 @@
+{
+  "id": "8a298cc1-bb8a-52ff-9502-2ba3a45b2fe5",
+  "node_name": "after_recount",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "after_recount",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "order.data.proto_data"
+              ]
+            }
+          },
+          {
+            "target": "held_by_order",
+            "compute": {
+              "op": "expr",
+              "expr": "len((record['held']['data']['proto_data'].get('operation_result') or {}).get('documents') or [])"
+            }
+          },
+          {
+            "target": "twin",
+            "compute": {
+              "op": "expr",
+              "expr": "record['order']['data']['proto_data']['taken_count'] == 0 and len(record['order']['data']['proto_data']['to_take']) > 0 and len((record['held']['data']['proto_data'].get('operation_result') or {}).get('documents') or []) >= len(record['order']['data']['proto_data']['to_take'])"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "after_recount"
+}

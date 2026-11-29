@@ -1,0 +1,40 @@
+{
+  "id": "f4477b08-f2ef-58e9-9829-7aaddd3a776f",
+  "node_name": "posted",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "posted",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "status",
+            "const": "posted"
+          },
+          {
+            "target": "ticket_id",
+            "const": ""
+          }
+        ]
+      }
+    }
+  },
+  "label": "posted"
+}

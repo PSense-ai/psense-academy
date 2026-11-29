@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "ship_label",
+      "to_node": "label_ticket",
+      "connection_name": "ship_label_to_label_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "label_ticket",
+      "to_node": "raise_label_review",
+      "connection_name": "label_ticket_to_raise_label_review",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "raise_label_review",
+      "to_node": "label_failed",
+      "connection_name": "raise_label_review_to_label_failed",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "label_failed",
+      "to_node": "end_marker",
+      "connection_name": "label_failed_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

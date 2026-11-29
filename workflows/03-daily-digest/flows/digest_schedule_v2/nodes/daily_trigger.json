@@ -1,0 +1,28 @@
+{
+  "id": "95481d46-0f84-5ea9-aaf0-ef78f15eaa1c",
+  "node_name": "daily_trigger",
+  "node_nature": "SCHEDULAR",
+  "node_type": "SCHEDULAR",
+  "module_path": "node.psense.scheduler.scheduler_node",
+  "class_name": "SchedulerNode",
+  "node_config": {
+    "operation": {
+      "operation_name": "scheduled_run"
+    },
+    "schedule_type": "daily",
+    "payload": {
+      "send": false,
+      "job": "ops_digest"
+    },
+    "retry_on_failure": false,
+    "enabled": true,
+    "daily_config": {
+      "times": [
+        "08:00"
+      ],
+      "timezone": "Asia/Kolkata",
+      "skip_weekends": false
+    }
+  },
+  "label": "daily_trigger"
+}

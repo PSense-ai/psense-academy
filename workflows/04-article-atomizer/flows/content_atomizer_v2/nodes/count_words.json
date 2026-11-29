@@ -1,0 +1,46 @@
+{
+  "id": "5361212e-3ec8-5a97-a463-914ae7c6ef44",
+  "node_name": "count_words",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "count_words",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "first_blurb",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('assets') or {}).get('newsletter_blurb') or '').strip()"
+            }
+          },
+          {
+            "target": "blurb_words",
+            "compute": {
+              "op": "expr",
+              "expr": "len(str((record.get('assets') or {}).get('newsletter_blurb') or '').strip().split())"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "count_words"
+}

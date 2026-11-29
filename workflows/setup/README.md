@@ -1,0 +1,95 @@
+# Set up once
+
+Do this once. After it, every workflow in this repo runs the same way.
+
+Everything runs on your own computer: PSense SCD, MongoDB and the local AI models. No cloud account is needed. Slack is optional.
+
+## What you need
+
+| What | Version / detail | Used by |
+|---|---|---|
+| PSense SCD | **1.2.84** (the videos were made on this build) | all four |
+| MongoDB | on `localhost:27017`, no password | all four |
+| Workflow API | starts from inside PSense SCD (Servers tab) | orders, receipts (review tickets) |
+| Ollama | on `localhost:11434` | receipts, articles |
+| `qwen3-vl:4b-instruct` | the vision model that reads receipts | receipts |
+| `qwen2.5` | the text model that writes summaries | articles |
+| Python 3 | only to run the `run_tests.py` scripts | all four |
+
+Pull the two models once:
+
+```bash
+ollama pull qwen3-vl:4b-instruct
+```
+
+```bash
+ollama pull qwen2.5
+```
+
+The two models take about 9 GB of memory while they work. Run one AI workflow at a time on a 16 GB machine.
+
+## Steps
+
+### 1. Create the project
+
+1. In PSense SCD, create a project named **`ops-automations`**.
+2. Copy `workflows/setup/project/config.json` over the project's `src/config.json`.
+
+The name matters. PSense gives the project the id `ops_automations_v1`, and the digest counts only the tickets that carry this id.
+
+The config sets the ports the flows use:
+
+| Port | Use |
+|---|---|
+| 8000 | the flows' web addresses |
+| 8082 | the process API |
+| 8888 | the Workflow API |
+
+### 2. Add the flows
+
+1. For each workflow you want, copy the folders inside its `flows/` folder into the project's `src/flows/`.
+   - For example, `workflows/01-orders-and-stock/flows/order_fulfilment_v2` goes to `src/flows/order_fulfilment_v2`.
+2. In PSense SCD, choose **View ▸ Reload**. The Run window lists flows that were added outside the editor only after a reload.
+
+### 3. Settings in `.env`
+
+1. Copy `workflows/setup/project/.env.example` to the project folder as `.env`.
+2. Set `RECEIPT_INBOX` to the folder your receipt pictures are in (an absolute path).
+3. Leave the Slack lines out unless you want the digest posted to Slack.
+
+PSense reads `.env` when the flows start. After you change it, stop the flows and launch them again.
+
+### 4. Start the Workflow API
+
+**Servers** tab ▸ **Workflow API** ▸ ▷. The orders and receipt workflows raise review tickets through it.
+
+### 5. Launch
+
+1. Choose **Run ▸ Run Flow**.
+2. Tick the flows of the workflow you want.
+3. Click **Launch**.
+
+Each workflow's README lists which flows to tick.
+
+### 6. Send the test cases
+
+Each workflow folder has a `run_tests.py`. Run it from that folder:
+
+```bash
+python3 run_tests.py
+```
+
+It sends every test case to `localhost:8000` and prints what came back. The workflow's README says what you should see.
+
+## Where the results go
+
+| Database | Collection | What is in it |
+|---|---|---|
+| `ops_automations` | `inventory` | stock per item |
+| | `order_ledger` | one row per order |
+| | `expense_ledger` | one row per receipt |
+| | `digest_history` | one row per digest |
+| | `content_assets` | one row per article |
+| `ticket_db` | `tickets` | review tickets. Read them in PSense SCD under **Tools ▸ Workflow** |
+
+All data in this repo is made up: the shop, the customers, the receipts and the article.

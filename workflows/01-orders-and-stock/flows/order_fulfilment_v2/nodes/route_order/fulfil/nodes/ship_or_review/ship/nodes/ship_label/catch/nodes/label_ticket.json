@@ -1,0 +1,76 @@
+{
+  "id": "8d05d946-32c2-5058-bf61-baa7c996e379",
+  "node_name": "label_ticket",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "label_ticket",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "ticket_type",
+            "const": "ORDER_REVIEW"
+          },
+          {
+            "target": "ticket_name",
+            "compute": {
+              "op": "expr",
+              "expr": "'Order ' + str(record.get('order_id')) + ' (label_failed): ' + 'no shipping label: the courier did not answer'"
+            }
+          },
+          {
+            "target": "label",
+            "compute": {
+              "op": "expr",
+              "expr": "'Order for ' + (record.get('customer_name') or 'a customer') + ' needs a person'"
+            }
+          },
+          {
+            "target": "status",
+            "const": "PENDING"
+          },
+          {
+            "target": "priority",
+            "const": 9
+          },
+          {
+            "target": "user_name",
+            "const": "order_fulfilment_v2 flow"
+          },
+          {
+            "target": "tags",
+            "compute": {
+              "op": "expr",
+              "expr": "['order', 'label_failed']"
+            }
+          },
+          {
+            "target": "ticket_config",
+            "compute": {
+              "op": "expr",
+              "expr": "{'order_id': record.get('order_id')}"
+            }
+          },
+          {
+            "target": "domain_payload",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "label_ticket"
+}

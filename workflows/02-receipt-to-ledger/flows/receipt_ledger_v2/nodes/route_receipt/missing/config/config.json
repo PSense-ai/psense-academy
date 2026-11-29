@@ -1,0 +1,4 @@
+{
+  "path_name": "missing",
+  "condition": "file_missing == `true`"
+}

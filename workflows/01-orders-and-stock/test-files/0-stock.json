@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "sku": "MUG-BLUE",
+      "name": "Blue mug",
+      "stock": 20
+    },
+    {
+      "sku": "TEE-M",
+      "name": "T-shirt, medium",
+      "stock": 7
+    },
+    {
+      "sku": "CAP-RED",
+      "name": "Red cap",
+      "stock": 2
+    }
+  ]
+}
