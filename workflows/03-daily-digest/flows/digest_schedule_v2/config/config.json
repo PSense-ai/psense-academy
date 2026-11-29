@@ -1,0 +1,6 @@
+{
+  "flow_name": "digest_schedule_v2",
+  "flow_description": "Every day at 08:00 (Asia/Kolkata) asks ops_digest_v2 for a digest, preview only (send: false).",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

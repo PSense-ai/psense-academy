@@ -1,0 +1,42 @@
+{
+  "id": "9c3e2cc7-e1b4-5e56-a633-fe9b8ba8a4aa",
+  "node_name": "number_sections",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "number_sections",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "sections",
+            "compute": {
+              "op": "expr",
+              "expr": "[{**s, 'section_index': record['parts'].index(s) + 1, 'title': record['title'], 'content_id': record['content_id']} for s in record['parts'][:12]]"
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "doc",
+            "compute": {
+              "op": "expr",
+              "expr": "{'content_id': record['content_id'], 'title': record['title'], 'url': record['url'], 'section_count': min(len(record['parts']), 12), 'sections_cut': len(record['parts']) > 12}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "number_sections"
+}

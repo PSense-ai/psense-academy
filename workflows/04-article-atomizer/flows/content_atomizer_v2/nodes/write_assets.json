@@ -1,0 +1,55 @@
+{
+  "id": "fa3c399e-4bb2-5a14-9e33-c19812995412",
+  "node_name": "write_assets",
+  "node_nature": "ML",
+  "node_type": "PROCESS",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "write_assets",
+      "operation_params": {
+        "prompt_inline": "These are notes on each section of the article \"{{ data.title }}\".\n\n{{ data.section_notes }}\n\nWrite, using only these notes:\n- summary: a summary of the whole article in 3 to 4 sentences.\n- newsletter_blurb: a teaser of 40 to 70 words for an email newsletter that makes the reader want to open the article. No hashtags and no emojis.",
+        "system_prompt": "You write short marketing copy from notes. You use only facts that are in the notes.",
+        "output_contract": {
+          "type": "object",
+          "required": [
+            "summary",
+            "newsletter_blurb"
+          ],
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 60,
+              "maxLength": 1200
+            },
+            "newsletter_blurb": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 700
+            }
+          }
+        },
+        "retries": 2,
+        "output_key": "assets"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "qwen2.5:latest",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0.3,
+      "max_tokens": 600
+    }
+  },
+  "label": "write_assets"
+}

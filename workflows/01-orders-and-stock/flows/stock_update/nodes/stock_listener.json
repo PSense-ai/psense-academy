@@ -1,0 +1,55 @@
+{
+    "id": "node_38019ae4-aa19-4611-9b37-c931c7eaa643",
+    "node_name": "stock_listener",
+    "node_nature": "COMMUNICATION_PROTOCOL",
+    "node_type": "LISTENER",
+    "module_path": "node.psense.http.http_listener",
+    "class_name": "HTTPListener",
+    "image": "/api/v1/docs/images/http-listener.svg",
+    "description": "HTTP/HTTPS server that listens for incoming requests on specified routes with request-response pattern support",
+    "node_config": {
+        "optional_properties": {
+            "port": 8000,
+            "listener_port": 8000,
+            "hitl_response": "accepted",
+            "response_timeout_seconds": 300,
+            "delivery_guarantee": "best_effort",
+            "ssl_enabled": false,
+            "auth_enabled": false,
+            "schema_validation_enabled": true
+        },
+        "operation": {
+            "operation_name": "stock_set",
+            "operation_type": "POST"
+        },
+        "schema_path": "resources/schemas/stock.schema.json"
+    },
+    "input_schema": {
+        "type": "object"
+    },
+    "output_schema": {
+        "type": "object",
+        "properties": {
+            "method": {
+                "type": "string"
+            },
+            "path": {
+                "type": "string"
+            },
+            "headers": {
+                "type": "object"
+            },
+            "body": {
+                "type": "object"
+            },
+            "query_params": {
+                "type": "object"
+            }
+        }
+    },
+    "node_category": "API_WEB",
+    "node_vendor": "GENERIC",
+    "nodeFormat": "custom",
+    "modulePath": "node.psense.http.http_listener",
+    "label": "stock_listener"
+}

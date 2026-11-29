@@ -1,0 +1,94 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "receipt_in",
+      "connection_name": "start_marker_to_receipt_in",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "receipt_in",
+      "to_node": "find_file",
+      "connection_name": "receipt_in_to_find_file",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "find_file",
+      "to_node": "image_path",
+      "connection_name": "find_file_to_image_path",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "image_path",
+      "to_node": "try_read",
+      "connection_name": "image_path_to_try_read",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "try_read",
+      "to_node": "the_facts",
+      "connection_name": "try_read_to_the_facts",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "the_facts",
+      "to_node": "save_draft",
+      "connection_name": "the_facts_to_save_draft",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_draft",
+      "to_node": "check_sums",
+      "connection_name": "save_draft_to_check_sums",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "check_sums",
+      "to_node": "judge",
+      "connection_name": "check_sums_to_judge",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "judge",
+      "to_node": "remember_check",
+      "connection_name": "judge_to_remember_check",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "remember_check",
+      "to_node": "route_receipt",
+      "connection_name": "remember_check_to_route_receipt",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_receipt",
+      "to_node": "pick_path",
+      "connection_name": "route_receipt_to_pick_path",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "pick_path",
+      "to_node": "keep_chosen",
+      "connection_name": "pick_path_to_keep_chosen",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "keep_chosen",
+      "to_node": "save_entry",
+      "connection_name": "keep_chosen_to_save_entry",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_entry",
+      "to_node": "reply",
+      "connection_name": "save_entry_to_reply",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply",
+      "to_node": "end_marker",
+      "connection_name": "reply_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

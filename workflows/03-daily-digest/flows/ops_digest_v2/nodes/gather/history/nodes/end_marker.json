@@ -1,0 +1,10 @@
+{
+  "id": "37730d31-7e8f-51ce-84d5-cf2a56cadc01",
+  "node_name": "end_marker",
+  "node_nature": "MARKER",
+  "node_type": "MARKER",
+  "module_path": "sdk.psense.node.marker",
+  "class_name": "Marker",
+  "node_config": {},
+  "label": "end_marker"
+}

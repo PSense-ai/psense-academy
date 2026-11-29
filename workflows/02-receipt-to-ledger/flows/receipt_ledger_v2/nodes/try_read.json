@@ -1,0 +1,35 @@
+{
+  "id": "7473dcc9-3315-566b-abc2-1fa4f151fc04",
+  "node_name": "try_read",
+  "node_nature": "CONTAINER",
+  "node_type": "PARALLEL_GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "all_paths"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "request",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "read",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "try_read",
+  "node_format": "subflow"
+}

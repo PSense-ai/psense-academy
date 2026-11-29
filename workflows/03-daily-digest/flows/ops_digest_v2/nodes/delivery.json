@@ -1,0 +1,30 @@
+{
+  "id": "24a718a5-64d9-58c4-8cf1-56800ce55b1e",
+  "node_name": "delivery",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "delivery",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "delivery",
+            "compute": {
+              "op": "expr",
+              "expr": "record['quiet']['data']['proto_data']['delivery'] if 'quiet' in record else ('failed' if 'catch' in record['slack']['data']['proto_data'] else 'sent')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "delivery"
+}

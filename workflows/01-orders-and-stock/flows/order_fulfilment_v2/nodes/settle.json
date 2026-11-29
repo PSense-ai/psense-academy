@@ -1,0 +1,30 @@
+{
+  "id": "dd01fea5-57a1-5027-bbe8-e2832550c406",
+  "node_name": "settle",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "settle",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "result",
+            "compute": {
+              "op": "expr",
+              "expr": "record['duplicate']['data']['proto_data'] if 'duplicate' in record else (record['hold']['data']['proto_data'] if 'hold' in record else (record['fulfil']['data']['proto_data']['twin']['data']['proto_data'] if 'twin' in record['fulfil']['data']['proto_data'] else (record['fulfil']['data']['proto_data']['review']['data']['proto_data'] if 'review' in record['fulfil']['data']['proto_data'] else (record['fulfil']['data']['proto_data']['ship']['data']['proto_data']['catch']['data']['proto_data'] if 'catch' in record['fulfil']['data']['proto_data']['ship']['data']['proto_data'] else record['fulfil']['data']['proto_data']['ship']['data']['proto_data']['try']['data']['proto_data']))))"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "settle"
+}

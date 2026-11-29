@@ -1,0 +1,46 @@
+{
+  "id": "afdf134c-b8b7-5b1d-b105-7cbca5fe4794",
+  "node_name": "as_twin",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "as_twin",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "duplicate_order"
+          },
+          {
+            "target": "stock_taken",
+            "const": false
+          },
+          {
+            "target": "ticket_id",
+            "const": ""
+          },
+          {
+            "target": "label",
+            "const": null
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "['the same order arrived twice at once; the other request took the stock']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "as_twin"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "4cab93ac-b385-589d-b377-926b65928cd0",
+  "node_name": "add_total",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "ops_automations",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "order_ledger"
+    },
+    "operation": {
+      "operation_type": "AGGREGATE",
+      "operation_name": "add_total",
+      "data": {
+        "pipeline": [
+          {
+            "$match": {
+              "order_id": "{{operation_result.updated_document.order_id}}"
+            }
+          },
+          {
+            "$set": {
+              "order_total": {
+                "$round": [
+                  {
+                    "$sum": "$lines.line_total"
+                  },
+                  2
+                ]
+              },
+              "low_stock": {
+                "$cond": [
+                  {
+                    "$in": [
+                      "$status",
+                      [
+                        "fulfilled",
+                        "label_failed"
+                      ]
+                    ]
+                  },
+                  "$low_stock",
+                  []
+                ]
+              },
+              "lines": {
+                "$cond": [
+                  {
+                    "$in": [
+                      "$status",
+                      [
+                        "fulfilled",
+                        "label_failed"
+                      ]
+                    ]
+                  },
+                  "$lines",
+                  {
+                    "$map": {
+                      "input": "$lines",
+                      "in": {
+                        "$mergeObjects": [
+                          "$$this",
+                          {
+                            "stock_after": "$$this.stock_before"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$merge": {
+              "into": "order_ledger",
+              "on": "_id",
+              "whenMatched": "merge",
+              "whenNotMatched": "discard"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "add_total"
+}

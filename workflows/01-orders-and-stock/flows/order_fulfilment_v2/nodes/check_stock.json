@@ -1,0 +1,35 @@
+{
+  "id": "57a4b709-853a-5b5b-9b6b-f44689d4b5e2",
+  "node_name": "check_stock",
+  "node_nature": "CONTAINER",
+  "node_type": "PARALLEL_GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "all_paths"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "order",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "stock",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "check_stock",
+  "node_format": "subflow"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "dc51f9d1-d032-5c53-b625-386fb84c5f96",
+  "node_name": "post_slack",
+  "node_nature": "CONTAINER",
+  "node_type": "TRY_CATCH",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "operation": {
+      "paths": [
+        {
+          "path_name": "try",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "catch",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "post_slack",
+  "node_format": "subflow"
+}

@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "daily_trigger",
+      "connection_name": "start_marker_to_daily_trigger",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "daily_trigger",
+      "to_node": "call_digest",
+      "connection_name": "daily_trigger_to_call_digest",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "call_digest",
+      "to_node": "end_marker",
+      "connection_name": "call_digest_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

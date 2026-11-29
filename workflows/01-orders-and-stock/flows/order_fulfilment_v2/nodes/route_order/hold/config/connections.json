@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_order",
+      "to_node": "hold_ticket",
+      "connection_name": "route_order_to_hold_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "hold_ticket",
+      "to_node": "raise_hold_review",
+      "connection_name": "hold_ticket_to_raise_hold_review",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "raise_hold_review",
+      "to_node": "on_hold",
+      "connection_name": "raise_hold_review_to_on_hold",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "on_hold",
+      "to_node": "end_marker",
+      "connection_name": "on_hold_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

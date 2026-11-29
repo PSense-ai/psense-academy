@@ -2,6 +2,18 @@
 
 Training videos for PSense: a learning path from a first-time user to an expert, plus short clips (Quick Bytes) for YouTube Shorts. Team: Nikhil, Samad, Praneetha. Recording build: **PSense SCD 1.2.84**.
 
+## Learning from our videos
+
+The workflows from our YouTube videos are in **[workflows/](workflows/README.md)**:
+- orders and stock
+- receipt to ledger
+- daily digest
+- article atomizer
+
+Each one has its flow files, test files and a step-by-step guide. Learning notes are in [workflows/notes/](workflows/notes/README.md).
+
+## For the team
+
 Start with the two plan files:
 
 - `runbook/PSense-Academy-Plan.md` (and `.pdf`): the route. Every course and lesson, in order.
@@ -10,6 +22,7 @@ Start with the two plan files:
 ## Layout
 
 ```
+workflows/ the workflows from our videos: flows, test files, guides and learning notes (for learners)
 runbook/   the plan (source of truth for courses, lessons, durations, rules)
 brand/     brand.md (version, colours, fonts, logo), glossary.md (one word per thing), assets/
 lessons/   one YAML file per lesson: the work state

@@ -1,0 +1,4 @@
+{
+  "path_name": "rewrite",
+  "condition": "blurb_words < `40` || blurb_words > `70`"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "30687c2f-9154-583c-9ee1-03f669106023",
+  "node_name": "find_file",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "find_file",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "receipt_id",
+            "compute": {
+              "op": "expr",
+              "expr": "'RF-' + re_sub(r'[^a-z0-9]+', '-', str(record.get('file_name') or '').strip().lower()).strip('-')[:60]"
+            }
+          },
+          {
+            "target": "file_name",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('file_name') or '').strip()"
+            }
+          },
+          {
+            "target": "submitted_by",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('submitted_by') or '').strip()"
+            }
+          },
+          {
+            "target": "note",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('note') or '').strip()"
+            }
+          },
+          {
+            "target": "inbox",
+            "const": "${env:RECEIPT_INBOX:receipts-inbox-not-set}"
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "receipt",
+            "compute": {
+              "op": "expr",
+              "expr": "{'receipt_id': 'RF-' + re_sub(r'[^a-z0-9]+', '-', str(record.get('file_name') or '').strip().lower()).strip('-')[:60], 'file_name': str(record.get('file_name') or '').strip()}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "find_file"
+}

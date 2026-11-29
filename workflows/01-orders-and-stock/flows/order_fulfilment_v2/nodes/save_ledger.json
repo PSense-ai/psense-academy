@@ -1,0 +1,36 @@
+{
+  "id": "b2814d01-3a7c-5da0-b5a4-e7f2430f5a63",
+  "node_name": "save_ledger",
+  "node_nature": "CONTAINER",
+  "node_type": "GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "if_else",
+      "default_path": "record"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "repeat",
+          "condition": "result.status == 'duplicate_order'"
+        },
+        {
+          "path_name": "record",
+          "condition": "result.status != 'duplicate_order'"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "save_ledger",
+  "node_format": "subflow"
+}

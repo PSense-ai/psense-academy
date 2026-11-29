@@ -1,0 +1,60 @@
+{
+  "id": "67837258-1336-5d52-a67c-028ce184f04e",
+  "node_name": "the_numbers",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "the_numbers",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "request.data.proto_data"
+              ]
+            }
+          },
+          {
+            "target": "sources_failed",
+            "compute": {
+              "op": "expr",
+              "expr": "[p for p in ['sales', 'leads', 'work', 'history'] if '_psense_error' in record[p]['data']['proto_data']]"
+            }
+          },
+          {
+            "target": "metrics",
+            "compute": {
+              "op": "expr",
+              "expr": "{**({} if ('_psense_error' in record['sales']['data']['proto_data']) else {'orders_fulfilled': ((((record['sales']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('orders_fulfilled') or 0, 'revenue': ((((record['sales']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('revenue') or '0', 'orders_needing_attention': ((((record['sales']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('orders_needing_attention') or 0}), **({} if ('_psense_error' in record['leads']['data']['proto_data']) else {'leads_total': ((((record['leads']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('leads_total') or 0, 'business_leads': ((((record['leads']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('business_leads') or 0}), **({} if ('_psense_error' in record['work']['data']['proto_data']) else {'open_tickets': ((((record['work']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('open_tickets') or 0, 'urgent_tickets': ((((record['work']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('urgent_tickets') or 0})}"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "((((record['sales']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('currency') or ''"
+            }
+          },
+          {
+            "target": "previous",
+            "compute": {
+              "op": "expr",
+              "expr": "(((((record['history']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]) if ((((record['history']['data']['proto_data'].get('operation_result') or {}).get('documents')) or [{}])[0]).get('metrics') else None)"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "the_numbers"
+}

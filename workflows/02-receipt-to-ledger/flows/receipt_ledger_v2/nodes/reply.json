@@ -1,0 +1,128 @@
+{
+  "id": "dc68ad1c-c6ca-503f-b581-211c5e04de89",
+  "node_name": "reply",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "reply",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "receipt_id",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('receipt_id')"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('status')"
+            }
+          },
+          {
+            "target": "file_name",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('file_name')"
+            }
+          },
+          {
+            "target": "vendor",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('vendor')"
+            }
+          },
+          {
+            "target": "date",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('date')"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('currency')"
+            }
+          },
+          {
+            "target": "line_items",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('line_items')"
+            }
+          },
+          {
+            "target": "items_total",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('items_total')"
+            }
+          },
+          {
+            "target": "tax",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('tax')"
+            }
+          },
+          {
+            "target": "total",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('total')"
+            }
+          },
+          {
+            "target": "computed_total",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('computed_total')"
+            }
+          },
+          {
+            "target": "variance",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('variance')"
+            }
+          },
+          {
+            "target": "journal",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('journal')"
+            }
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('problems')"
+            }
+          },
+          {
+            "target": "ticket_id",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('ticket_id')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "reply"
+}

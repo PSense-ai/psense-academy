@@ -1,0 +1,64 @@
+{
+  "id": "d62a113e-4c18-5bd1-a9a7-38e0a0a7b3a4",
+  "node_name": "decide",
+  "node_nature": "UTILITY",
+  "node_type": "DECISION",
+  "module_path": "node.psense.decision.decision_node",
+  "class_name": "DecisionNode",
+  "node_config": {
+    "rule_engine": "simple",
+    "domain_mode": "generic",
+    "output_shape": "enrich",
+    "rules": {
+      "rules": [
+        {
+          "id": "duplicate",
+          "action": "duplicate",
+          "description": "this order already took all its stock",
+          "conditions": [
+            {
+              "field": "already_processed",
+              "operator": "is_true",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "hold",
+          "action": "hold",
+          "description": "something is wrong: nothing is taken, a person checks",
+          "conditions": [
+            {
+              "field": "already_processed",
+              "operator": "is_false",
+              "value": false
+            },
+            {
+              "field": "problem_count",
+              "operator": "gt",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "fulfil",
+          "action": "fulfil",
+          "description": "every item is in stock",
+          "conditions": [
+            {
+              "field": "already_processed",
+              "operator": "is_false",
+              "value": false
+            },
+            {
+              "field": "problem_count",
+              "operator": "eq",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "label": "decide"
+}

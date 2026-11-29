@@ -1,0 +1,44 @@
+{
+  "node_name": "make_label",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "make_label",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "_type": "declarative",
+      "mappings": [
+        {
+          "target": "order_id",
+          "source": "order_id"
+        },
+        {
+          "target": "tracking_number",
+          "compute": {
+            "op": "concat",
+            "args": [
+              {
+                "const": "TRK-"
+              },
+              "order_id"
+            ]
+          }
+        },
+        {
+          "target": "carrier",
+          "const": "DemoShip"
+        },
+        {
+          "target": "label_status",
+          "const": "created"
+        }
+      ]
+    }
+  },
+  "label": "make_label"
+}

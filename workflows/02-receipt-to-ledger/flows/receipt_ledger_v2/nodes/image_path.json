@@ -1,0 +1,39 @@
+{
+  "id": "ca2c1210-e472-5f93-8545-57c4fc0209ec",
+  "node_name": "image_path",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "image_path",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "image_path",
+            "compute": {
+              "op": "expr",
+              "expr": "record['inbox'].rstrip('/') + '/' + record['file_name']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "image_path"
+}

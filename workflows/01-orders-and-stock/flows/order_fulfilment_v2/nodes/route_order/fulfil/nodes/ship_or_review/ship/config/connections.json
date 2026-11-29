@@ -1,0 +1,16 @@
+{
+  "connections": [
+    {
+      "from_node": "ship_or_review",
+      "to_node": "ship_label",
+      "connection_name": "ship_or_review_to_ship_label",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "ship_label",
+      "to_node": "end_marker",
+      "connection_name": "ship_label_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

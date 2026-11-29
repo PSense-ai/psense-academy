@@ -1,0 +1,46 @@
+{
+  "id": "6519d512-abc6-5d7b-bf32-64b69543a95d",
+  "node_name": "on_hold",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "on_hold",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "on_hold"
+          },
+          {
+            "target": "stock_taken",
+            "const": false
+          },
+          {
+            "target": "ticket_id",
+            "source": "ticket_id"
+          },
+          {
+            "target": "label",
+            "const": null
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('ticket') or {}).get('domain_payload') or {}).get('problems') or ['needs a check']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "on_hold"
+}

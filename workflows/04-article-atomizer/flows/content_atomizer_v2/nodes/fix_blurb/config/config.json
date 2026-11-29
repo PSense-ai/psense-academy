@@ -1,0 +1,6 @@
+{
+  "flow_name": "fix_blurb",
+  "flow_description": "Container node - fix_blurb",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

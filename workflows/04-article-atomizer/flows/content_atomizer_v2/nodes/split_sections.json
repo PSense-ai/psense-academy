@@ -1,0 +1,51 @@
+{
+  "id": "4489d8ea-7386-503b-a2d7-683ac9fc59fe",
+  "node_name": "split_sections",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "split_sections",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "content_id",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('content_id') or '').strip() or ('A-' + re_sub(r'[^a-z0-9]+', '-', str(record.get('title') or '').lower()).strip('-')[:50])"
+            }
+          },
+          {
+            "target": "title",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('title') or '').strip()"
+            }
+          },
+          {
+            "target": "url",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record.get('url') or '').strip()"
+            }
+          },
+          {
+            "target": "parts",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'heading': (p.partition('\\n')[0][3:].strip() if p.startswith('## ') else 'Introduction'), 'content': (p.partition('\\n')[2].strip() if p.startswith('## ') else re_sub(r'^# .*\\n?', '', p).strip())[:6000]} for p in [p.strip() for p in re.split(r'\\n(?=## )', str(record.get('markdown') or '').replace('\\r\\n', '\\n').strip()) if p.strip()] if len((p.partition('\\n')[2].strip() if p.startswith('## ') else re_sub(r'^# .*\\n?', '', p).strip())) >= 40]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "split_sections"
+}

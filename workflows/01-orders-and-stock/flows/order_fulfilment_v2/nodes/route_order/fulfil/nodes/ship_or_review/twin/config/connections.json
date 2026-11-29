@@ -1,0 +1,16 @@
+{
+  "connections": [
+    {
+      "from_node": "ship_or_review",
+      "to_node": "as_twin",
+      "connection_name": "ship_or_review_to_as_twin",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "as_twin",
+      "to_node": "end_marker",
+      "connection_name": "as_twin_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

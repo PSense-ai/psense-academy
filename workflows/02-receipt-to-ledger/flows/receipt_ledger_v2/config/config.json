@@ -1,0 +1,6 @@
+{
+  "flow_name": "receipt_ledger_v2",
+  "flow_description": "Receipt to ledger, built from nodes with no scripts: the vision model copies the receipt, MongoDB adds it up in exact decimals, a mapping writes the problems and the double entry, and a gate posts it, raises an audit ticket or reports a missing file. Trigger: POST /receipt_uploaded_v2 {file_name}.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

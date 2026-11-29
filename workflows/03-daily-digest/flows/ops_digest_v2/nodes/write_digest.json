@@ -1,0 +1,74 @@
+{
+  "id": "ae9d3b7a-edf8-5d92-acd8-1ef9821ce1e0",
+  "node_name": "write_digest",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "write_digest",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "digest_id",
+            "compute": {
+              "op": "expr",
+              "expr": "'D-' + record['created_at'][0:4] + record['created_at'][5:7] + record['created_at'][8:10] + '-' + record['created_at'][11:13] + record['created_at'][14:16] + record['created_at'][17:19]"
+            }
+          },
+          {
+            "target": "created_label",
+            "compute": {
+              "op": "expr",
+              "expr": "record['created_at'][8:10] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(record['created_at'][5:7]) - 1] + ' ' + record['created_at'][0:4] + ' ' + record['created_at'][11:16]"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "'partial' if [p for p in record['sources_failed'] if p != 'history'] else 'complete'"
+            }
+          },
+          {
+            "target": "compared_with",
+            "compute": {
+              "op": "expr",
+              "expr": "str(record['previous'].get('created_at')) if record.get('previous') else None"
+            }
+          },
+          {
+            "target": "text",
+            "compute": {
+              "op": "expr",
+              "expr": "'Ops digest, ' + record['created_at'][8:10] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(record['created_at'][5:7]) - 1] + ' ' + record['created_at'][0:4] + ' ' + record['created_at'][11:16] + '\\n' + '\\n'.join([lab + ': ' + str(record['metrics'][k]) + ((' [' + ('' if record['changes'].get(k) is None else ('no change' if float(record['changes'].get(k)['change']) == 0 else record['changes'].get(k)['change'] + ((' (' + ('+' if float(record['changes'].get(k)['change']) > 0 else '') + record['changes'].get(k)['percent'] + '%)') if record['changes'].get(k)['percent'] is not None else ''))) + ']') if ('' if record['changes'].get(k) is None else ('no change' if float(record['changes'].get(k)['change']) == 0 else record['changes'].get(k)['change'] + ((' (' + ('+' if float(record['changes'].get(k)['change']) > 0 else '') + record['changes'].get(k)['percent'] + '%)') if record['changes'].get(k)['percent'] is not None else ''))) else '') for k, lab in [('orders_fulfilled', 'Orders fulfilled'), ('revenue', 'Revenue' + (' (' + record['currency'] + ')' if record['currency'] else '')), ('orders_needing_attention', 'Orders needing attention'), ('leads_total', 'Leads in total'), ('business_leads', 'Leads from business addresses'), ('open_tickets', 'Open tickets'), ('urgent_tickets', 'Urgent open tickets')] if k in record['metrics']]) + '\\n' + (('Changes are since the last digest, ' + str(record['previous'].get('created_label') or record['previous'].get('created_at')) + '.') if record.get('previous') else 'This is the first digest, so there is nothing to compare with yet.') + ((' Could not read: ' + ', '.join([p for p in record['sources_failed'] if p != 'history']) + '.') if [p for p in record['sources_failed'] if p != 'history'] else '')"
+            }
+          },
+          {
+            "target": "html",
+            "compute": {
+              "op": "expr",
+              "expr": "'<h3>Ops digest, ' + record['created_at'][8:10] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(record['created_at'][5:7]) - 1] + ' ' + record['created_at'][0:4] + ' ' + record['created_at'][11:16] + '</h3><table>' + ''.join(['<tr><td>' + lab + '</td><td><b>' + str(record['metrics'][k]) + '</b></td><td>' + ('' if record['changes'].get(k) is None else ('no change' if float(record['changes'].get(k)['change']) == 0 else record['changes'].get(k)['change'] + ((' (' + ('+' if float(record['changes'].get(k)['change']) > 0 else '') + record['changes'].get(k)['percent'] + '%)') if record['changes'].get(k)['percent'] is not None else ''))) + '</td></tr>' for k, lab in [('orders_fulfilled', 'Orders fulfilled'), ('revenue', 'Revenue' + (' (' + record['currency'] + ')' if record['currency'] else '')), ('orders_needing_attention', 'Orders needing attention'), ('leads_total', 'Leads in total'), ('business_leads', 'Leads from business addresses'), ('open_tickets', 'Open tickets'), ('urgent_tickets', 'Urgent open tickets')] if k in record['metrics']]) + '</table><p>' + (('Changes are since the last digest, ' + str(record['previous'].get('created_label') or record['previous'].get('created_at')) + '.') if record.get('previous') else 'This is the first digest, so there is nothing to compare with yet.') + ((' Could not read: ' + ', '.join([p for p in record['sources_failed'] if p != 'history']) + '.') if [p for p in record['sources_failed'] if p != 'history'] else '') + '</p>'"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "write_digest"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "66be8cc3-3b48-57d0-9b79-cf8efb53c0c6",
+  "node_name": "build_record",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "build_record",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "('no_sections' if not (record.get('rows') or []) else 'assets_failed' if not str((record.get('assets') or {}).get('summary') or '').strip() or not (str((record.get('rewrite') or {}).get('newsletter_blurb') or '').strip() or str(record.get('first_blurb') or '').strip()) else 'partly_failed' if record.get('failed') else 'blurb_needs_edit' if len((str((record.get('rewrite') or {}).get('newsletter_blurb') or '').strip() or str(record.get('first_blurb') or '').strip()).split()) < 40 or len((str((record.get('rewrite') or {}).get('newsletter_blurb') or '').strip() or str(record.get('first_blurb') or '').strip()).split()) > 70 else 'assets_ready')"
+            }
+          },
+          {
+            "target": "summary",
+            "compute": {
+              "op": "expr",
+              "expr": "str((record.get('assets') or {}).get('summary') or '').strip()"
+            }
+          },
+          {
+            "target": "newsletter_blurb",
+            "compute": {
+              "op": "expr",
+              "expr": "(str((record.get('rewrite') or {}).get('newsletter_blurb') or '').strip() or str(record.get('first_blurb') or '').strip())"
+            }
+          },
+          {
+            "target": "newsletter_blurb_words",
+            "compute": {
+              "op": "expr",
+              "expr": "len((str((record.get('rewrite') or {}).get('newsletter_blurb') or '').strip() or str(record.get('first_blurb') or '').strip()).split())"
+            }
+          },
+          {
+            "target": "blurb_rewritten",
+            "compute": {
+              "op": "expr",
+              "expr": "'rewrite' in record"
+            }
+          },
+          {
+            "target": "first_blurb_words",
+            "compute": {
+              "op": "expr",
+              "expr": "record.get('blurb_words')"
+            }
+          },
+          {
+            "target": "quote_cards",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'section': r.get('heading'), 'quote': r.get('key_quote')} for r in (record.get('rows') or []) if r.get('quote_found')]"
+            }
+          },
+          {
+            "target": "quotes_not_verified",
+            "compute": {
+              "op": "expr",
+              "expr": "[r.get('key_quote') for r in (record.get('rows') or []) if r.get('key_quote') and not r.get('quote_found')]"
+            }
+          },
+          {
+            "target": "sections",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'section_index': r.get('section_index'), 'heading': r.get('heading'), 'tldr': r.get('tldr')} for r in (record.get('rows') or [])]"
+            }
+          },
+          {
+            "target": "section_count",
+            "compute": {
+              "op": "expr",
+              "expr": "len((record.get('rows') or []))"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "build_record"
+}

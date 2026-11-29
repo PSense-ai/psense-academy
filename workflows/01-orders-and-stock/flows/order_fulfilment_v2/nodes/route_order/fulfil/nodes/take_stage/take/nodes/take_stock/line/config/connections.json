@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "from_node": "take_stock",
+      "to_node": "one_line",
+      "connection_name": "take_stock_to_one_line",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "one_line",
+      "to_node": "take_line",
+      "connection_name": "one_line_to_take_line",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "take_line",
+      "to_node": "end_marker",
+      "connection_name": "take_line_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

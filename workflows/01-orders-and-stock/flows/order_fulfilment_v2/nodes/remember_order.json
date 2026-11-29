@@ -1,0 +1,46 @@
+{
+  "id": "a047f250-b72d-5aa2-8d99-116ddbdbf091",
+  "node_name": "remember_order",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "remember_order",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "remember_order"
+}

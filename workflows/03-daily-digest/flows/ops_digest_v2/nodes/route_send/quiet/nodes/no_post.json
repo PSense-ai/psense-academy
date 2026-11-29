@@ -1,0 +1,30 @@
+{
+  "id": "6868a903-bc54-5c54-8e6a-f2e90a9ddcc1",
+  "node_name": "no_post",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "no_post",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "delivery",
+            "compute": {
+              "op": "expr",
+              "expr": "'not configured' if record.get('send') else 'preview, not sent'"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "no_post"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article to atomize",
+  "type": "object",
+  "required": [
+    "title",
+    "markdown"
+  ],
+  "properties": {
+    "content_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9_.-]{2,60}$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "markdown": {
+      "type": "string",
+      "minLength": 300
+    }
+  }
+}

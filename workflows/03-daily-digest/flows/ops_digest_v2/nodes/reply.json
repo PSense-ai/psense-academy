@@ -1,0 +1,86 @@
+{
+  "id": "2157e126-d18f-5013-9160-03550465ecb3",
+  "node_name": "reply",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "reply",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "digest_id",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('digest_id')"
+            }
+          },
+          {
+            "target": "created_label",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('created_label')"
+            }
+          },
+          {
+            "target": "trigger",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('trigger')"
+            }
+          },
+          {
+            "target": "status",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('status')"
+            }
+          },
+          {
+            "target": "delivery",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('delivery')"
+            }
+          },
+          {
+            "target": "metrics",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('metrics')"
+            }
+          },
+          {
+            "target": "changes",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('changes')"
+            }
+          },
+          {
+            "target": "compared_with",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('compared_with')"
+            }
+          },
+          {
+            "target": "text",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('updated_document')) or {}).get('text')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "reply"
+}

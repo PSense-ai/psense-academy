@@ -1,0 +1,83 @@
+{
+  "id": "7ac4a753-3ef3-5fd3-8516-0c4e00a6b948",
+  "node_name": "plan_order",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "plan_order",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order_id",
+            "source": "order_id"
+          },
+          {
+            "target": "decision",
+            "compute": {
+              "op": "expr",
+              "expr": "record['_decision']['decision']"
+            }
+          },
+          {
+            "target": "lines",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'sku': l['sku'], 'name': l['name'], 'qty': l['qty'], 'unit_price': l['unit_price'], 'line_total': l['line_total'], 'stock_before': l['stock_before'], 'stock_after': (l['stock_before'] - l['qty']) if (record['_decision']['decision'] == 'fulfil') else l['stock_before']} for l in record['lines']]"
+            }
+          },
+          {
+            "target": "to_take",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'sku': l['sku'], 'qty': l['qty'], 'minus_qty': -l['qty']} for l in record['lines']] if (record['_decision']['decision'] == 'fulfil') else []"
+            }
+          },
+          {
+            "target": "skus",
+            "source": "skus"
+          },
+          {
+            "target": "low_stock",
+            "compute": {
+              "op": "expr",
+              "expr": "[{'sku': l['sku'], 'name': l['name'], 'left': l['stock_before'] - l['qty']} for l in record['lines'] if (record['_decision']['decision'] == 'fulfil') and l['stock_before'] - l['qty'] <= 5]"
+            }
+          },
+          {
+            "target": "problems",
+            "source": "problems"
+          },
+          {
+            "target": "customer_name",
+            "source": "customer_name"
+          },
+          {
+            "target": "customer_email",
+            "source": "customer_email"
+          },
+          {
+            "target": "ship_to",
+            "source": "ship_to"
+          },
+          {
+            "target": "postcode",
+            "source": "postcode"
+          },
+          {
+            "target": "currency",
+            "source": "currency"
+          }
+        ]
+      }
+    }
+  },
+  "label": "plan_order"
+}

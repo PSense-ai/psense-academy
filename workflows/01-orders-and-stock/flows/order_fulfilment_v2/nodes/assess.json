@@ -1,0 +1,46 @@
+{
+  "id": "4721993c-88a8-5a18-82af-e2f6f5e7200c",
+  "node_name": "assess",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "assess",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "[p for p in {p: 0 for p in [l['problem'] for l in record['lines'] if l['problem']] + record['order_problems']}]"
+            }
+          },
+          {
+            "target": "problem_count",
+            "compute": {
+              "op": "expr",
+              "expr": "len([l for l in record['lines'] if l['problem']]) + len(record['order_problems'])"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "assess"
+}

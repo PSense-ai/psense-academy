@@ -1,0 +1,28 @@
+{
+  "id": "1b9ec6b2-7f5a-5fc4-8627-404fa752e25d",
+  "node_name": "create_label",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.http.http_outbound",
+  "class_name": "HTTPOutbound",
+  "node_config": {
+    "operation": {
+      "operation_type": "POST",
+      "operation_name": "create_label",
+      "operation_params": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "optional_properties": {
+      "host": "127.0.0.1",
+      "port": 8000,
+      "ssl": false,
+      "timeout": 30,
+      "retries": 1,
+      "response_type": "auto"
+    }
+  },
+  "label": "create_label"
+}

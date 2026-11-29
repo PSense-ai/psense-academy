@@ -1,0 +1,46 @@
+{
+  "id": "ad6f6515-f841-5105-8b9c-54dbb113bc83",
+  "node_name": "label_failed",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "label_failed",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "status",
+            "const": "label_failed"
+          },
+          {
+            "target": "stock_taken",
+            "const": true
+          },
+          {
+            "target": "ticket_id",
+            "source": "ticket_id"
+          },
+          {
+            "target": "label",
+            "const": null
+          },
+          {
+            "target": "problems",
+            "compute": {
+              "op": "expr",
+              "expr": "['no shipping label: the courier did not answer']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "label_failed"
+}

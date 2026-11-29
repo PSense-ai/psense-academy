@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "each_section",
+      "to_node": "one_section",
+      "connection_name": "each_section_to_one_section",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "one_section",
+      "to_node": "summarize_section",
+      "connection_name": "one_section_to_summarize_section",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "summarize_section",
+      "to_node": "check_quote",
+      "connection_name": "summarize_section_to_check_quote",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "check_quote",
+      "to_node": "end_marker",
+      "connection_name": "check_quote_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "d60cb7be-9ec2-51d6-b9e6-bf3a3368ec32",
+  "node_name": "audit_ticket",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "audit_ticket",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "ticket_type",
+            "const": "EXPENSE_AUDIT"
+          },
+          {
+            "target": "ticket_name",
+            "compute": {
+              "op": "expr",
+              "expr": "'Receipt ' + str(record.get('file_name')) + ': ' + ((record.get('problems') or ['needs a check'])[0])[:110]"
+            }
+          },
+          {
+            "target": "label",
+            "compute": {
+              "op": "expr",
+              "expr": "'Receipt from ' + (record.get('vendor') or 'an unknown vendor') + ' needs a person'"
+            }
+          },
+          {
+            "target": "status",
+            "const": "PENDING"
+          },
+          {
+            "target": "priority",
+            "const": 4
+          },
+          {
+            "target": "user_name",
+            "const": "receipt_ledger_v2 flow"
+          },
+          {
+            "target": "tags",
+            "compute": {
+              "op": "expr",
+              "expr": "['expense', 'audit']"
+            }
+          },
+          {
+            "target": "ticket_config",
+            "compute": {
+              "op": "expr",
+              "expr": "{'receipt_id': record.get('receipt_id')}"
+            }
+          },
+          {
+            "target": "domain_payload",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "audit_ticket"
+}

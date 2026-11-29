@@ -1,0 +1,47 @@
+{
+  "id": "70cac0f0-2e23-5735-b8e0-d5dbc86a6a4a",
+  "node_name": "not_found",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "not_found",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          },
+          {
+            "target": "status",
+            "const": "file_not_found"
+          },
+          {
+            "target": "ticket_id",
+            "const": ""
+          },
+          {
+            "target": "journal",
+            "compute": {
+              "op": "expr",
+              "expr": "[]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "not_found"
+}

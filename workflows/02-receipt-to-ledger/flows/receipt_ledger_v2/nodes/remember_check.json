@@ -1,0 +1,46 @@
+{
+  "id": "0ad8c21a-b830-5248-bb65-67c41a5a160c",
+  "node_name": "remember_check",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "remember_check",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "check",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "remember_check"
+}

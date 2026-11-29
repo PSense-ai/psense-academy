@@ -1,0 +1,34 @@
+{
+    "connections": [
+        {
+            "from_node": "start_marker",
+            "to_node": "stock_listener",
+            "connection_name": "start_marker_to_stock_listener",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "stock_listener",
+            "to_node": "prepare_stock",
+            "connection_name": "stock_listener_to_prepare_stock",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "prepare_stock",
+            "to_node": "save_stock",
+            "connection_name": "prepare_stock_to_save_stock",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "save_stock",
+            "to_node": "reply_stock",
+            "connection_name": "save_stock_to_reply_stock",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "reply_stock",
+            "to_node": "end_marker",
+            "connection_name": "reply_stock_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

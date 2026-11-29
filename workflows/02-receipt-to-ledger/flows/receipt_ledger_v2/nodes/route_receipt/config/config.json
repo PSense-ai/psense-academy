@@ -1,0 +1,6 @@
+{
+  "flow_name": "route_receipt",
+  "flow_description": "Container node - route_receipt",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

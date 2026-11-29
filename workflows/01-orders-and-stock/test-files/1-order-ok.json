@@ -1,0 +1,25 @@
+{
+  "order_id": "ORD-2001",
+  "customer": {
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@riverbend.example"
+  },
+  "ship_to": {
+    "city": "Portland",
+    "postcode": "97201",
+    "country": "US"
+  },
+  "currency": "USD",
+  "items": [
+    {
+      "sku": "MUG-BLUE",
+      "qty": 2,
+      "unit_price": 12.5
+    },
+    {
+      "sku": "TEE-M",
+      "qty": 1,
+      "unit_price": 19.99
+    }
+  ]
+}

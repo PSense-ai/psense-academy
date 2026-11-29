@@ -1,0 +1,90 @@
+{
+  "id": "32fdc0d2-970d-5e5b-b4f7-050357f1b4ca",
+  "node_name": "read_receipt",
+  "node_nature": "ML",
+  "node_type": "PROCESS",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "read_receipt",
+      "operation_params": {
+        "prompt_inline": "Read the receipt in the image and copy what is printed on it. Do not calculate, round or correct anything.\n- vendor: the shop name. date: the date exactly as printed. currency: the currency code if one is printed, else \"\".\n- line_items: one entry per purchased item, with the amount printed at the end of its line. Do not include subtotal, tax or total lines.\n- subtotal, tax, total: the amounts printed on those lines, or null if a line is not there.\nIf the image is not a receipt, return an empty line_items list and total 0.",
+        "system_prompt": "You read receipts. You copy what is printed. You never calculate, round or correct a number.",
+        "output_contract": {
+          "type": "object",
+          "required": [
+            "vendor",
+            "date",
+            "line_items",
+            "total"
+          ],
+          "properties": {
+            "vendor": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "line_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "description",
+                  "amount"
+                ],
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "subtotal": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "tax": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "total": {
+              "type": "number"
+            }
+          }
+        },
+        "image_field": "image_path",
+        "retries": 1,
+        "output_key": "extracted"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "qwen3-vl:4b-instruct",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 600,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0,
+      "max_tokens": 900
+    }
+  },
+  "label": "read_receipt"
+}

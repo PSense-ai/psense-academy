@@ -1,0 +1,29 @@
+{
+  "id": "8e7db293-cc43-5d4c-94fa-ae11242bae31",
+  "node_name": "slack_post",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.http.http_outbound",
+  "class_name": "HTTPOutbound",
+  "node_config": {
+    "operation": {
+      "operation_type": "POST",
+      "operation_name": "services/${env:SLACK_WEBHOOK_PATH:not-set}",
+      "operation_params": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "optional_properties": {
+      "host": "hooks.slack.com",
+      "port": 443,
+      "ssl": true,
+      "verify_ssl": true,
+      "timeout": 10,
+      "retries": 1,
+      "response_type": "auto"
+    }
+  },
+  "label": "slack_post"
+}

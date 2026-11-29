@@ -1,0 +1,22 @@
+{
+  "id": "8216303e-f564-5943-9074-316318c173aa",
+  "node_name": "raise_hold_review",
+  "node_nature": "TASK",
+  "node_type": "TASK",
+  "module_path": "workflow.psense.task_node",
+  "class_name": "TaskNode",
+  "node_config": {
+    "ticket_type": "ORDER_REVIEW",
+    "engine_config": {
+      "env": "DEMO",
+      "connection_string": "mongodb://localhost:27017",
+      "db_name": "ticket_db",
+      "collection_name": "tickets"
+    },
+    "operation": {
+      "operation_type": "CREATE_TICKET",
+      "operation_name": "raise_hold_review"
+    }
+  },
+  "label": "raise_hold_review"
+}

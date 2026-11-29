@@ -1,0 +1,26 @@
+{
+  "id": "ad7547ce-cc94-5970-9af4-647f9b161e51",
+  "node_name": "receipt_in",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "LISTENER",
+  "module_path": "node.psense.http.http_listener",
+  "class_name": "HTTPListener",
+  "node_config": {
+    "optional_properties": {
+      "port": 8000,
+      "listener_port": 8000,
+      "hitl_response": "accepted",
+      "response_timeout_seconds": 900,
+      "delivery_guarantee": "best_effort",
+      "ssl_enabled": false,
+      "auth_enabled": false,
+      "schema_validation_enabled": true
+    },
+    "operation": {
+      "operation_name": "receipt_uploaded_v2",
+      "operation_type": "POST"
+    },
+    "schema_path": "resources/schemas/receipt.schema.json"
+  },
+  "label": "receipt_in"
+}

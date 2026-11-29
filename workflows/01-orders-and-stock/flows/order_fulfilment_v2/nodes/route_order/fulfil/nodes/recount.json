@@ -1,0 +1,35 @@
+{
+  "id": "494ca0d2-4644-5c79-a841-e2ebe8074942",
+  "node_name": "recount",
+  "node_nature": "CONTAINER",
+  "node_type": "PARALLEL_GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "all_paths"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "order",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "held",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "recount",
+  "node_format": "subflow"
+}

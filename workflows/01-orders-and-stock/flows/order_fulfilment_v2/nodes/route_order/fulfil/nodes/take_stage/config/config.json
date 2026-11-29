@@ -1,0 +1,6 @@
+{
+  "flow_name": "take_stage",
+  "flow_description": "Container node - take_stage",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

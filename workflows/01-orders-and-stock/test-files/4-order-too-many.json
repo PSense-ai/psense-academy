@@ -1,0 +1,20 @@
+{
+  "order_id": "ORD-2004",
+  "customer": {
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@riverbend.example"
+  },
+  "ship_to": {
+    "city": "Portland",
+    "postcode": "97201",
+    "country": "US"
+  },
+  "currency": "USD",
+  "items": [
+    {
+      "sku": "CAP-RED",
+      "qty": 5,
+      "unit_price": 15
+    }
+  ]
+}

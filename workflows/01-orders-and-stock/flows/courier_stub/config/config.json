@@ -1,0 +1,6 @@
+{
+  "flow_name": "courier_stub",
+  "flow_description": "Stand-in courier for demos: POST /create_label returns a tracking number. Postcode 00000 is refused (422), which plays the courier being down. No script.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

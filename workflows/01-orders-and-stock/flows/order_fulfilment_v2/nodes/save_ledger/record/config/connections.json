@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "save_ledger",
+      "to_node": "write_ledger",
+      "connection_name": "save_ledger_to_write_ledger",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_ledger",
+      "to_node": "add_total",
+      "connection_name": "write_ledger_to_add_total",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "add_total",
+      "to_node": "read_ledger",
+      "connection_name": "add_total_to_read_ledger",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_ledger",
+      "to_node": "end_marker",
+      "connection_name": "read_ledger_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "ship_or_review",
+      "to_node": "take_ticket",
+      "connection_name": "ship_or_review_to_take_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "take_ticket",
+      "to_node": "raise_take_review",
+      "connection_name": "take_ticket_to_raise_take_review",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "raise_take_review",
+      "to_node": "stock_changed",
+      "connection_name": "raise_take_review_to_stock_changed",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "stock_changed",
+      "to_node": "end_marker",
+      "connection_name": "stock_changed_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

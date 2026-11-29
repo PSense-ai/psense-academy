@@ -1,0 +1,76 @@
+{
+  "id": "7531213c-a39a-557c-a194-93a2df482c0b",
+  "node_name": "take_ticket",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "take_ticket",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "ticket_type",
+            "const": "ORDER_REVIEW"
+          },
+          {
+            "target": "ticket_name",
+            "compute": {
+              "op": "expr",
+              "expr": "'Order ' + str(record.get('order_id')) + ' (stock_changed): ' + 'stock changed before it could be taken: ' + ', '.join(record.get('untaken') or [])"
+            }
+          },
+          {
+            "target": "label",
+            "compute": {
+              "op": "expr",
+              "expr": "'Order for ' + (record.get('customer_name') or 'a customer') + ' needs a person'"
+            }
+          },
+          {
+            "target": "status",
+            "const": "PENDING"
+          },
+          {
+            "target": "priority",
+            "const": 9
+          },
+          {
+            "target": "user_name",
+            "const": "order_fulfilment_v2 flow"
+          },
+          {
+            "target": "tags",
+            "compute": {
+              "op": "expr",
+              "expr": "['order', 'stock_changed']"
+            }
+          },
+          {
+            "target": "ticket_config",
+            "compute": {
+              "op": "expr",
+              "expr": "{'order_id': record.get('order_id')}"
+            }
+          },
+          {
+            "target": "domain_payload",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "take_ticket"
+}

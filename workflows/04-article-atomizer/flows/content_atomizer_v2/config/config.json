@@ -1,0 +1,6 @@
+{
+  "flow_name": "content_atomizer_v2",
+  "flow_description": "The article atomizer, built from nodes with no scripts: mappings cut the article into sections, the local AI model reads each one, a mapping keeps only quotes found word for word, the model writes a summary and a newsletter blurb, the blurb's words are counted (one rewrite if outside 40-70), and MongoDB stores it. Trigger: POST /atomize_content_v2.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

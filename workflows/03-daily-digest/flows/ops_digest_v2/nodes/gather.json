@@ -1,0 +1,47 @@
+{
+  "id": "214e6b9a-b9a8-58b7-8ba5-0766d72976ed",
+  "node_name": "gather",
+  "node_nature": "CONTAINER",
+  "node_type": "PARALLEL_GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "all_paths"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "request",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "sales",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "leads",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "work",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "history",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "gather",
+  "node_format": "subflow"
+}

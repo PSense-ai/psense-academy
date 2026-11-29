@@ -1,0 +1,4 @@
+{
+  "path_name": "slack",
+  "condition": "send == `true` && (slack_switch == `true` || slack_switch == 'true')"
+}

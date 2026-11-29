@@ -1,0 +1,4 @@
+{
+  "path_name": "record",
+  "condition": "result.status != 'duplicate_order'"
+}

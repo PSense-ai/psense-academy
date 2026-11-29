@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_receipt",
+      "to_node": "audit_ticket",
+      "connection_name": "route_receipt_to_audit_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "audit_ticket",
+      "to_node": "raise_audit",
+      "connection_name": "audit_ticket_to_raise_audit",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "raise_audit",
+      "to_node": "needs_audit",
+      "connection_name": "raise_audit_to_needs_audit",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "needs_audit",
+      "to_node": "end_marker",
+      "connection_name": "needs_audit_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

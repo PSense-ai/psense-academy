@@ -1,0 +1,6 @@
+{
+  "flow_name": "ship_or_review",
+  "flow_description": "Container node - ship_or_review",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

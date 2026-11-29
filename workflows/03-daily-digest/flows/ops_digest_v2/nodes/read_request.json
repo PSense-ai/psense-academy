@@ -1,0 +1,41 @@
+{
+  "id": "76a05313-c4ff-5ec8-8f90-580f973f62e2",
+  "node_name": "read_request",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "read_request",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "send",
+            "compute": {
+              "op": "expr",
+              "expr": "record.get('send') if record.get('send') in (True, False) else ((record.get('payload') or {}).get('send') if (record.get('payload') or {}).get('send') in (True, False) else True)"
+            }
+          },
+          {
+            "target": "trigger",
+            "compute": {
+              "op": "expr",
+              "expr": "'scheduled' if record.get('trigger_type') == 'scheduled' else 'manual'"
+            }
+          },
+          {
+            "target": "slack_switch",
+            "const": "${env:SLACK_DIGEST_ENABLED:false}"
+          }
+        ]
+      }
+    }
+  },
+  "label": "read_request"
+}

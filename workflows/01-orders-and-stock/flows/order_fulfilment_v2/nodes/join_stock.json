@@ -1,0 +1,46 @@
+{
+  "id": "c8de7f24-1c6e-5427-a824-436d3a9084cf",
+  "node_name": "join_stock",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "join_stock",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "order.data.proto_data"
+              ]
+            }
+          },
+          {
+            "target": "stock",
+            "compute": {
+              "op": "expr",
+              "expr": "{d['sku']: {'name': d.get('name'), 'left': d.get('stock'), 'taken_before': record['order']['data']['proto_data'].get('order_id') in (d.get('applied_orders') or [])} for d in ((record['stock']['data']['proto_data'].get('operation_result') or {}).get('documents') or [])}"
+            }
+          },
+          {
+            "target": "stock_read_failed",
+            "compute": {
+              "op": "expr",
+              "expr": "'_psense_error' in record['stock']['data']['proto_data']"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "join_stock"
+}
