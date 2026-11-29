@@ -1,0 +1,13 @@
+{
+  "task_id": "PRJ-142",
+  "project": "Website redesign",
+  "milestone": "Design sign-off",
+  "client_id": "C-1001",
+  "client_name": "Meridian Freight",
+  "client_email": "accounts@meridianfreight.example",
+  "hourly_rate": 85,
+  "logged_hours": 42.5,
+  "discount_pct": 10,
+  "tax_pct": 18,
+  "currency": "USD"
+}

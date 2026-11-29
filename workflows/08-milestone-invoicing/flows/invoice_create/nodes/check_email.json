@@ -1,0 +1,16 @@
+{
+  "id": "node_93261fc2-dc2c-4e32-9807-03b292b6fcd9",
+  "node_name": "check_email",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "Adds a problem when the client email is missing or is not an email address.",
+  "node_config": {
+    "expression": "(record.get('problems') or []) + ([] if re.fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', record.get('client_email') or '') else ['client_email is missing or is not an email address'])",
+    "output_field": "problems"
+  },
+  "node_vendor": "GENERIC",
+  "label": "check_email",
+  "image": ""
+}

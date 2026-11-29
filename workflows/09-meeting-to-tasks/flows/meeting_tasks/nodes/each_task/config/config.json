@@ -1,0 +1,6 @@
+{
+    "flow_name": "each_task",
+    "flow_description": "Container node - each_task",
+    "flow_type": "INTEGRATION",
+    "flow_nature": "MAIN_FLOW"
+}

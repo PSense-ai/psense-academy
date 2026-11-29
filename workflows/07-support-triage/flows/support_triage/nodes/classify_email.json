@@ -1,0 +1,45 @@
+{
+  "id": "node_0cdf6adf-4041-4bb1-b84b-f566bd449d7d",
+  "node_name": "classify_email",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_type": "PROCESS",
+  "node_nature": "ML",
+  "label": "classify_email",
+  "node_config": {
+    "operation": {
+      "operation_type": "CLASSIFY",
+      "operation_name": "classify_email",
+      "operation_params": {
+        "labels": [
+          "critical_bug",
+          "billing",
+          "faq"
+        ],
+        "label_descriptions": {
+          "critical_bug": "The product is down, broken or losing data and it is stopping the customer's work right now.",
+          "billing": "About invoices, charges, refunds, payment methods, seats or subscription plans.",
+          "faq": "A how-to or general question about using the product, and anything that fits neither other label."
+        },
+        "input_template": "Subject: {{ data.subject }}\n\n{{ data.body }}",
+        "retries": 2,
+        "output_key": "triage"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "${LLM_MODEL:-qwen2.5:latest}",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0,
+      "max_tokens": 300
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "PRJ-163",
+  "project": "Data migration",
+  "milestone": "Kick-off",
+  "client_id": "C-1003",
+  "client_name": "Pinecrest Dental",
+  "client_email": "billing@pinecrest.example",
+  "hourly_rate": 90,
+  "logged_hours": 0,
+  "discount_pct": 0,
+  "tax_pct": 18,
+  "currency": "USD"
+}

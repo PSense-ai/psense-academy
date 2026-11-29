@@ -1,0 +1,37 @@
+{
+  "id": "node_766e58f7-52bc-4dd9-a857-72fc8b86383d",
+  "node_name": "export_database",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import gzip\nimport os\n\npd = input[\"proto_data\"] or {}\nbackup = dict(pd.get(\"backup\") or {})\n# Where and what to back up comes from the settings in .env, never from the request.\nfolder = os.environ.get(\"BACKUP_DIR\", \"\").strip() or os.path.join(os.path.expanduser(\"~\"), \"psense_backups\", \"primary\")\nwanted = [name.strip() for name in os.environ.get(\"BACKUP_DATABASES\", \"\").split(\",\") if name.strip()]\npath, counts, error = os.path.join(folder, str(backup.get(\"file_name\"))), {}, \"\"\ntry:\n    from bson import json_util\n    from pymongo import MongoClient\n    os.makedirs(folder, exist_ok=True)\n    client = MongoClient(os.environ.get(\"BACKUP_MONGO_URI\", \"\").strip() or \"mongodb://localhost:27017\", serverSelectionTimeoutMS=5000)\n    databases = wanted or [name for name in client.list_database_names() if name not in (\"admin\", \"config\", \"local\")]\n    with gzip.open(path, \"wt\", encoding=\"utf-8\") as archive:  # one line per document\n        for db in databases:\n            for name in sorted(client[db].list_collection_names()):\n                counts[db + \".\" + name] = 0\n                for doc in client[db][name].find({}):\n                    archive.write(json_util.dumps({\"db\": db, \"collection\": name, \"doc\": doc}) + \"\\n\")\n                    counts[db + \".\" + name] += 1\n    client.close()\nexcept Exception as problem:\n    # A failed export must still reach the check and the alert, so it is recorded, not raised.\n    error = type(problem).__name__ + \": \" + str(problem)[:300]\nbackup.update(folder=folder, path=path, databases=len({key.split(\".\")[0] for key in counts}), collections=len(counts),\n              documents=sum(counts.values()), dump_error=error)\noutput[\"proto_header\"] = {\"backup\": backup}\noutput[\"body\"] = backup\n",
+    "script_path": "resources\\export_database\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import gzip\nimport os\n\npd = input[\"proto_data\"] or {}\nbackup = dict(pd.get(\"backup\") or {})\n# Where and what to back up comes from the settings in .env, never from the request.\nfolder = os.environ.get(\"BACKUP_DIR\", \"\").strip() or os.path.join(os.path.expanduser(\"~\"), \"psense_backups\", \"primary\")\nwanted = [name.strip() for name in os.environ.get(\"BACKUP_DATABASES\", \"\").split(\",\") if name.strip()]\npath, counts, error = os.path.join(folder, str(backup.get(\"file_name\"))), {}, \"\"\ntry:\n    from bson import json_util\n    from pymongo import MongoClient\n    os.makedirs(folder, exist_ok=True)\n    client = MongoClient(os.environ.get(\"BACKUP_MONGO_URI\", \"\").strip() or \"mongodb://localhost:27017\", serverSelectionTimeoutMS=5000)\n    databases = wanted or [name for name in client.list_database_names() if name not in (\"admin\", \"config\", \"local\")]\n    with gzip.open(path, \"wt\", encoding=\"utf-8\") as archive:  # one line per document\n        for db in databases:\n            for name in sorted(client[db].list_collection_names()):\n                counts[db + \".\" + name] = 0\n                for doc in client[db][name].find({}):\n                    archive.write(json_util.dumps({\"db\": db, \"collection\": name, \"doc\": doc}) + \"\\n\")\n                    counts[db + \".\" + name] += 1\n    client.close()\nexcept Exception as problem:\n    # A failed export must still reach the check and the alert, so it is recorded, not raised.\n    error = type(problem).__name__ + \": \" + str(problem)[:300]\nbackup.update(folder=folder, path=path, databases=len({key.split(\".\")[0] for key in counts}), collections=len(counts),\n              documents=sum(counts.values()), dump_error=error)\noutput[\"proto_header\"] = {\"backup\": backup}\noutput[\"body\"] = backup\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "export_database"
+}

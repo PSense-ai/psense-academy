@@ -1,0 +1,16 @@
+{
+  "id": "node_be52116f-aea9-4c3d-9176-e9e0e48a2059",
+  "node_name": "make_number",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The invoice number comes from the task id, so the same milestone always gives the same invoice.",
+  "node_config": {
+    "expression": "'INV-' + str(record.get('task_id') or '').strip()",
+    "output_field": "invoice_number"
+  },
+  "node_vendor": "GENERIC",
+  "label": "make_number",
+  "image": ""
+}

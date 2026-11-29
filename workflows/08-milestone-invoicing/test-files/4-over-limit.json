@@ -1,0 +1,13 @@
+{
+  "task_id": "PRJ-170",
+  "project": "Warehouse system",
+  "milestone": "Go-live",
+  "client_id": "C-1004",
+  "client_name": "Atlas Freight Solutions",
+  "client_email": "ap@atlasfreight.example",
+  "hourly_rate": 150,
+  "logged_hours": 160,
+  "discount_pct": 0,
+  "tax_pct": 18,
+  "currency": "USD"
+}

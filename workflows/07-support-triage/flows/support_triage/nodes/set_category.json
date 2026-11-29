@@ -1,0 +1,16 @@
+{
+  "id": "node_559305ad-68cc-40ce-bdb9-207a34c24b81",
+  "node_name": "set_category",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The model's label, in lower case, or other when it is not one of the three labels.",
+  "node_config": {
+    "expression": "str((record.get('triage') or {}).get('label') or '').strip().lower() if str((record.get('triage') or {}).get('label') or '').strip().lower() in ('critical_bug', 'billing', 'faq') else 'other'",
+    "output_field": "category"
+  },
+  "node_vendor": "GENERIC",
+  "label": "set_category",
+  "image": ""
+}

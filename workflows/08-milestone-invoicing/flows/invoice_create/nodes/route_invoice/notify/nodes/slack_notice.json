@@ -1,0 +1,34 @@
+{
+  "id": "node_27465ba2-789c-428d-acda-7debb059b010",
+  "node_name": "slack_notice",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.http.http_outbound",
+  "class_name": "HTTPOutbound",
+  "node_vendor": "GENERIC",
+  "node_config": {
+    "operation": {
+      "operation_type": "POST",
+      "operation_name": "services/{slack_path}",
+      "operation_params": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    "optional_properties": {
+      "host": "hooks.slack.com",
+      "port": 443,
+      "ssl": true,
+      "verify_ssl": true,
+      "timeout": 10,
+      "retries": 1,
+      "retry_delay": 1,
+      "response_type": "auto",
+      "circuit_breaker": {
+        "enabled": false
+      }
+    }
+  },
+  "label": "slack_notice"
+}

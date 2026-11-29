@@ -1,0 +1,6 @@
+{
+  "flow_name": "invoice_create",
+  "flow_description": "Turns a finished project milestone into an invoice with exact decimal sums: a correct invoice is stored ready to send (and noticed in Slack when set up), a doubtful one becomes a review ticket.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

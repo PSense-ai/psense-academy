@@ -1,0 +1,27 @@
+{
+    "id": "node_af228658-b67f-46dd-a21a-37e0c4634ebe",
+    "node_name": "raise_approval",
+    "node_nature": "TASK",
+    "node_type": "TASK",
+    "module_path": "workflow.psense.task_node",
+    "class_name": "TaskNode",
+    "label": "raise_approval",
+    "node_config": {
+        "ticket_type": "CONTENT_APPROVAL",
+        "engine_config": {
+            "env": "dev",
+            "connection_string": "mongodb://localhost:27017",
+            "db_name": "ticket_db",
+            "collection_name": "tickets"
+        },
+        "operation": {
+            "operation_type": "CREATE_TICKET",
+            "operation_name": "raise_content_approval"
+        },
+        "optional_properties": {
+            "hitl_config": {
+                "auto_populate": true
+            }
+        }
+    }
+}

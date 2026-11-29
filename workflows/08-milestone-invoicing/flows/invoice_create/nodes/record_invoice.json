@@ -1,0 +1,37 @@
+{
+  "id": "node_61c94906-0266-4901-b9bc-eac1bf7ee362",
+  "node_name": "record_invoice",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack or the ticket service refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_invoice\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\nif lane in failed and not outcome.get(\"status\"):\n    outcome = {\"review\": {\"status\": \"review_ticket_failed\", \"slack_notice\": \"none\"},\n               \"notify\": {\"status\": \"ready_to_send\", \"slack_notice\": \"failed\"}}.get(lane, {})\n# The invoice comes from the message as it entered the gate: some lane steps drop the header.\ninvoice = dict(outer.get(\"invoice\") or (data.get(\"proto_header\") or {}).get(\"invoice\") or {})\nrecord = {key: value for key, value in invoice.items() if key != \"slack_ready\"}\nstatus = outcome.get(\"status\") or \"needs_review\"\n# Safety net: an invoice with a problem is never marked ready, whatever lane it came through.\nif invoice.get(\"problems\") and status == \"ready_to_send\":\n    status = \"needs_review\"\nrecord.update(status=status, ticket_id=outcome.get(\"ticket_id\") or \"\",\n              slack_notice=outcome.get(\"slack_notice\") or \"none\",\n              sent_to_client=False)  # this flow stores the invoice; it never sends it to the client\nnumber = invoice.get(\"invoice_number\") or \"INV-unknown\"\noutput[\"proto_header\"] = {\"invoice_number\": number, **record}\noutput[\"body\"] = {\"invoice_number\": number, \"update\": {\"$set\": record}}\n",
+    "script_path": "resources\\record_invoice\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack or the ticket service refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_invoice\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\nif lane in failed and not outcome.get(\"status\"):\n    outcome = {\"review\": {\"status\": \"review_ticket_failed\", \"slack_notice\": \"none\"},\n               \"notify\": {\"status\": \"ready_to_send\", \"slack_notice\": \"failed\"}}.get(lane, {})\n# The invoice comes from the message as it entered the gate: some lane steps drop the header.\ninvoice = dict(outer.get(\"invoice\") or (data.get(\"proto_header\") or {}).get(\"invoice\") or {})\nrecord = {key: value for key, value in invoice.items() if key != \"slack_ready\"}\nstatus = outcome.get(\"status\") or \"needs_review\"\n# Safety net: an invoice with a problem is never marked ready, whatever lane it came through.\nif invoice.get(\"problems\") and status == \"ready_to_send\":\n    status = \"needs_review\"\nrecord.update(status=status, ticket_id=outcome.get(\"ticket_id\") or \"\",\n              slack_notice=outcome.get(\"slack_notice\") or \"none\",\n              sent_to_client=False)  # this flow stores the invoice; it never sends it to the client\nnumber = invoice.get(\"invoice_number\") or \"INV-unknown\"\noutput[\"proto_header\"] = {\"invoice_number\": number, **record}\noutput[\"body\"] = {\"invoice_number\": number, \"update\": {\"$set\": record}}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "record_invoice"
+}

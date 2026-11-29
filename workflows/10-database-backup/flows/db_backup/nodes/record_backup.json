@@ -1,0 +1,37 @@
+{
+  "id": "node_f51cc0c3-0537-440a-be4b-588a8c9f721f",
+  "node_name": "record_backup",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (the copy, or Slack refusing the alert) stops its lane; SCD notes it here.\nstopped = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_backup\"]\nlane = next(iter(pd), None) or (stopped[0] if stopped else \"quiet\")\ndata = (pd.get(lane) or {}).get(\"data\") or {}\nbody = data.get(\"proto_data\")\nfailed = lane in stopped or (isinstance(body, dict) and \"_psense_error\" in body)\nbackup = dict((data.get(\"proto_header\") or {}).get(\"backup\") or outer.get(\"backup\") or {})\nproblems = list(backup.get(\"problems\") or [])\nif lane == \"good\" and (failed or not backup.get(\"offsite_ok\")):\n    status, alert = \"offsite_failed\", \"not sent\"\n    problems.append(\"the archive is good, but the second copy could not be made\")\nelif lane == \"good\":\n    status, alert = \"backed_up\", \"not needed\"\nelif lane == \"bad\":\n    status, alert = \"backup_failed\", \"failed\" if failed else \"sent\"\nelse:\n    status, alert = \"backup_failed\", \"not set up\"\n# Only file names and numbers are logged: the log never shows where this computer keeps its files.\nkeys = (\"created_at\", \"trigger\", \"file_name\", \"databases\", \"collections\", \"documents\", \"documents_read_back\",\n        \"size_bytes\", \"previous_size_bytes\", \"min_bytes\", \"pruned\", \"archives_kept\")\nrecord = {key: backup.get(key) for key in keys}\nrecord.update(status=status, alert=alert, problems=problems)\nbackup_id = backup.get(\"backup_id\") or \"B-unknown\"\noutput[\"proto_header\"] = {\"backup_id\": backup_id, **record}\noutput[\"body\"] = {\"backup_id\": backup_id, \"update\": {\"$set\": record}}\n",
+    "script_path": "resources\\record_backup\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (the copy, or Slack refusing the alert) stops its lane; SCD notes it here.\nstopped = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_backup\"]\nlane = next(iter(pd), None) or (stopped[0] if stopped else \"quiet\")\ndata = (pd.get(lane) or {}).get(\"data\") or {}\nbody = data.get(\"proto_data\")\nfailed = lane in stopped or (isinstance(body, dict) and \"_psense_error\" in body)\nbackup = dict((data.get(\"proto_header\") or {}).get(\"backup\") or outer.get(\"backup\") or {})\nproblems = list(backup.get(\"problems\") or [])\nif lane == \"good\" and (failed or not backup.get(\"offsite_ok\")):\n    status, alert = \"offsite_failed\", \"not sent\"\n    problems.append(\"the archive is good, but the second copy could not be made\")\nelif lane == \"good\":\n    status, alert = \"backed_up\", \"not needed\"\nelif lane == \"bad\":\n    status, alert = \"backup_failed\", \"failed\" if failed else \"sent\"\nelse:\n    status, alert = \"backup_failed\", \"not set up\"\n# Only file names and numbers are logged: the log never shows where this computer keeps its files.\nkeys = (\"created_at\", \"trigger\", \"file_name\", \"databases\", \"collections\", \"documents\", \"documents_read_back\",\n        \"size_bytes\", \"previous_size_bytes\", \"min_bytes\", \"pruned\", \"archives_kept\")\nrecord = {key: backup.get(key) for key in keys}\nrecord.update(status=status, alert=alert, problems=problems)\nbackup_id = backup.get(\"backup_id\") or \"B-unknown\"\noutput[\"proto_header\"] = {\"backup_id\": backup_id, **record}\noutput[\"body\"] = {\"backup_id\": backup_id, \"update\": {\"$set\": record}}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "record_backup"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Back up now",
+  "type": "object",
+  "properties": {
+    "min_bytes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

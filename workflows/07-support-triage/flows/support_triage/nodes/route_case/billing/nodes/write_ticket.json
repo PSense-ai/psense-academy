@@ -1,0 +1,37 @@
+{
+    "id": "node_6c4a6c16-332b-4f98-88ab-3ca784432eef",
+    "node_name": "write_ticket",
+    "node_nature": "TRANSFORMER",
+    "node_type": "TRANSFORMER",
+    "module_path": "node.psense.transformer.transformer",
+    "class_name": "Transformer",
+    "image": "transform",
+    "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+    "node_config": {
+        "optional_properties": {
+            "script_path": "",
+            "language": "python",
+            "entrypoint": "auto",
+            "execution_timeout_seconds": 30,
+            "isolation": "in_process",
+            "allow_network": false,
+            "preserve_strings": true
+        },
+        "operation": {},
+        "script_content": "header = dict(input[\"proto_header\"] or {})\ncase = dict(header.get(\"case\") or input[\"proto_data\"] or {})\nheader[\"case\"] = case\nsubject = str(case.get(\"subject\") or \"\")\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\n    \"ticket_type\": \"BILLING_QUERY\",\n    \"ticket_name\": \"Billing: \" + subject[:120],\n    \"label\": \"Billing email from \" + str(case.get(\"from\") or \"\"),\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"support_triage flow\",\n    \"tags\": [\"support\", \"billing\"],\n    \"ticket_config\": {\"case_id\": case.get(\"case_id\")},\n    # The whole case rides in the ticket, so the record step can read it back.\n    \"domain_payload\": {key: case.get(key) for key in\n                       (\"from\", \"subject\", \"body\", \"reason\", \"confidence\", \"category\", \"case_id\")},\n}\n",
+        "script_path": "resources/write_ticket/scripts/script.py"
+    },
+    "input_schema": {
+        "type": "object"
+    },
+    "output_schema": {
+        "type": "object"
+    },
+    "node_vendor": "GENERIC",
+    "nodeFormat": "custom",
+    "modulePath": "node.psense.transformer.transformer",
+    "script_content": "header = dict(input[\"proto_header\"] or {})\ncase = dict(header.get(\"case\") or input[\"proto_data\"] or {})\nheader[\"case\"] = case\nsubject = str(case.get(\"subject\") or \"\")\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\n    \"ticket_type\": \"BILLING_QUERY\",\n    \"ticket_name\": \"Billing: \" + subject[:120],\n    \"label\": \"Billing email from \" + str(case.get(\"from\") or \"\"),\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"support_triage flow\",\n    \"tags\": [\"support\", \"billing\"],\n    \"ticket_config\": {\"case_id\": case.get(\"case_id\")},\n    # The whole case rides in the ticket, so the record step can read it back.\n    \"domain_payload\": {key: case.get(key) for key in\n                       (\"from\", \"subject\", \"body\", \"reason\", \"confidence\", \"category\", \"case_id\")},\n}\n",
+    "script_input": "",
+    "script_output": "",
+    "label": "write_ticket"
+}

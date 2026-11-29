@@ -1,0 +1,4 @@
+{
+  "path_name": "other",
+  "condition": "is_business_email != `true`"
+}

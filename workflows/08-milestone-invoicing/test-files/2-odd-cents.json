@@ -1,0 +1,12 @@
+{
+  "task_id": "PRJ-157",
+  "project": "Mobile app",
+  "milestone": "Beta build",
+  "client_id": "C-1002",
+  "client_name": "Harborline Capital",
+  "client_email": "  Finance@Harborline.example ",
+  "hourly_rate": "72.35",
+  "logged_hours": "13.75",
+  "discount_pct": 2.5,
+  "currency": "usd"
+}

@@ -1,0 +1,12 @@
+{
+  "meeting_id": "MTG-1119-01",
+  "title": "Website redesign weekly sync",
+  "held_on": "2026-11-19",
+  "attendees": [
+    "Priya",
+    "Arjun",
+    "Neha",
+    "Sam"
+  ],
+  "transcript": "Priya: Thanks everyone. Quick update first: the client approved the homepage design yesterday.\nArjun: Good news. I will finish the checkout page mock-ups by Friday.\nPriya: Great. Neha, the staging server was slow again this morning.\nNeha: Yes, I saw that. I will move staging to the bigger server tomorrow. That one is urgent, because the client demo is on Monday.\nSam: For the demo, somebody has to prepare the test accounts.\nPriya: Sam, can you take that?\nSam: Sure, I will create ten test accounts before the demo on Monday.\nArjun: One more thing. The contact form is still sending emails to the old address.\nPriya: That is a small one. Arjun, please fix it when you have time, it is low priority.\nPriya: And I will send the meeting notes and the updated timeline to the client today.\nNeha: By the way, lunch on Thursday is on me.\nPriya: Ha, noted. That is all, thanks everyone."
+}

@@ -1,0 +1,27 @@
+{
+    "id": "node_4bbfa840-95f6-42ef-9454-d8102fa5df34",
+    "node_name": "raise_review",
+    "node_nature": "TASK",
+    "node_type": "TASK",
+    "module_path": "workflow.psense.task_node",
+    "class_name": "TaskNode",
+    "label": "raise_review",
+    "node_config": {
+        "ticket_type": "INVOICE_REVIEW",
+        "engine_config": {
+            "env": "dev",
+            "connection_string": "mongodb://localhost:27017",
+            "db_name": "ticket_db",
+            "collection_name": "tickets"
+        },
+        "operation": {
+            "operation_type": "CREATE_TICKET",
+            "operation_name": "raise_invoice_review"
+        },
+        "optional_properties": {
+            "hitl_config": {
+                "auto_populate": true
+            }
+        }
+    }
+}

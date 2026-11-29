@@ -1,0 +1,94 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "meeting_listener",
+      "connection_name": "start_marker_to_meeting_listener",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "meeting_listener",
+      "to_node": "route_input",
+      "connection_name": "meeting_listener_to_route_input",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_input",
+      "to_node": "read_transcript",
+      "connection_name": "route_input_to_read_transcript",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_transcript",
+      "to_node": "extract_tasks",
+      "connection_name": "read_transcript_to_extract_tasks",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "extract_tasks",
+      "to_node": "make_meeting",
+      "connection_name": "extract_tasks_to_make_meeting",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "make_meeting",
+      "to_node": "clean_tasks",
+      "connection_name": "make_meeting_to_clean_tasks",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "clean_tasks",
+      "to_node": "find_existing",
+      "connection_name": "clean_tasks_to_find_existing",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "find_existing",
+      "to_node": "pick_new",
+      "connection_name": "find_existing_to_pick_new",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "pick_new",
+      "to_node": "each_task",
+      "connection_name": "pick_new_to_each_task",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "each_task",
+      "to_node": "pair_tickets",
+      "connection_name": "each_task_to_pair_tickets",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "pair_tickets",
+      "to_node": "route_summary",
+      "connection_name": "pair_tickets_to_route_summary",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_summary",
+      "to_node": "build_records",
+      "connection_name": "route_summary_to_build_records",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "build_records",
+      "to_node": "save_tasks",
+      "connection_name": "build_records_to_save_tasks",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_tasks",
+      "to_node": "reply_meeting",
+      "connection_name": "save_tasks_to_reply_meeting",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply_meeting",
+      "to_node": "end_marker",
+      "connection_name": "reply_meeting_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "node_16124af3-5933-428c-95e8-1221cf3f9f9b",
+  "node_name": "extract_tasks",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_type": "PROCESS",
+  "node_nature": "ML",
+  "label": "extract_tasks",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "extract_tasks",
+      "operation_params": {
+        "prompt_inline": "List the action items in the meeting transcript below: things a person agreed to do, or was asked to do, after the meeting.\n\nRules:\n- One task per action item. Ignore news, opinions, jokes and social plans.\n- title: a short instruction that starts with a verb, at most 12 words.\n- assignee: the first name of the person who will do it, as written in the transcript, or \"unassigned\".\n- due: the deadline in the speaker's own words, for example \"Friday\" or \"tomorrow\", or \"\" if none was given.\n- priority: \"high\" if it was called urgent or it blocks something, \"low\" if it was called low priority or minor, otherwise \"medium\".\n- evidence: the one sentence from the transcript that shows the task, copied word for word.\nIf there are no action items, return an empty tasks list.\n\nMeeting: {{ data.title }} ({{ data.held_on }})\nAttendees: {{ (data.attendees or []) | join(', ') }}\n\nTRANSCRIPT\n{{ data.transcript }}",
+        "system_prompt": "You read meeting transcripts and list the action items. You report only what was said. You never invent a task, a name or a deadline.",
+        "output_contract": {
+          "type": "object",
+          "required": [
+            "tasks"
+          ],
+          "properties": {
+            "tasks": {
+              "type": "array",
+              "maxItems": 25,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "assignee",
+                  "priority"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 3
+                  },
+                  "assignee": {
+                    "type": "string"
+                  },
+                  "due": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "retries": 2,
+        "output_key": "extracted"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "${LLM_MODEL:-qwen2.5:latest}",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0,
+      "max_tokens": 1500
+    }
+  }
+}

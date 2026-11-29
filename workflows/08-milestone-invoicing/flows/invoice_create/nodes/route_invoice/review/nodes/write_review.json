@@ -1,0 +1,37 @@
+{
+    "id": "node_24704d35-ce82-46f0-993f-f35a90d726a5",
+    "node_name": "write_review",
+    "node_nature": "TRANSFORMER",
+    "node_type": "TRANSFORMER",
+    "module_path": "node.psense.transformer.transformer",
+    "class_name": "Transformer",
+    "image": "transform",
+    "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+    "node_config": {
+        "optional_properties": {
+            "script_path": "",
+            "language": "python",
+            "entrypoint": "auto",
+            "execution_timeout_seconds": 30,
+            "isolation": "in_process",
+            "allow_network": false,
+            "preserve_strings": true
+        },
+        "operation": {},
+        "script_content": "header = dict(input[\"proto_header\"] or {})\ninvoice = dict(header.get(\"invoice\") or input[\"proto_data\"] or {})\nheader[\"invoice\"] = invoice\nproblems = [str(item) for item in (invoice.get(\"problems\") or [])]\nfirst = problems[0] if problems else \"needs a check\"\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\n    \"ticket_type\": \"INVOICE_REVIEW\",\n    \"ticket_name\": \"Review invoice \" + str(invoice.get(\"invoice_number\")) + \": \" + first[:100],\n    \"label\": \"Invoice for \" + str(invoice.get(\"client_name\") or \"\") + \" needs a person\",\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"invoice_create flow\",\n    \"tags\": [\"invoice\", \"review\"],\n    \"ticket_config\": {\"invoice_number\": invoice.get(\"invoice_number\")},\n    # The whole invoice rides in the ticket, so the reviewer sees every number and every problem.\n    \"domain_payload\": dict(invoice),\n}\n",
+        "script_path": "resources/write_review/scripts/script.py"
+    },
+    "input_schema": {
+        "type": "object"
+    },
+    "output_schema": {
+        "type": "object"
+    },
+    "node_vendor": "GENERIC",
+    "nodeFormat": "custom",
+    "modulePath": "node.psense.transformer.transformer",
+    "script_content": "header = dict(input[\"proto_header\"] or {})\ninvoice = dict(header.get(\"invoice\") or input[\"proto_data\"] or {})\nheader[\"invoice\"] = invoice\nproblems = [str(item) for item in (invoice.get(\"problems\") or [])]\nfirst = problems[0] if problems else \"needs a check\"\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\n    \"ticket_type\": \"INVOICE_REVIEW\",\n    \"ticket_name\": \"Review invoice \" + str(invoice.get(\"invoice_number\")) + \": \" + first[:100],\n    \"label\": \"Invoice for \" + str(invoice.get(\"client_name\") or \"\") + \" needs a person\",\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"invoice_create flow\",\n    \"tags\": [\"invoice\", \"review\"],\n    \"ticket_config\": {\"invoice_number\": invoice.get(\"invoice_number\")},\n    # The whole invoice rides in the ticket, so the reviewer sees every number and every problem.\n    \"domain_payload\": dict(invoice),\n}\n",
+    "script_input": "",
+    "script_output": "",
+    "label": "write_review"
+}

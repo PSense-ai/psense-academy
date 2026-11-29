@@ -1,0 +1,16 @@
+{
+  "id": "node_044b3635-1c07-4d98-ab9b-274b801cda8f",
+  "node_name": "set_currency",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The currency code in capitals; USD when none is given.",
+  "node_config": {
+    "expression": "(str(record.get('currency') or '').strip() or 'USD').upper()",
+    "output_field": "currency"
+  },
+  "node_vendor": "GENERIC",
+  "label": "set_currency",
+  "image": ""
+}

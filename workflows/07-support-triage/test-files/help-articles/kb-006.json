@@ -1,0 +1,5 @@
+{
+  "doc_id": "kb-006",
+  "title": "Data retention and deletion",
+  "text": "Data retention and deletion. Closed tickets are kept for 24 months and then deleted automatically. Admins can shorten this to 6 or 12 months under Settings, then Data. Deleted tickets stay in the bin for 30 days and can be restored by an Admin. After 30 days they are removed permanently and cannot be recovered."
+}

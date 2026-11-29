@@ -1,0 +1,4 @@
+{
+  "path_name": "business_alert",
+  "condition": "is_business_email == `true` && slack_ready == `true`"
+}

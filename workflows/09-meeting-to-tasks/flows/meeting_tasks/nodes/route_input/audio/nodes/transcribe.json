@@ -1,0 +1,38 @@
+{
+  "id": "node_5a116a25-8869-43a8-bde5-76c026cd847e",
+  "node_name": "transcribe",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import builtins\nimport os\nfrom pathlib import Path\n\n# A folder that holds the faster-whisper model (see the README), or a model name such as \"large-v3\".\nMODEL = os.environ.get(\"WHISPER_MODEL\", \"\").strip() or \"large-v3\"\nLANGUAGE = \"en\"  # set to None to let the model detect the language\n\npd = dict(input[\"proto_data\"] or {})\npath = Path(str(pd.get(\"audio_path\") or \"\").strip())\nif not path.is_file():\n    raise FileNotFoundError(\"audio_path not found: \" + path.name)\n# The speech model takes about 20 seconds to load, so it is loaded once and kept for later recordings.\nmodel = getattr(builtins, \"_meeting_whisper_model\", None)\nif model is None:\n    from faster_whisper import WhisperModel\n    model = WhisperModel(MODEL, device=\"cpu\", compute_type=\"int8\")\n    builtins._meeting_whisper_model = model\nsegments, info = model.transcribe(str(path), language=LANGUAGE)\npd[\"transcription\"] = {\n    \"text\": \" \".join(part.text.strip() for part in segments).strip(),\n    \"language\": info.language,\n    \"audio_seconds\": round(float(info.duration), 1),\n    \"provider\": \"faster-whisper, run on this computer\",\n}\noutput[\"body\"] = pd\n",
+    "script_path": "resources/transcribe/scripts/script.py",
+    "execution_timeout_seconds": 600
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import builtins\nimport os\nfrom pathlib import Path\n\n# A folder that holds the faster-whisper model (see the README), or a model name such as \"large-v3\".\nMODEL = os.environ.get(\"WHISPER_MODEL\", \"\").strip() or \"large-v3\"\nLANGUAGE = \"en\"  # set to None to let the model detect the language\n\npd = dict(input[\"proto_data\"] or {})\npath = Path(str(pd.get(\"audio_path\") or \"\").strip())\nif not path.is_file():\n    raise FileNotFoundError(\"audio_path not found: \" + path.name)\n# The speech model takes about 20 seconds to load, so it is loaded once and kept for later recordings.\nmodel = getattr(builtins, \"_meeting_whisper_model\", None)\nif model is None:\n    from faster_whisper import WhisperModel\n    model = WhisperModel(MODEL, device=\"cpu\", compute_type=\"int8\")\n    builtins._meeting_whisper_model = model\nsegments, info = model.transcribe(str(path), language=LANGUAGE)\npd[\"transcription\"] = {\n    \"text\": \" \".join(part.text.strip() for part in segments).strip(),\n    \"language\": info.language,\n    \"audio_seconds\": round(float(info.duration), 1),\n    \"provider\": \"faster-whisper, run on this computer\",\n}\noutput[\"body\"] = pd\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "transcribe"
+}

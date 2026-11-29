@@ -1,0 +1,37 @@
+{
+  "id": "node_1b300fa1-f214-451c-ab54-e05f90b1b99b",
+  "node_name": "build_records",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_summary\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\n# The meeting comes from the message as it entered the gate: some lane steps drop the header.\nheader = outer if outer.get(\"meeting\") else (data.get(\"proto_header\") or {})\nslack = outcome.get(\"slack_summary\") or (\"failed\" if lane in failed else \"none\")\nmeeting, status, created = header.get(\"meeting\") or {}, header.get(\"status\"), header.get(\"created\") or []\nfound, meeting_id = header.get(\"tasks\") or [], meeting.get(\"meeting_id\") or \"unknown\"\nsummary = {\"record_id\": \"M-\" + meeting_id, \"kind\": \"meeting\", \"meeting_id\": meeting_id,\n           \"meeting_title\": meeting.get(\"title\"), \"held_on\": meeting.get(\"held_on\")}\nif status not in (\"already_processed\", \"lookup_failed\"):\n    # A repeat of a handled meeting leaves its first result untouched.\n    summary.update(status=status, tasks_found=len(found), tickets_created=header.get(\"made\"), slack_summary=slack,\n                   source=meeting.get(\"source\"), transcript=meeting.get(\"transcript\"))\noutput[\"proto_header\"] = {\n    \"meeting_id\": meeting_id, \"source\": meeting.get(\"source\"), \"status\": status,\n    # For a recording, the reply shows what the speech model heard.\n    \"heard\": meeting.get(\"transcript\") if meeting.get(\"source\") == \"audio\" else None,\n    \"tasks_found\": len(found), \"tickets_created\": header.get(\"made\"), \"slack_summary\": slack,\n    \"tasks\": [{key: row.get(key) for key in (\"title\", \"assignee\", \"due\", \"priority\", \"evidence_found\", \"ticket_id\")}\n              for row in (created or found)]}\noutput[\"body\"] = {\"documents\": [summary] + created}\n",
+    "script_path": "resources\\build_records\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_summary\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\n# The meeting comes from the message as it entered the gate: some lane steps drop the header.\nheader = outer if outer.get(\"meeting\") else (data.get(\"proto_header\") or {})\nslack = outcome.get(\"slack_summary\") or (\"failed\" if lane in failed else \"none\")\nmeeting, status, created = header.get(\"meeting\") or {}, header.get(\"status\"), header.get(\"created\") or []\nfound, meeting_id = header.get(\"tasks\") or [], meeting.get(\"meeting_id\") or \"unknown\"\nsummary = {\"record_id\": \"M-\" + meeting_id, \"kind\": \"meeting\", \"meeting_id\": meeting_id,\n           \"meeting_title\": meeting.get(\"title\"), \"held_on\": meeting.get(\"held_on\")}\nif status not in (\"already_processed\", \"lookup_failed\"):\n    # A repeat of a handled meeting leaves its first result untouched.\n    summary.update(status=status, tasks_found=len(found), tickets_created=header.get(\"made\"), slack_summary=slack,\n                   source=meeting.get(\"source\"), transcript=meeting.get(\"transcript\"))\noutput[\"proto_header\"] = {\n    \"meeting_id\": meeting_id, \"source\": meeting.get(\"source\"), \"status\": status,\n    # For a recording, the reply shows what the speech model heard.\n    \"heard\": meeting.get(\"transcript\") if meeting.get(\"source\") == \"audio\" else None,\n    \"tasks_found\": len(found), \"tickets_created\": header.get(\"made\"), \"slack_summary\": slack,\n    \"tasks\": [{key: row.get(key) for key in (\"title\", \"assignee\", \"due\", \"priority\", \"evidence_found\", \"ticket_id\")}\n              for row in (created or found)]}\noutput[\"body\"] = {\"documents\": [summary] + created}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "build_records"
+}

@@ -1,0 +1,46 @@
+{
+    "id": "node_b1580f03-43dc-4a4b-8180-5ec4cd7bf800",
+    "node_name": "route_case",
+    "node_nature": "CONTAINER",
+    "node_type": "OR_GATE",
+    "node_format": "subflow",
+    "module_path": "integ.psense.container.container",
+    "class_name": "ContainerNode",
+    "image": "or_gate",
+    "label": "route_case",
+    "node_vendor": "GENERIC",
+    "node_config": {
+        "operation": {
+            "paths": [
+                {
+                    "path_name": "critical_bug",
+                    "condition": "category == 'critical_bug' && slack_ready == `true`"
+                },
+                {
+                    "path_name": "billing",
+                    "condition": "category == 'billing'"
+                },
+                {
+                    "path_name": "faq",
+                    "condition": "category == 'faq'"
+                },
+                {
+                    "path_name": "other",
+                    "condition": "`false`"
+                }
+            ],
+            "return_type": {
+                "node_name": "result_node",
+                "node_nature": "RESULT",
+                "node_type": "RESULT",
+                "module_path": "integ.psense.container.result",
+                "class_name": "ResultNode",
+                "node_config": {}
+            }
+        },
+        "selection": {
+            "mode": "if_else",
+            "default_path": "other"
+        }
+    }
+}

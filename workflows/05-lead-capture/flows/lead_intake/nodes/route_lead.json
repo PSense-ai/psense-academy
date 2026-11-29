@@ -1,0 +1,186 @@
+{
+  "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce",
+  "node_name": "route_lead",
+  "node_nature": "CONTAINER",
+  "node_type": "OR_GATE",
+  "node_format": "subflow",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "image": "or_gate",
+  "node_vendor": "GENERIC",
+  "node_config": {
+    "operation": {
+      "paths": [
+        {
+          "path_name": "business_alert",
+          "condition": "is_business_email == `true` && slack_ready == `true`",
+          "nodes": [
+            {
+              "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce__business_alert__build_alert",
+              "node_name": "build_alert",
+              "node_nature": "TRANSFORMER",
+              "node_type": "TRANSFORMER",
+              "module_path": "node.psense.transformer.transformer",
+              "class_name": "Transformer",
+              "image": "transform",
+              "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+              "node_config": {
+                "optional_properties": {
+                  "script_path": "",
+                  "language": "python",
+                  "entrypoint": "auto",
+                  "execution_timeout_seconds": 30,
+                  "isolation": "in_process",
+                  "allow_network": false,
+                  "preserve_strings": true
+                },
+                "operation": {},
+                "script_content": "import os\n\nlead = dict(input[\"proto_data\"] or {})\nheader = dict(input[\"proto_header\"] or {})\nurl = os.environ.get(\"SLACK_WEBHOOK_URL\", \"\")\n# The secret part of the webhook URL is its path. It is read from the run's\n# environment and handed to the HTTP node here, so it is never saved in a node file.\nheader[\"path_params\"] = {\"slack_path\": url.split(\"/services/\", 1)[-1].strip(\"/\")}\nheader[\"headers\"] = {\"Content-Type\": \"application/json\"}\n# The HTTP node replaces the body with Slack's answer, so keep the reply here.\nheader[\"lead_reply\"] = lead\nstatus = \"new\" if lead.get(\"is_new\") else \"returning\"\nphone = lead.get(\"phone\") or \"no phone\"\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\"text\": f\"Business lead ({status}): {lead.get('company')} | {lead.get('email')} | {phone}\"}\n",
+                "script_path": "resources/build_alert/scripts/script.py"
+              },
+              "input_schema": {
+                "type": "object"
+              },
+              "output_schema": {
+                "type": "object"
+              },
+              "node_vendor": "GENERIC",
+              "nodeFormat": "custom",
+              "modulePath": "node.psense.transformer.transformer",
+              "script_content": "import os\n\nlead = dict(input[\"proto_data\"] or {})\nheader = dict(input[\"proto_header\"] or {})\nurl = os.environ.get(\"SLACK_WEBHOOK_URL\", \"\")\n# The secret part of the webhook URL is its path. It is read from the run's\n# environment and handed to the HTTP node here, so it is never saved in a node file.\nheader[\"path_params\"] = {\"slack_path\": url.split(\"/services/\", 1)[-1].strip(\"/\")}\nheader[\"headers\"] = {\"Content-Type\": \"application/json\"}\n# The HTTP node replaces the body with Slack's answer, so keep the reply here.\nheader[\"lead_reply\"] = lead\nstatus = \"new\" if lead.get(\"is_new\") else \"returning\"\nphone = lead.get(\"phone\") or \"no phone\"\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\"text\": f\"Business lead ({status}): {lead.get('company')} | {lead.get('email')} | {phone}\"}\n",
+              "script_input": "",
+              "script_output": "",
+              "label": "build_alert",
+              "script_path": "resources/build_alert/scripts/script.py"
+            },
+            {
+              "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce__business_alert__slack_alert",
+              "node_name": "slack_alert",
+              "node_nature": "COMMUNICATION_PROTOCOL",
+              "node_type": "OUTBOUND",
+              "module_path": "node.psense.http.http_outbound",
+              "class_name": "HTTPOutbound",
+              "node_vendor": "GENERIC",
+              "node_config": {
+                "operation": {
+                  "operation_type": "POST",
+                  "operation_name": "services/{slack_path}",
+                  "operation_params": {
+                    "headers": {
+                      "Content-Type": "application/json"
+                    }
+                  }
+                },
+                "optional_properties": {
+                  "host": "hooks.slack.com",
+                  "port": 443,
+                  "ssl": true,
+                  "verify_ssl": true,
+                  "timeout": 10,
+                  "retries": 1,
+                  "retry_delay": 1,
+                  "response_type": "auto",
+                  "circuit_breaker": {
+                    "enabled": false
+                  }
+                }
+              },
+              "label": "slack_alert"
+            },
+            {
+              "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce__business_alert__end_marker",
+              "node_name": "end_marker",
+              "node_nature": "MARKER",
+              "node_type": "MARKER",
+              "module_path": "sdk.psense.node.marker",
+              "class_name": "Marker",
+              "node_config": {},
+              "label": "end_marker"
+            }
+          ],
+          "connections": [
+            {
+              "from_node": "build_alert",
+              "to_node": "slack_alert",
+              "connection_name": "build_alert_to_slack_alert",
+              "connection_type": "link"
+            },
+            {
+              "from_node": "slack_alert",
+              "to_node": "end_marker",
+              "connection_name": "slack_alert_to_end_marker",
+              "connection_type": "link"
+            },
+            {
+              "from_node": "route_lead",
+              "to_node": "build_alert",
+              "connection_name": "route_lead_to_build_alert",
+              "connection_type": "link"
+            }
+          ]
+        },
+        {
+          "path_name": "business_quiet",
+          "condition": "is_business_email == `true`",
+          "nodes": [
+            {
+              "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce__business_quiet__end_marker",
+              "node_name": "end_marker",
+              "node_nature": "MARKER",
+              "node_type": "MARKER",
+              "module_path": "sdk.psense.node.marker",
+              "class_name": "Marker",
+              "node_config": {},
+              "label": "end_marker"
+            }
+          ],
+          "connections": [
+            {
+              "from_node": "route_lead",
+              "to_node": "end_marker",
+              "connection_name": "route_lead_to_end_marker",
+              "connection_type": "link"
+            }
+          ]
+        },
+        {
+          "path_name": "other",
+          "condition": "is_business_email != `true`",
+          "nodes": [
+            {
+              "id": "node_30a5dd03-c4b4-4847-ac75-8576137c24ce__other__end_marker",
+              "node_name": "end_marker",
+              "node_nature": "MARKER",
+              "node_type": "MARKER",
+              "module_path": "sdk.psense.node.marker",
+              "class_name": "Marker",
+              "node_config": {},
+              "label": "end_marker"
+            }
+          ],
+          "connections": [
+            {
+              "from_node": "route_lead",
+              "to_node": "end_marker",
+              "connection_name": "route_lead_to_end_marker",
+              "connection_type": "link"
+            }
+          ]
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    },
+    "selection": {
+      "mode": "if_else",
+      "default_path": "other"
+    }
+  },
+  "label": "route_lead"
+}

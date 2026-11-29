@@ -1,0 +1,5 @@
+{
+  "doc_id": "kb-002",
+  "title": "Export your data",
+  "text": "Export your data. You can export tickets, contacts and reports as CSV files. Open Reports, choose the report, set the date range and click Export. Exports of up to 50,000 rows start at once. Larger exports are prepared in the background and we email you a download link that is valid for 24 hours. Only users with the Admin or Analyst role can export."
+}

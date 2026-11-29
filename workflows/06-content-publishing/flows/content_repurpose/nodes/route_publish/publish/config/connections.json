@@ -1,0 +1,22 @@
+{
+    "connections": [
+        {
+            "from_node": "route_publish",
+            "to_node": "write_linkedin",
+            "connection_name": "route_publish_to_write_linkedin",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "write_linkedin",
+            "to_node": "post_to_linkedin",
+            "connection_name": "write_linkedin_to_post_to_linkedin",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "post_to_linkedin",
+            "to_node": "end_marker",
+            "connection_name": "post_to_linkedin_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

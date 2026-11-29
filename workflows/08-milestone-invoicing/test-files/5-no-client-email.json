@@ -1,0 +1,12 @@
+{
+  "task_id": "PRJ-171",
+  "project": "Brand refresh",
+  "milestone": "Logo delivery",
+  "client_id": "C-1005",
+  "client_name": "Sunfield Organics",
+  "hourly_rate": 60,
+  "logged_hours": 12,
+  "discount_pct": 5,
+  "tax_pct": 18,
+  "currency": "USD"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "node_1c142d58-19bf-4952-97de-fd1729d665a0",
+  "node_name": "prune_old",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import os\nimport re\nfrom datetime import datetime, timedelta\n\nKEEP_DAYS = int(os.environ.get(\"BACKUP_KEEP_DAYS\", \"\").strip() or 30)\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\n# Rotation: remove this flow's own archives older than KEEP_DAYS, judged by the date in the file name.\n# Only files named backup-YYYYMMDD-HHMMSS-mmm.json.gz (or .failed) in the two backup folders are ever touched.\npattern = re.compile(r\"^backup-(\\d{8})-\\d{6}-\\d{3}\\.json\\.gz(\\.failed)?$\")\ncutoff = (datetime.now() - timedelta(days=KEEP_DAYS)).strftime(\"%Y%m%d\")\npruned, kept = [], 0\nfor label, folder in ((\"primary\", backup.get(\"folder\")), (\"offsite\", backup.get(\"offsite_folder\"))):\n    for name in sorted(os.listdir(folder)):\n        match = pattern.match(name)\n        if match and os.path.isfile(os.path.join(folder, name)):\n            if match.group(1) < cutoff:\n                os.remove(os.path.join(folder, name))\n                pruned.append(label + \"/\" + name)\n            else:\n                kept += 1\nbackup.update(pruned=pruned, archives_kept=kept)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+    "script_path": "resources\\prune_old\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import os\nimport re\nfrom datetime import datetime, timedelta\n\nKEEP_DAYS = int(os.environ.get(\"BACKUP_KEEP_DAYS\", \"\").strip() or 30)\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\n# Rotation: remove this flow's own archives older than KEEP_DAYS, judged by the date in the file name.\n# Only files named backup-YYYYMMDD-HHMMSS-mmm.json.gz (or .failed) in the two backup folders are ever touched.\npattern = re.compile(r\"^backup-(\\d{8})-\\d{6}-\\d{3}\\.json\\.gz(\\.failed)?$\")\ncutoff = (datetime.now() - timedelta(days=KEEP_DAYS)).strftime(\"%Y%m%d\")\npruned, kept = [], 0\nfor label, folder in ((\"primary\", backup.get(\"folder\")), (\"offsite\", backup.get(\"offsite_folder\"))):\n    for name in sorted(os.listdir(folder)):\n        match = pattern.match(name)\n        if match and os.path.isfile(os.path.join(folder, name)):\n            if match.group(1) < cutoff:\n                os.remove(os.path.join(folder, name))\n                pruned.append(label + \"/\" + name)\n            else:\n                kept += 1\nbackup.update(pruned=pruned, archives_kept=kept)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "prune_old"
+}

@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_invoice",
+      "to_node": "write_notice",
+      "connection_name": "route_invoice_to_write_notice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_notice",
+      "to_node": "slack_notice",
+      "connection_name": "write_notice_to_slack_notice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "slack_notice",
+      "to_node": "notice_outcome",
+      "connection_name": "slack_notice_to_notice_outcome",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "notice_outcome",
+      "to_node": "end_marker",
+      "connection_name": "notice_outcome_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

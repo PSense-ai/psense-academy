@@ -1,0 +1,4 @@
+{
+  "path_name": "publish",
+  "condition": "do_publish == `true`"
+}

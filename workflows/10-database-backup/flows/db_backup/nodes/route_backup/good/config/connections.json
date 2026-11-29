@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "from_node": "route_backup",
+      "to_node": "copy_offsite",
+      "connection_name": "route_backup_to_copy_offsite",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "copy_offsite",
+      "to_node": "prune_old",
+      "connection_name": "copy_offsite_to_prune_old",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "prune_old",
+      "to_node": "end_marker",
+      "connection_name": "prune_old_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

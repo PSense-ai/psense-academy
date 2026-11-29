@@ -1,0 +1,4 @@
+{
+    "path_name": "bad",
+    "condition": "ok == `false` && slack_ready == `true`"
+}

@@ -1,7 +1,7 @@
 {
   "process_id": "ops_automations",
   "process_name": "ops-automations",
-  "process_description": "Four business workflows built from PSense nodes: orders and stock, receipt to ledger, daily digest, article atomizer. Local only: MongoDB, Ollama, Workflow API.",
+  "process_description": "Ten business workflows built from PSense nodes: orders and stock, receipt to ledger, daily digest, article atomizer, lead capture, content publishing, support triage, milestone invoicing, meeting to tasks, database backup. Local first: MongoDB, Ollama, Workflow API.",
   "global_config": {
     "http_listener_config": {
       "host_name": "0.0.0.0",

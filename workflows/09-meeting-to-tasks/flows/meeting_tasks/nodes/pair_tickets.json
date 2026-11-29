@@ -1,0 +1,37 @@
+{
+  "id": "node_43e19319-455d-49d8-91e1-e1097a1a0d6d",
+  "node_name": "pair_tickets",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import os\n\nheader = dict(input[\"proto_header\"] or {})\npd = input[\"proto_data\"] or {}\nslots = pd.get(\"body\") if isinstance(pd.get(\"body\"), list) else []\ncreated = []\nfor index, task in enumerate(header.get(\"new_tasks\") or []):\n    slot = slots[index] if index < len(slots) and isinstance(slots[index], dict) else {}\n    data = slot.get(\"data\") if isinstance(slot.get(\"data\"), dict) else {}\n    body = data.get(\"proto_data\") if \"proto_data\" in data else slot\n    body = body if isinstance(body, dict) else {}\n    ticket_id = \"\" if \"_psense_error\" in body else str(body.get(\"ticket_id\") or \"\")\n    created.append(dict(task, ticket_id=ticket_id, status=\"open\" if ticket_id else \"ticket_failed\"))\nmade = len([row for row in created if row[\"ticket_id\"]])\nif header.get(\"lookup_failed\"):\n    status = \"lookup_failed\"\nelif header.get(\"already_processed\"):\n    status = \"already_processed\"\nelif header.get(\"extract_failed\"):\n    status = \"extract_failed\"\nelif not header.get(\"tasks\"):\n    status = \"no_tasks\"\nelse:\n    status = \"tasks_created\" if made == len(created) else \"partly_failed\"\n# The summary lane is used only when tickets were made and a Slack webhook address is in the project's .env file.\nslack_ready = made > 0 and os.environ.get(\"SLACK_WEBHOOK_URL\", \"\").startswith(\"https://hooks.slack.com/services/\")\nheader.update(created=created, made=made, status=status, slack_ready=slack_ready)\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\"status\": status, \"made\": made, \"slack_ready\": slack_ready}\n",
+    "script_path": "resources\\pair_tickets\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import os\n\nheader = dict(input[\"proto_header\"] or {})\npd = input[\"proto_data\"] or {}\nslots = pd.get(\"body\") if isinstance(pd.get(\"body\"), list) else []\ncreated = []\nfor index, task in enumerate(header.get(\"new_tasks\") or []):\n    slot = slots[index] if index < len(slots) and isinstance(slots[index], dict) else {}\n    data = slot.get(\"data\") if isinstance(slot.get(\"data\"), dict) else {}\n    body = data.get(\"proto_data\") if \"proto_data\" in data else slot\n    body = body if isinstance(body, dict) else {}\n    ticket_id = \"\" if \"_psense_error\" in body else str(body.get(\"ticket_id\") or \"\")\n    created.append(dict(task, ticket_id=ticket_id, status=\"open\" if ticket_id else \"ticket_failed\"))\nmade = len([row for row in created if row[\"ticket_id\"]])\nif header.get(\"lookup_failed\"):\n    status = \"lookup_failed\"\nelif header.get(\"already_processed\"):\n    status = \"already_processed\"\nelif header.get(\"extract_failed\"):\n    status = \"extract_failed\"\nelif not header.get(\"tasks\"):\n    status = \"no_tasks\"\nelse:\n    status = \"tasks_created\" if made == len(created) else \"partly_failed\"\n# The summary lane is used only when tickets were made and a Slack webhook address is in the project's .env file.\nslack_ready = made > 0 and os.environ.get(\"SLACK_WEBHOOK_URL\", \"\").startswith(\"https://hooks.slack.com/services/\")\nheader.update(created=created, made=made, status=status, slack_ready=slack_ready)\noutput[\"proto_header\"] = header\noutput[\"body\"] = {\"status\": status, \"made\": made, \"slack_ready\": slack_ready}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "pair_tickets"
+}

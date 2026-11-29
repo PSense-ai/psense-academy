@@ -1,6 +1,6 @@
 # Notes
 
-Short notes on the building blocks the four workflows use. Read them in order the first time; later, use them to look things up.
+Short notes on the building blocks the workflows use. Read them in order the first time; later, use them to look things up.
 
 | # | Note | Read it when… |
 |---|---|---|

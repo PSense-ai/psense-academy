@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "from_node": "route_case",
+      "to_node": "draft_reply",
+      "connection_name": "route_case_to_draft_reply",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "draft_reply",
+      "to_node": "draft_outcome",
+      "connection_name": "draft_reply_to_draft_outcome",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "draft_outcome",
+      "to_node": "end_marker",
+      "connection_name": "draft_outcome_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

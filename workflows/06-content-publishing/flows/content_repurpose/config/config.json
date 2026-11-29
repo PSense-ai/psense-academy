@@ -1,0 +1,6 @@
+{
+  "flow_name": "content_repurpose",
+  "flow_description": "Turns an article into a LinkedIn post: a local AI model drafts it, a person approves it, the flow publishes it.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

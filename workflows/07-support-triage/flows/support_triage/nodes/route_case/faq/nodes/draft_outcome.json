@@ -1,0 +1,37 @@
+{
+  "id": "node_0b0c5fbe-0f2f-4b8e-9459-bbb341390898",
+  "node_name": "draft_outcome",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "answer = input[\"proto_data\"] if isinstance(input[\"proto_data\"], dict) else {}\ndraft = str(answer.get(\"draft\") or \"\").strip()\nsearch = answer.get(\"draft_retrieval\") or {}\nhits, top_score = search.get(\"hits\"), search.get(\"top_score\")\n# The draft is ready only when a help article really matched the question: 0.65 sits between\n# the scores measured for covered (0.73 and up) and uncovered (0.56 and down) questions.\nmatched = bool(hits) and isinstance(top_score, (int, float)) and top_score >= 0.65\nif \"_psense_error\" in answer or not draft:\n    status = \"draft_failed\"\nelse:\n    status = \"draft_ready\" if matched else \"needs_human\"\noutput[\"body\"] = {\"action\": \"draft_reply\", \"status\": status, \"draft\": draft,\n                  \"kb_hits\": hits, \"kb_top_score\": top_score}\n",
+    "script_path": "resources\\draft_outcome\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "answer = input[\"proto_data\"] if isinstance(input[\"proto_data\"], dict) else {}\ndraft = str(answer.get(\"draft\") or \"\").strip()\nsearch = answer.get(\"draft_retrieval\") or {}\nhits, top_score = search.get(\"hits\"), search.get(\"top_score\")\n# The draft is ready only when a help article really matched the question: 0.65 sits between\n# the scores measured for covered (0.73 and up) and uncovered (0.56 and down) questions.\nmatched = bool(hits) and isinstance(top_score, (int, float)) and top_score >= 0.65\nif \"_psense_error\" in answer or not draft:\n    status = \"draft_failed\"\nelse:\n    status = \"draft_ready\" if matched else \"needs_human\"\noutput[\"body\"] = {\"action\": \"draft_reply\", \"status\": status, \"draft\": draft,\n                  \"kb_hits\": hits, \"kb_top_score\": top_score}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "draft_outcome"
+}

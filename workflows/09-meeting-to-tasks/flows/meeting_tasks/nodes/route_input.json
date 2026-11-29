@@ -1,0 +1,38 @@
+{
+    "id": "node_0506a280-bdbc-4f50-95f6-c703d5d08b64",
+    "node_name": "route_input",
+    "node_nature": "CONTAINER",
+    "node_type": "OR_GATE",
+    "node_format": "subflow",
+    "module_path": "integ.psense.container.container",
+    "class_name": "ContainerNode",
+    "image": "or_gate",
+    "label": "route_input",
+    "node_vendor": "GENERIC",
+    "node_config": {
+        "operation": {
+            "paths": [
+                {
+                    "path_name": "audio",
+                    "condition": "audio_path != `null` && audio_path != ''"
+                },
+                {
+                    "path_name": "text",
+                    "condition": "`false`"
+                }
+            ],
+            "return_type": {
+                "node_name": "result_node",
+                "node_nature": "RESULT",
+                "node_type": "RESULT",
+                "module_path": "integ.psense.container.result",
+                "class_name": "ResultNode",
+                "node_config": {}
+            }
+        },
+        "selection": {
+            "mode": "if_else",
+            "default_path": "text"
+        }
+    }
+}
