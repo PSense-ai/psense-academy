@@ -1,0 +1,6 @@
+{
+  "flow_name": "kb_index",
+  "flow_description": "Puts help articles into the search index support_kb, one article per request.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

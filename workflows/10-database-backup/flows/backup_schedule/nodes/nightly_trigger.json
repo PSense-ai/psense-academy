@@ -1,0 +1,27 @@
+{
+    "id": "node_d4ce7cb3-1a22-4ea1-9ac3-5ff45cc2b8b1",
+    "node_name": "nightly_trigger",
+    "node_nature": "SCHEDULAR",
+    "node_type": "SCHEDULAR",
+    "module_path": "node.psense.scheduler.scheduler_node",
+    "class_name": "SchedulerNode",
+    "label": "nightly_trigger",
+    "node_config": {
+        "operation": {
+            "operation_name": "scheduled_run"
+        },
+        "schedule_type": "daily",
+        "daily_config": {
+            "times": [
+                "02:00"
+            ],
+            "timezone": "Asia/Kolkata",
+            "skip_weekends": false
+        },
+        "payload": {
+            "job": "db_backup"
+        },
+        "retry_on_failure": false,
+        "enabled": true
+    }
+}

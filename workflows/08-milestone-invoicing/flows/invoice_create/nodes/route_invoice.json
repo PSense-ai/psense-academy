@@ -1,0 +1,42 @@
+{
+  "id": "node_b5897747-cb8b-4ceb-b4b6-5718710d4fc2",
+  "node_name": "route_invoice",
+  "node_nature": "CONTAINER",
+  "node_type": "OR_GATE",
+  "node_format": "subflow",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "image": "or_gate",
+  "label": "route_invoice",
+  "node_vendor": "GENERIC",
+  "node_config": {
+    "operation": {
+      "paths": [
+        {
+          "path_name": "review",
+          "condition": "valid == `false`"
+        },
+        {
+          "path_name": "notify",
+          "condition": "slack_ready == `true`"
+        },
+        {
+          "path_name": "ready",
+          "condition": "`false`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    },
+    "selection": {
+      "mode": "if_else",
+      "default_path": "ready"
+    }
+  }
+}

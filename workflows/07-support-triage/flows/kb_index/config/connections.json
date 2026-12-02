@@ -1,0 +1,22 @@
+{
+    "connections": [
+        {
+            "from_node": "start_marker",
+            "to_node": "kb_listener",
+            "connection_name": "start_marker_to_kb_listener",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "kb_listener",
+            "to_node": "index_article",
+            "connection_name": "kb_listener_to_index_article",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "index_article",
+            "to_node": "end_marker",
+            "connection_name": "index_article_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

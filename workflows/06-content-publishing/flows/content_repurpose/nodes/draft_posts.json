@@ -1,0 +1,48 @@
+{
+  "id": "node_304120a1-c264-4a4d-b198-040f9631e1a4",
+  "node_name": "draft_posts",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_type": "PROCESS",
+  "node_nature": "ML",
+  "label": "draft_posts",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "draft_posts",
+      "operation_params": {
+        "prompt_inline": "Rewrite the article below as one LinkedIn post.\n\nlinkedin_post: one LinkedIn post of 80 to 150 words in plain text. Start with a one-line hook. Be specific and professional. End with a question for the reader. Put at most three hashtags on the last line.\n\nUse only facts from the article. Do not invent numbers, names or quotes.{% if data.url %} Include the link {{ data.url }} once at the end of the post.{% endif %}\n\nTITLE: {{ data.title }}\n\nARTICLE:\n{{ data.body }}",
+        "system_prompt": "You turn articles into LinkedIn posts. You use only facts that are in the article.",
+        "output_contract": {
+          "type": "object",
+          "required": [
+            "linkedin_post"
+          ],
+          "properties": {
+            "linkedin_post": {
+              "type": "string",
+              "minLength": 200
+            }
+          }
+        },
+        "retries": 2,
+        "output_key": "drafts"
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "${LLM_MODEL:-qwen2.5:latest}",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "temperature": 0.4,
+      "max_tokens": 800,
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      }
+    }
+  }
+}

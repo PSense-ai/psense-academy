@@ -1,0 +1,4 @@
+{
+  "path_name": "business_quiet",
+  "condition": "is_business_email == `true`"
+}

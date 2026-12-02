@@ -1,0 +1,4 @@
+{
+    "path_name": "critical_bug",
+    "condition": "category == 'critical_bug' && slack_ready == `true`"
+}

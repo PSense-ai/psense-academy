@@ -1,0 +1,37 @@
+{
+  "id": "node_e1216429-470d-4736-81ae-f2b7cae4df4c",
+  "node_name": "clean_tasks",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import hashlib\nimport re\n\npd = input[\"proto_data\"] or {}\nmeeting = pd.get(\"meeting\") or {}\nflat = re.sub(r\"\\s+\", \" \", str(meeting.get(\"transcript\") or \"\")).lower()\nextracted = pd.get(\"extracted\")\nextract_failed = not isinstance(extracted, dict) or not isinstance(extracted.get(\"tasks\"), list)\ntasks, seen = [], set()\nfor raw in [t for t in ([] if extract_failed else extracted[\"tasks\"]) if isinstance(t, dict)]:\n    title = re.sub(r\"\\s+\", \" \", str(raw.get(\"title\") or \"\")).strip()\n    # The same wording in the same meeting always gives the same id.\n    record_id = \"T-\" + hashlib.sha1((str(meeting.get(\"meeting_id\")) + \"|\" + title.lower()).encode(\"utf-8\")).hexdigest()[:10]\n    if len(title) < 3 or record_id in seen:\n        continue\n    seen.add(record_id)\n    assignee, priority = str(raw.get(\"assignee\") or \"\").strip(), str(raw.get(\"priority\") or \"\").strip().lower()\n    evidence = re.sub(r\"\\s+\", \" \", str(raw.get(\"evidence\") or \"\")).strip()\n    tasks.append({\"record_id\": record_id, \"kind\": \"task\", \"meeting_id\": meeting.get(\"meeting_id\"),\n                  \"meeting_title\": meeting.get(\"title\"), \"held_on\": meeting.get(\"held_on\"), \"title\": title,\n                  # A name the transcript never mentions is not trusted.\n                  \"assignee\": assignee if assignee.lower() not in (\"\", \"unassigned\") and assignee.lower() in flat else \"unassigned\",\n                  \"due\": str(raw.get(\"due\") or \"\").strip(),\n                  \"priority\": priority if priority in (\"high\", \"medium\", \"low\") else \"medium\",\n                  # evidence_found is true when the quoted sentence really is in the transcript.\n                  \"evidence\": evidence, \"evidence_found\": bool(evidence) and evidence.lower().strip(\" .\\\"'\") in flat})\noutput[\"proto_header\"] = {\"meeting\": meeting, \"tasks\": tasks, \"extract_failed\": extract_failed}\noutput[\"body\"] = {\"meeting_id\": meeting.get(\"meeting_id\")}\n",
+    "script_path": "resources\\clean_tasks\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import hashlib\nimport re\n\npd = input[\"proto_data\"] or {}\nmeeting = pd.get(\"meeting\") or {}\nflat = re.sub(r\"\\s+\", \" \", str(meeting.get(\"transcript\") or \"\")).lower()\nextracted = pd.get(\"extracted\")\nextract_failed = not isinstance(extracted, dict) or not isinstance(extracted.get(\"tasks\"), list)\ntasks, seen = [], set()\nfor raw in [t for t in ([] if extract_failed else extracted[\"tasks\"]) if isinstance(t, dict)]:\n    title = re.sub(r\"\\s+\", \" \", str(raw.get(\"title\") or \"\")).strip()\n    # The same wording in the same meeting always gives the same id.\n    record_id = \"T-\" + hashlib.sha1((str(meeting.get(\"meeting_id\")) + \"|\" + title.lower()).encode(\"utf-8\")).hexdigest()[:10]\n    if len(title) < 3 or record_id in seen:\n        continue\n    seen.add(record_id)\n    assignee, priority = str(raw.get(\"assignee\") or \"\").strip(), str(raw.get(\"priority\") or \"\").strip().lower()\n    evidence = re.sub(r\"\\s+\", \" \", str(raw.get(\"evidence\") or \"\")).strip()\n    tasks.append({\"record_id\": record_id, \"kind\": \"task\", \"meeting_id\": meeting.get(\"meeting_id\"),\n                  \"meeting_title\": meeting.get(\"title\"), \"held_on\": meeting.get(\"held_on\"), \"title\": title,\n                  # A name the transcript never mentions is not trusted.\n                  \"assignee\": assignee if assignee.lower() not in (\"\", \"unassigned\") and assignee.lower() in flat else \"unassigned\",\n                  \"due\": str(raw.get(\"due\") or \"\").strip(),\n                  \"priority\": priority if priority in (\"high\", \"medium\", \"low\") else \"medium\",\n                  # evidence_found is true when the quoted sentence really is in the transcript.\n                  \"evidence\": evidence, \"evidence_found\": bool(evidence) and evidence.lower().strip(\" .\\\"'\") in flat})\noutput[\"proto_header\"] = {\"meeting\": meeting, \"tasks\": tasks, \"extract_failed\": extract_failed}\noutput[\"body\"] = {\"meeting_id\": meeting.get(\"meeting_id\")}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "clean_tasks"
+}

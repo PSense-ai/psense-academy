@@ -1,0 +1,8 @@
+{
+  "node_name": "result_node",
+  "node_nature": "RESULT",
+  "node_type": "RESULT",
+  "module_path": "integ.psense.container.result",
+  "class_name": "ResultNode",
+  "node_config": {}
+}

@@ -1,0 +1,38 @@
+{
+    "id": "node_f472a1ad-f204-4f4e-a89a-1c1e6e4afc76",
+    "node_name": "each_task",
+    "node_nature": "CONTAINER",
+    "node_type": "FOR_EACH",
+    "node_format": "subflow",
+    "module_path": "integ.psense.container.container",
+    "class_name": "ContainerNode",
+    "label": "each_task",
+    "node_vendor": "GENERIC",
+    "node_config": {
+        "records_per_batch": 1,
+        "input_contract": {
+            "iterate_path": "new_tasks",
+            "expected_kind": "list",
+            "on_empty": "produce_empty_result"
+        },
+        "iteration": {
+            "on_item_error": "error_per_item"
+        },
+        "operation": {
+            "paths": [
+                {
+                    "path_name": "body",
+                    "condition": "True"
+                }
+            ],
+            "return_type": {
+                "node_name": "result_node",
+                "node_nature": "RESULT",
+                "node_type": "RESULT",
+                "module_path": "integ.psense.container.result",
+                "class_name": "ResultNode",
+                "node_config": {}
+            }
+        }
+    }
+}

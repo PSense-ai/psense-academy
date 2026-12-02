@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_summary",
+      "to_node": "write_summary",
+      "connection_name": "route_summary_to_write_summary",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_summary",
+      "to_node": "slack_summary",
+      "connection_name": "write_summary_to_slack_summary",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "slack_summary",
+      "to_node": "summary_outcome",
+      "connection_name": "slack_summary_to_summary_outcome",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "summary_outcome",
+      "to_node": "end_marker",
+      "connection_name": "summary_outcome_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

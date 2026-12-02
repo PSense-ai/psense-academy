@@ -1,0 +1,123 @@
+{
+  "id": "node_6be1cf04-885b-4223-b05c-37b9b0316f46",
+  "node_name": "save_tasks",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "image": "database",
+  "description": "Executes MongoDB operations - insert, update, delete, find documents with aggregation support",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "mongodb://localhost:27017/",
+      "host": "localhost",
+      "port": 27017,
+      "auth_source": "admin",
+      "database": "meeting_to_tasks",
+      "collection": "meeting_tasks",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      }
+    },
+    "operation": {
+      "operation_type": "UPSERT",
+      "operation_name": "upsert_meeting_records",
+      "conflict_columns": [
+        "record_id"
+      ]
+    }
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation_type": {
+        "type": "string",
+        "enum": [
+          "INSERT_ONE",
+          "INSERT_MANY",
+          "UPDATE_ONE",
+          "UPDATE_MANY",
+          "REPLACE_ONE",
+          "UPSERT",
+          "UPSERT_MANY",
+          "DELETE_ONE",
+          "DELETE_MANY",
+          "DELETE",
+          "FIND_ONE",
+          "FIND_MANY",
+          "AGGREGATE",
+          "AGGREGATE_BATCH",
+          "DISTINCT",
+          "COUNT",
+          "EXISTS",
+          "TEXT_SEARCH",
+          "GEO_NEAR",
+          "GEO_WITHIN",
+          "GEO_INTERSECTS",
+          "BULK_WRITE",
+          "CREATE_INDEX",
+          "DROP_INDEX",
+          "LIST_INDEXES",
+          "CREATE_COLLECTION",
+          "DROP_COLLECTION",
+          "LIST_COLLECTIONS"
+        ]
+      },
+      "document": {
+        "type": "object"
+      },
+      "filter": {
+        "type": "object"
+      },
+      "pipeline": {
+        "type": "array"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "inserted_id": {
+        "type": "string"
+      },
+      "matched_count": {
+        "type": "number"
+      },
+      "modified_count": {
+        "type": "number"
+      },
+      "data": {
+        "type": "array"
+      }
+    }
+  },
+  "node_category": "DATABASE",
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.db.mongodb.db_outbound",
+  "label": "save_tasks"
+}

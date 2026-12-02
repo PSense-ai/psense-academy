@@ -1,0 +1,6 @@
+{
+  "flow_name": "support_triage",
+  "flow_description": "Sorts a support email with a local AI model: a critical bug alerts Slack, a billing email becomes a ticket, a how-to question gets a draft reply from the help articles.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

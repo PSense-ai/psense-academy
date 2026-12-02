@@ -1,0 +1,4 @@
+{
+    "path_name": "good",
+    "condition": "ok == `true`"
+}

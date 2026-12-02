@@ -1,0 +1,16 @@
+{
+  "id": "node_74f7dafd-e176-499d-b27b-12a7c5716bf9",
+  "node_name": "stamp_backup",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The date and time of this backup, to the millisecond, with the time zone.",
+  "node_config": {
+    "expression": "datetime.now().astimezone().isoformat(timespec='milliseconds')",
+    "output_field": "stamp"
+  },
+  "node_vendor": "GENERIC",
+  "label": "stamp_backup",
+  "image": ""
+}

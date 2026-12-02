@@ -1,0 +1,82 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "milestone_listener",
+      "connection_name": "start_marker_to_milestone_listener",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "milestone_listener",
+      "to_node": "tidy_email",
+      "connection_name": "milestone_listener_to_tidy_email",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "tidy_email",
+      "to_node": "set_currency",
+      "connection_name": "tidy_email_to_set_currency",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "set_currency",
+      "to_node": "make_number",
+      "connection_name": "set_currency_to_make_number",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "make_number",
+      "to_node": "read_numbers",
+      "connection_name": "make_number_to_read_numbers",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_numbers",
+      "to_node": "check_email",
+      "connection_name": "read_numbers_to_check_email",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "check_email",
+      "to_node": "calculate_amounts",
+      "connection_name": "check_email_to_calculate_amounts",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "calculate_amounts",
+      "to_node": "build_invoice",
+      "connection_name": "calculate_amounts_to_build_invoice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "build_invoice",
+      "to_node": "route_invoice",
+      "connection_name": "build_invoice_to_route_invoice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_invoice",
+      "to_node": "record_invoice",
+      "connection_name": "route_invoice_to_record_invoice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "record_invoice",
+      "to_node": "save_invoice",
+      "connection_name": "record_invoice_to_save_invoice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_invoice",
+      "to_node": "reply_invoice",
+      "connection_name": "save_invoice_to_reply_invoice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply_invoice",
+      "to_node": "end_marker",
+      "connection_name": "reply_invoice_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

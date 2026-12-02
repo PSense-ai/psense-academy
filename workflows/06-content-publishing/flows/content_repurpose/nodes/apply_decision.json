@@ -1,0 +1,37 @@
+{
+  "id": "node_34a1121a-9839-414a-b02a-80c2ab51edc5",
+  "node_name": "apply_decision",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import os\n\nticket = input[\"proto_data\"] or {}\nheader = input[\"proto_header\"] or {}\nif isinstance(ticket.get(\"ticket\"), dict):\n    ticket = ticket[\"ticket\"]\npayload = ticket.get(\"domain_payload\") or {}\n# Approve and Reject are the only real decisions. Anything else that ends the wait\n# (Resolve, terminate, suspend) counts as not approved, so nothing gets published.\nstatus = str(header.get(\"hitl_status\") or ticket.get(\"status\") or \"\").split(\".\")[-1].upper()\ndecision = {\"APPROVED\": \"approved\", \"REJECTED\": \"rejected\"}.get(status, \"not_approved\")\nticket_id = ticket.get(\"ticket_id\") or header.get(\"hitl_task_id\")\nlinkedin_post = str(payload.get(\"linkedin_post\") or \"\").strip()\n# LinkedIn publishes only when its two settings are in the project's .env file.\nlinkedin_ready = all(os.environ.get(name) for name in (\"LINKEDIN_ACCESS_TOKEN\", \"LINKEDIN_PERSON_ID\"))\nif decision != \"approved\":\n    publish = \"not approved\"\nelif not linkedin_post:\n    publish = \"nothing to post\"\nelif not linkedin_ready:\n    publish = \"not configured\"\nelse:\n    publish = \"ready\"\nstate = {\n    \"content_id\": payload.get(\"content_id\") or f\"orphan-{ticket_id}\",\n    \"title\": payload.get(\"title\"),\n    \"url\": payload.get(\"url\") or \"\",\n    \"linkedin_post\": linkedin_post,\n    \"status\": decision,\n    \"ticket_id\": ticket_id,\n    \"ticket_status\": status,\n    \"decided_by\": ticket.get(\"closed_by_user_id\") or ticket.get(\"claimed_by\") or ticket.get(\"assigned_to\") or \"\",\n    \"publish\": publish,\n    \"do_publish\": publish == \"ready\",\n}\n# The same state rides in the body (the gate routes on it) and in the header\n# (it survives the LinkedIn step, which replaces the body with its own answer).\noutput[\"proto_header\"] = {\"state\": state}\noutput[\"body\"] = state\n",
+    "script_path": "resources\\apply_decision\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import os\n\nticket = input[\"proto_data\"] or {}\nheader = input[\"proto_header\"] or {}\nif isinstance(ticket.get(\"ticket\"), dict):\n    ticket = ticket[\"ticket\"]\npayload = ticket.get(\"domain_payload\") or {}\n# Approve and Reject are the only real decisions. Anything else that ends the wait\n# (Resolve, terminate, suspend) counts as not approved, so nothing gets published.\nstatus = str(header.get(\"hitl_status\") or ticket.get(\"status\") or \"\").split(\".\")[-1].upper()\ndecision = {\"APPROVED\": \"approved\", \"REJECTED\": \"rejected\"}.get(status, \"not_approved\")\nticket_id = ticket.get(\"ticket_id\") or header.get(\"hitl_task_id\")\nlinkedin_post = str(payload.get(\"linkedin_post\") or \"\").strip()\n# LinkedIn publishes only when its two settings are in the project's .env file.\nlinkedin_ready = all(os.environ.get(name) for name in (\"LINKEDIN_ACCESS_TOKEN\", \"LINKEDIN_PERSON_ID\"))\nif decision != \"approved\":\n    publish = \"not approved\"\nelif not linkedin_post:\n    publish = \"nothing to post\"\nelif not linkedin_ready:\n    publish = \"not configured\"\nelse:\n    publish = \"ready\"\nstate = {\n    \"content_id\": payload.get(\"content_id\") or f\"orphan-{ticket_id}\",\n    \"title\": payload.get(\"title\"),\n    \"url\": payload.get(\"url\") or \"\",\n    \"linkedin_post\": linkedin_post,\n    \"status\": decision,\n    \"ticket_id\": ticket_id,\n    \"ticket_status\": status,\n    \"decided_by\": ticket.get(\"closed_by_user_id\") or ticket.get(\"claimed_by\") or ticket.get(\"assigned_to\") or \"\",\n    \"publish\": publish,\n    \"do_publish\": publish == \"ready\",\n}\n# The same state rides in the body (the gate routes on it) and in the header\n# (it survives the LinkedIn step, which replaces the body with its own answer).\noutput[\"proto_header\"] = {\"state\": state}\noutput[\"body\"] = state\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "apply_decision"
+}

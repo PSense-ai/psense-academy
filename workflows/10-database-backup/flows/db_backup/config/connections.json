@@ -1,0 +1,70 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "backup_listener",
+      "connection_name": "start_marker_to_backup_listener",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "backup_listener",
+      "to_node": "stamp_backup",
+      "connection_name": "backup_listener_to_stamp_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "stamp_backup",
+      "to_node": "name_backup",
+      "connection_name": "stamp_backup_to_name_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "name_backup",
+      "to_node": "export_database",
+      "connection_name": "name_backup_to_export_database",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "export_database",
+      "to_node": "read_back",
+      "connection_name": "export_database_to_read_back",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_back",
+      "to_node": "compare_previous",
+      "connection_name": "read_back_to_compare_previous",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "compare_previous",
+      "to_node": "route_backup",
+      "connection_name": "compare_previous_to_route_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_backup",
+      "to_node": "record_backup",
+      "connection_name": "route_backup_to_record_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "record_backup",
+      "to_node": "save_backup",
+      "connection_name": "record_backup_to_save_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_backup",
+      "to_node": "reply_backup",
+      "connection_name": "save_backup_to_reply_backup",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply_backup",
+      "to_node": "end_marker",
+      "connection_name": "reply_backup_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

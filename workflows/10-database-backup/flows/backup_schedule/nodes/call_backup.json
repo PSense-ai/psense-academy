@@ -1,0 +1,34 @@
+{
+    "id": "node_6d15dbde-31af-4a12-81a2-92a34fdf450a",
+    "node_name": "call_backup",
+    "node_nature": "COMMUNICATION_PROTOCOL",
+    "node_type": "OUTBOUND",
+    "module_path": "node.psense.http.http_outbound",
+    "class_name": "HTTPOutbound",
+    "node_vendor": "GENERIC",
+    "node_config": {
+        "operation": {
+            "operation_type": "POST",
+            "operation_name": "backup_now",
+            "operation_params": {
+                "headers": {
+                    "Content-Type": "application/json"
+                }
+            }
+        },
+        "optional_properties": {
+            "host": "localhost",
+            "port": 8000,
+            "ssl": false,
+            "verify_ssl": false,
+            "timeout": 900,
+            "retries": 0,
+            "retry_delay": 1,
+            "response_type": "auto",
+            "circuit_breaker": {
+                "enabled": false
+            }
+        }
+    },
+    "label": "call_backup"
+}

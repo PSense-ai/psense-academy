@@ -1,0 +1,37 @@
+{
+  "id": "node_bed95a8d-9d25-42bb-be97-436614f042dd",
+  "node_name": "record_result",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack or the ticket service refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_case\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\nif lane in failed and not outcome.get(\"status\"):\n    outcome = {\"critical_bug\": {\"action\": \"slack_alert\", \"status\": \"alert_failed\"},\n               \"billing\": {\"action\": \"billing_ticket\", \"status\": \"ticket_failed\"},\n               \"faq\": {\"action\": \"draft_reply\", \"status\": \"draft_failed\"}}.get(lane, {})\n# The case comes from the message as it entered the gate: some lane steps drop the header.\ncase = dict(outer.get(\"case\") or (data.get(\"proto_header\") or {}).get(\"case\") or {})\nrecord = {key: case.get(key) for key in (\"from\", \"subject\", \"body\", \"confidence\")}\nrecord.update({\n    \"category\": case.get(\"category\") or \"other\",\n    \"reason\": case.get(\"reason\") or \"\",\n    \"action\": outcome.get(\"action\") or \"none\",\n    \"status\": outcome.get(\"status\") or \"needs_human\",\n    \"draft_reply\": outcome.get(\"draft\") or \"\",\n    \"kb_hits\": outcome.get(\"kb_hits\"),\n    \"kb_top_score\": outcome.get(\"kb_top_score\"),\n    \"ticket_id\": outcome.get(\"ticket_id\") or \"\",\n    # Draft only: this flow never emails the customer.\n    \"sent_to_customer\": False,\n})\ncase_id = case.get(\"case_id\") or \"orphan-unknown\"\noutput[\"proto_header\"] = {\"case_id\": case_id, **record}\noutput[\"body\"] = {\"case_id\": case_id, \"update\": {\"$set\": record}}\n",
+    "script_path": "resources\\record_result\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "pd = input[\"proto_data\"] or {}\nouter = input[\"proto_header\"] or {}\n# A lane step that fails (Slack or the ticket service refuses) stops its lane; SCD notes it here.\nfailed = [f.get(\"path\") for f in outer.get(\"container_unhandled_failures\") or [] if f.get(\"container\") == \"route_case\"]\nlane = next(iter(pd), None) or (failed[0] if failed else None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\noutcome = data.get(\"proto_data\") if isinstance(data.get(\"proto_data\"), dict) else {}\nif lane in failed and not outcome.get(\"status\"):\n    outcome = {\"critical_bug\": {\"action\": \"slack_alert\", \"status\": \"alert_failed\"},\n               \"billing\": {\"action\": \"billing_ticket\", \"status\": \"ticket_failed\"},\n               \"faq\": {\"action\": \"draft_reply\", \"status\": \"draft_failed\"}}.get(lane, {})\n# The case comes from the message as it entered the gate: some lane steps drop the header.\ncase = dict(outer.get(\"case\") or (data.get(\"proto_header\") or {}).get(\"case\") or {})\nrecord = {key: case.get(key) for key in (\"from\", \"subject\", \"body\", \"confidence\")}\nrecord.update({\n    \"category\": case.get(\"category\") or \"other\",\n    \"reason\": case.get(\"reason\") or \"\",\n    \"action\": outcome.get(\"action\") or \"none\",\n    \"status\": outcome.get(\"status\") or \"needs_human\",\n    \"draft_reply\": outcome.get(\"draft\") or \"\",\n    \"kb_hits\": outcome.get(\"kb_hits\"),\n    \"kb_top_score\": outcome.get(\"kb_top_score\"),\n    \"ticket_id\": outcome.get(\"ticket_id\") or \"\",\n    # Draft only: this flow never emails the customer.\n    \"sent_to_customer\": False,\n})\ncase_id = case.get(\"case_id\") or \"orphan-unknown\"\noutput[\"proto_header\"] = {\"case_id\": case_id, **record}\noutput[\"body\"] = {\"case_id\": case_id, \"update\": {\"$set\": record}}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "record_result"
+}

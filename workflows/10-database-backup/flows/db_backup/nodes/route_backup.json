@@ -1,0 +1,41 @@
+{
+    "id": "node_062d615a-e0c4-4923-a45a-0d0f3add545a",
+    "node_name": "route_backup",
+    "node_nature": "CONTAINER",
+    "node_type": "OR_GATE",
+    "node_format": "subflow",
+    "module_path": "integ.psense.container.container",
+    "class_name": "ContainerNode",
+    "label": "route_backup",
+    "node_vendor": "GENERIC",
+    "node_config": {
+        "operation": {
+            "paths": [
+                {
+                    "path_name": "good",
+                    "condition": "ok == `true`"
+                },
+                {
+                    "path_name": "bad",
+                    "condition": "ok == `false` && slack_ready == `true`"
+                },
+                {
+                    "path_name": "quiet",
+                    "condition": "`false`"
+                }
+            ],
+            "return_type": {
+                "node_name": "result_node",
+                "node_nature": "RESULT",
+                "node_type": "RESULT",
+                "module_path": "integ.psense.container.result",
+                "class_name": "ResultNode",
+                "node_config": {}
+            }
+        },
+        "selection": {
+            "mode": "if_else",
+            "default_path": "quiet"
+        }
+    }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "node_a87c5fc3-f842-4d52-b049-033f1953a32c",
+  "node_name": "calculate_amounts",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "from decimal import Decimal, ROUND_HALF_UP\n\nCENT = Decimal(\"0.01\")\nREVIEW_OVER = Decimal(\"20000\")  # an invoice above this total goes to a person first\np = dict(input[\"proto_data\"] or {})\nproblems = list(p.get(\"problems\") or [])\namounts = dict.fromkeys((\"subtotal\", \"discount_amount\", \"tax_amount\", \"total_due\", \"amount_minor\"))\n# The sums need four good numbers; a missing client email does not stop them.\nif not [m for m in problems if not m.startswith(\"client_email\")]:\n    rate, hours, disc, tax = (Decimal(p[f]) for f in (\"hourly_rate\", \"logged_hours\", \"discount_pct\", \"tax_pct\"))\n    # Each amount is rounded to the cent once, half up, in this fixed order.\n    subtotal = (rate * hours).quantize(CENT, rounding=ROUND_HALF_UP)\n    discount = (subtotal * disc / 100).quantize(CENT, rounding=ROUND_HALF_UP)\n    tax_amount = ((subtotal - discount) * tax / 100).quantize(CENT, rounding=ROUND_HALF_UP)\n    total = subtotal - discount + tax_amount\n    amounts = {\"subtotal\": format(subtotal, \"f\"), \"discount_amount\": format(discount, \"f\"),\n               \"tax_amount\": format(tax_amount, \"f\"), \"total_due\": format(total, \"f\"),\n               \"amount_minor\": int(total * 100)}  # the total in cents, the form payment services expect\n    if total > REVIEW_OVER:\n        problems.append(\"total_due is above the review limit of \" + format(REVIEW_OVER, \"f\"))\np.update(amounts)\np[\"problems\"] = problems\noutput[\"body\"] = p\n",
+    "script_path": "resources\\calculate_amounts\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "from decimal import Decimal, ROUND_HALF_UP\n\nCENT = Decimal(\"0.01\")\nREVIEW_OVER = Decimal(\"20000\")  # an invoice above this total goes to a person first\np = dict(input[\"proto_data\"] or {})\nproblems = list(p.get(\"problems\") or [])\namounts = dict.fromkeys((\"subtotal\", \"discount_amount\", \"tax_amount\", \"total_due\", \"amount_minor\"))\n# The sums need four good numbers; a missing client email does not stop them.\nif not [m for m in problems if not m.startswith(\"client_email\")]:\n    rate, hours, disc, tax = (Decimal(p[f]) for f in (\"hourly_rate\", \"logged_hours\", \"discount_pct\", \"tax_pct\"))\n    # Each amount is rounded to the cent once, half up, in this fixed order.\n    subtotal = (rate * hours).quantize(CENT, rounding=ROUND_HALF_UP)\n    discount = (subtotal * disc / 100).quantize(CENT, rounding=ROUND_HALF_UP)\n    tax_amount = ((subtotal - discount) * tax / 100).quantize(CENT, rounding=ROUND_HALF_UP)\n    total = subtotal - discount + tax_amount\n    amounts = {\"subtotal\": format(subtotal, \"f\"), \"discount_amount\": format(discount, \"f\"),\n               \"tax_amount\": format(tax_amount, \"f\"), \"total_due\": format(total, \"f\"),\n               \"amount_minor\": int(total * 100)}  # the total in cents, the form payment services expect\n    if total > REVIEW_OVER:\n        problems.append(\"total_due is above the review limit of \" + format(REVIEW_OVER, \"f\"))\np.update(amounts)\np[\"problems\"] = problems\noutput[\"body\"] = p\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "calculate_amounts"
+}

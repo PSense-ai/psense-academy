@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_case",
+      "to_node": "write_ticket",
+      "connection_name": "route_case_to_write_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_ticket",
+      "to_node": "raise_ticket",
+      "connection_name": "write_ticket_to_raise_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "raise_ticket",
+      "to_node": "ticket_outcome",
+      "connection_name": "raise_ticket_to_ticket_outcome",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "ticket_outcome",
+      "to_node": "end_marker",
+      "connection_name": "ticket_outcome_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

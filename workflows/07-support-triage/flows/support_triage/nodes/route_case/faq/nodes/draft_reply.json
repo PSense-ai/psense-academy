@@ -1,0 +1,44 @@
+{
+  "id": "node_a5b28086-0e57-4339-afb1-c17247cfe3ad",
+  "node_name": "draft_reply",
+  "module_path": "node.psense.rag.llm_node",
+  "class_name": "LLMNode",
+  "node_type": "PROCESS",
+  "node_nature": "ML",
+  "label": "draft_reply",
+  "node_config": {
+    "operation": {
+      "operation_type": "GENERATE",
+      "operation_name": "draft_reply",
+      "operation_params": {
+        "prompt_inline": "Draft a reply to the customer email below, using only the help articles.\nIf the articles do not answer the question, say that a colleague will follow up, and do not guess.\n\nHELP ARTICLES:\n{% for c in rag_context %}[{{ loop.index }}] {{ c.text }}\n\n{% endfor %}{% if not rag_context %}(no matching article)\n\n{% endif %}CUSTOMER EMAIL\nSubject: {{ data.subject }}\n\n{{ data.body }}\n\nWrite plain text of at most 130 words. Start with a greeting that uses the customer's first name if the email gives one, and end with: Best regards, Support team",
+        "system_prompt": "You are a support agent drafting a reply that a colleague will review before anything is sent. You answer only from the help articles you are given.",
+        "output_key": "draft",
+        "rag": {
+          "index_name": "support_kb",
+          "backend": "faiss_local",
+          "store_path": "${RAG_STORE_PATH:-../../../../../../rag_store}",
+          "embedding_model": "${EMBEDDING_MODEL:-BAAI/bge-m3}",
+          "top_k": 3,
+          "on_empty": "generate",
+          "query_field": "query"
+        }
+      }
+    },
+    "optional_properties": {
+      "provider": "ollama",
+      "model": "${LLM_MODEL:-qwen2.5:latest}",
+      "base_url": "${OLLAMA_HOST:-http://localhost:11434}",
+      "timeout": 300,
+      "params": {
+        "think": false,
+        "keep_alive": "15m",
+        "options": {
+          "num_ctx": 8192
+        }
+      },
+      "temperature": 0.2,
+      "max_tokens": 500
+    }
+  }
+}

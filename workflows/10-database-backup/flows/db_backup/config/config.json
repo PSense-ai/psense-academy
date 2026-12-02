@@ -1,0 +1,6 @@
+{
+  "flow_name": "db_backup",
+  "flow_description": "Exports every MongoDB database to one gzip file, reads it back and counts, keeps a second copy, removes copies older than 30 days, and logs each backup; a bad one can alert Slack.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Milestone marked complete",
+  "type": "object",
+  "required": [
+    "task_id",
+    "client_name"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{2,40}$"
+    },
+    "project": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "milestone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "client_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "client_name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "client_email": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hourly_rate": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "logged_hours": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "discount_pct": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "tax_pct": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

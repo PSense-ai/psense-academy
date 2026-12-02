@@ -1,0 +1,16 @@
+{
+  "id": "node_d563bbd9-40ed-4d27-b820-9026d4136771",
+  "node_name": "name_backup",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The backup's id, file name and time (YYYYMMDD-HHMMSS-mmm, so two backups never share a name), how it was started, and the smallest size it may have.",
+  "node_config": {
+    "expression": "{'backup_id': 'B-' + re_sub('[^0-9]', '', record['stamp'][:23])[:8] + '-' + re_sub('[^0-9]', '', record['stamp'][:23])[8:14] + '-' + re_sub('[^0-9]', '', record['stamp'][:23])[14:], 'file_name': 'backup-' + re_sub('[^0-9]', '', record['stamp'][:23])[:8] + '-' + re_sub('[^0-9]', '', record['stamp'][:23])[8:14] + '-' + re_sub('[^0-9]', '', record['stamp'][:23])[14:] + '.json.gz', 'created_at': record['stamp'], 'trigger': 'scheduled' if record.get('trigger_type') == 'scheduled' else 'manual', 'min_bytes': int(record.get('min_bytes')) if str(record.get('min_bytes')).isdigit() else 500}",
+    "output_field": "backup"
+  },
+  "node_vendor": "GENERIC",
+  "label": "name_backup",
+  "image": ""
+}

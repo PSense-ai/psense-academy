@@ -1,0 +1,64 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "support_listener",
+      "connection_name": "start_marker_to_support_listener",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "support_listener",
+      "to_node": "classify_email",
+      "connection_name": "support_listener_to_classify_email",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "classify_email",
+      "to_node": "set_category",
+      "connection_name": "classify_email_to_set_category",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "set_category",
+      "to_node": "make_query",
+      "connection_name": "set_category_to_make_query",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "make_query",
+      "to_node": "prepare_case",
+      "connection_name": "make_query_to_prepare_case",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "prepare_case",
+      "to_node": "route_case",
+      "connection_name": "prepare_case_to_route_case",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route_case",
+      "to_node": "record_result",
+      "connection_name": "route_case_to_record_result",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "record_result",
+      "to_node": "save_result",
+      "connection_name": "record_result_to_save_result",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "save_result",
+      "to_node": "reply_case",
+      "connection_name": "save_result_to_reply_case",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "reply_case",
+      "to_node": "end_marker",
+      "connection_name": "reply_case_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

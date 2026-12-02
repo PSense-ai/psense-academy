@@ -1,0 +1,37 @@
+{
+  "id": "node_e17246dc-9041-4d50-a90a-ad3719fe704a",
+  "node_name": "build_ticket",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import hashlib\nimport json\nimport re\n\npd = input[\"proto_data\"] or {}\ndrafts = pd.get(\"drafts\") or {}\nif isinstance(drafts, str):\n    drafts = json.loads(drafts)\ntitle = re.sub(r\"\\s+\", \" \", str(pd.get(\"title\") or \"\")).strip()\nurl = str(pd.get(\"url\") or \"\").strip()\n# The same article always gets the same id, so its record is updated, never duplicated.\ncontent_id = \"C-\" + hashlib.sha1((url or title).lower().encode(\"utf-8\")).hexdigest()[:10]\nlinkedin_post = str(drafts.get(\"linkedin_post\") or \"\").strip()\n# The approver reads this ticket in SCD. The draft travels inside it, so the steps\n# after the wait can find it again.\noutput[\"body\"] = {\n    \"ticket_type\": \"CONTENT_APPROVAL\",\n    \"ticket_name\": \"Approve LinkedIn post: \" + title[:120],\n    \"label\": \"1 LinkedIn post drafted from: \" + title[:120],\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"content_repurpose flow\",\n    \"tags\": [\"content\", \"linkedin\"],\n    \"ticket_config\": {\"content_id\": content_id},\n    \"domain_payload\": {\n        \"title\": title,\n        \"url\": url,\n        \"linkedin_post\": linkedin_post,\n        \"content_id\": content_id,\n    },\n}\n",
+    "script_path": "resources\\build_ticket\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import hashlib\nimport json\nimport re\n\npd = input[\"proto_data\"] or {}\ndrafts = pd.get(\"drafts\") or {}\nif isinstance(drafts, str):\n    drafts = json.loads(drafts)\ntitle = re.sub(r\"\\s+\", \" \", str(pd.get(\"title\") or \"\")).strip()\nurl = str(pd.get(\"url\") or \"\").strip()\n# The same article always gets the same id, so its record is updated, never duplicated.\ncontent_id = \"C-\" + hashlib.sha1((url or title).lower().encode(\"utf-8\")).hexdigest()[:10]\nlinkedin_post = str(drafts.get(\"linkedin_post\") or \"\").strip()\n# The approver reads this ticket in SCD. The draft travels inside it, so the steps\n# after the wait can find it again.\noutput[\"body\"] = {\n    \"ticket_type\": \"CONTENT_APPROVAL\",\n    \"ticket_name\": \"Approve LinkedIn post: \" + title[:120],\n    \"label\": \"1 LinkedIn post drafted from: \" + title[:120],\n    \"status\": \"PENDING\",\n    \"priority\": 2,\n    \"user_name\": \"content_repurpose flow\",\n    \"tags\": [\"content\", \"linkedin\"],\n    \"ticket_config\": {\"content_id\": content_id},\n    \"domain_payload\": {\n        \"title\": title,\n        \"url\": url,\n        \"linkedin_post\": linkedin_post,\n        \"content_id\": content_id,\n    },\n}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "build_ticket"
+}

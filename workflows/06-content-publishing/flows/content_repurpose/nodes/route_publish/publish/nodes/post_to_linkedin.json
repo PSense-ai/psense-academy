@@ -1,0 +1,24 @@
+{
+    "id": "node_5aac1245-7444-411c-b438-529bfd86fd3e",
+    "node_name": "post_to_linkedin",
+    "node_nature": "COMMUNICATION_PROTOCOL",
+    "node_type": "OUTBOUND",
+    "module_path": "node.psense.modern.messaging.linkedin.linkedin_outbound",
+    "class_name": "LinkedInOutbound",
+    "label": "post_to_linkedin",
+    "node_category": "NOTIFICATION",
+    "node_vendor": "LINKEDIN",
+    "node_config": {
+        "optional_properties": {
+            "access_token": "${LINKEDIN_ACCESS_TOKEN:-}"
+        },
+        "operation": {
+            "operation_type": "SHARE_POST",
+            "operation_name": "post_to_linkedin",
+            "data": {}
+        },
+        "resilience": {
+            "retry_attempts": 1
+        }
+    }
+}

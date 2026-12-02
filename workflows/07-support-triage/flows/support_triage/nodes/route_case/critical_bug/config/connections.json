@@ -1,0 +1,28 @@
+{
+  "connections": [
+    {
+      "from_node": "route_case",
+      "to_node": "write_alert",
+      "connection_name": "route_case_to_write_alert",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "write_alert",
+      "to_node": "slack_alert",
+      "connection_name": "write_alert_to_slack_alert",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "slack_alert",
+      "to_node": "alert_outcome",
+      "connection_name": "slack_alert_to_alert_outcome",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "alert_outcome",
+      "to_node": "end_marker",
+      "connection_name": "alert_outcome_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

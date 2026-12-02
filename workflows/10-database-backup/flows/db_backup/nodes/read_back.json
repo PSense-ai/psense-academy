@@ -1,0 +1,37 @@
+{
+  "id": "node_470d6fe5-0ac9-4cbe-8705-0dfe62496928",
+  "node_name": "read_back",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import gzip\nimport os\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\npath = str(backup.get(\"path\") or \"\")\nsize = os.path.getsize(path) if path and os.path.isfile(path) else 0\nproblems, read_back = [], 0\nif backup.get(\"dump_error\"):\n    problems.append(\"the export failed: \" + str(backup[\"dump_error\"]))\nif not size:\n    problems.append(\"no archive file was written\")\nelse:\n    # An unchecked backup is not a backup: open the file again and read every document in it.\n    try:\n        from bson import json_util\n        with gzip.open(path, \"rt\", encoding=\"utf-8\") as archive:\n            read_back = sum(1 for line in archive if json_util.loads(line).get(\"doc\") is not None)\n    except Exception as error:\n        problems.append(\"the archive cannot be read back: \" + type(error).__name__ + \": \" + str(error)[:200])\n    if read_back != backup.get(\"documents\"):\n        problems.append(f\"the archive holds {read_back} documents but {backup.get('documents')} were exported\")\n    if size < int(backup.get(\"min_bytes\") or 0):\n        problems.append(f\"the archive is only {size} bytes, under the minimum of {backup.get('min_bytes')}\")\nbackup.update(size_bytes=size, documents_read_back=read_back, problems=problems)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+    "script_path": "resources\\read_back\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import gzip\nimport os\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\npath = str(backup.get(\"path\") or \"\")\nsize = os.path.getsize(path) if path and os.path.isfile(path) else 0\nproblems, read_back = [], 0\nif backup.get(\"dump_error\"):\n    problems.append(\"the export failed: \" + str(backup[\"dump_error\"]))\nif not size:\n    problems.append(\"no archive file was written\")\nelse:\n    # An unchecked backup is not a backup: open the file again and read every document in it.\n    try:\n        from bson import json_util\n        with gzip.open(path, \"rt\", encoding=\"utf-8\") as archive:\n            read_back = sum(1 for line in archive if json_util.loads(line).get(\"doc\") is not None)\n    except Exception as error:\n        problems.append(\"the archive cannot be read back: \" + type(error).__name__ + \": \" + str(error)[:200])\n    if read_back != backup.get(\"documents\"):\n        problems.append(f\"the archive holds {read_back} documents but {backup.get('documents')} were exported\")\n    if size < int(backup.get(\"min_bytes\") or 0):\n        problems.append(f\"the archive is only {size} bytes, under the minimum of {backup.get('min_bytes')}\")\nbackup.update(size_bytes=size, documents_read_back=read_back, problems=problems)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "read_back"
+}

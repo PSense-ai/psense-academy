@@ -1,0 +1,33 @@
+{
+  "id": "node_007799ed-8f94-4c7a-b606-cae2175f1e73",
+  "node_name": "index_article",
+  "node_nature": "UTILITY",
+  "node_type": "PROCESS",
+  "module_path": "node.psense.rag.rag_index_node",
+  "class_name": "RAGIndexNode",
+  "label": "index_article",
+  "node_category": "ML",
+  "node_config": {
+    "operation": {
+      "operation_type": "INDEX",
+      "operation_name": "index_article"
+    },
+    "optional_properties": {
+      "index_name": "support_kb",
+      "backend": "faiss_local",
+      "store_path": "${RAG_STORE_PATH:-../../../rag_store}",
+      "embedding_model": "${EMBEDDING_MODEL:-BAAI/bge-m3}",
+      "embedder": {
+        "device": "cpu"
+      },
+      "chunk": {
+        "strategy": "fixed",
+        "size": 800,
+        "overlap": 100
+      },
+      "mode": "replace",
+      "text_field": "text",
+      "doc_id_field": "doc_id"
+    }
+  }
+}

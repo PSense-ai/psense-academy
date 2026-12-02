@@ -1,0 +1,16 @@
+{
+  "id": "node_3b46fde0-8f33-42e1-8b27-534c022a1f93",
+  "node_name": "make_meeting",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The meeting, tidied: id, title, date, attendees, where the text came from, and the transcript.",
+  "node_config": {
+    "expression": "{'meeting_id': str(record.get('meeting_id') or '').strip(), 'title': str(record.get('title') or '').strip() or str(record.get('meeting_id') or '').strip(), 'held_on': str(record.get('held_on') or '').strip(), 'attendees': [str(n).strip() for n in (record.get('attendees') or []) if str(n).strip()], 'source': str(record.get('source') or 'text'), 'transcript': str(record.get('transcript') or '').strip()}",
+    "output_field": "meeting"
+  },
+  "node_vendor": "GENERIC",
+  "label": "make_meeting",
+  "image": ""
+}

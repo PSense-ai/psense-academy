@@ -1,0 +1,16 @@
+{
+    "connections": [
+        {
+            "from_node": "route_input",
+            "to_node": "transcribe",
+            "connection_name": "route_input_to_transcribe",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "transcribe",
+            "to_node": "end_marker",
+            "connection_name": "transcribe_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

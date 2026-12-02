@@ -1,0 +1,37 @@
+{
+  "id": "node_192f7632-45e0-4eb0-963f-a718d1d10f42",
+  "node_name": "notice_outcome",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "answer = input[\"proto_data\"]\n# The HTTP step hands back Slack's answer; a refused call carries _psense_error.\nfailed = isinstance(answer, dict) and \"_psense_error\" in answer\noutput[\"body\"] = {\"status\": \"ready_to_send\", \"slack_notice\": \"failed\" if failed else \"sent\"}\n",
+    "script_path": "resources\\notice_outcome\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "answer = input[\"proto_data\"]\n# The HTTP step hands back Slack's answer; a refused call carries _psense_error.\nfailed = isinstance(answer, dict) and \"_psense_error\" in answer\noutput[\"body\"] = {\"status\": \"ready_to_send\", \"slack_notice\": \"failed\" if failed else \"sent\"}\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "notice_outcome"
+}

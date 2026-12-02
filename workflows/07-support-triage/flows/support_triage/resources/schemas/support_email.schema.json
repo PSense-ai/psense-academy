@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inbound support email",
+  "type": "object",
+  "required": [
+    "from",
+    "subject",
+    "body"
+  ],
+  "properties": {
+    "from": {
+      "type": "string",
+      "pattern": "^\\s*[^@\\s]+@[^@\\s]+\\.[^@\\s]+\\s*$"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 10
+    }
+  }
+}

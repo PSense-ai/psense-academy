@@ -1,0 +1,37 @@
+{
+  "id": "node_b3c80b41-1faa-4f3a-ba3f-17e73c0b887c",
+  "node_name": "compare_previous",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "import os\nimport re\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\nproblems, size = list(backup.get(\"problems\") or []), int(backup.get(\"size_bytes\") or 0)\nfolder, name = str(backup.get(\"folder\") or \"\"), str(backup.get(\"file_name\") or \"\")\npattern = re.compile(r\"^backup-\\d{8}-\\d{6}-\\d{3}\\.json\\.gz$\")\nearlier = sorted(n for n in os.listdir(folder) if pattern.match(n) and n < name) if os.path.isdir(folder) else []\nif earlier and size:\n    previous = os.path.getsize(os.path.join(folder, earlier[-1]))\n    backup[\"previous_size_bytes\"] = previous\n    # A backup that suddenly shrinks by half or more is suspicious: data may have been lost.\n    if size * 2 < previous:\n        problems.append(f\"the archive is less than half the size of the previous one ({size} against {previous} bytes)\")\nok = not problems\nif not ok and size:\n    # A bad archive is kept for inspection under another name, so it is never taken for a backup.\n    os.replace(backup[\"path\"], backup[\"path\"] + \".failed\")\n    backup[\"file_name\"], backup[\"path\"] = name + \".failed\", backup[\"path\"] + \".failed\"\nslack_ready = os.environ.get(\"SLACK_WEBHOOK_URL\", \"\").startswith(\"https://hooks.slack.com/services/\")\nbackup.update(problems=problems, ok=ok, slack_ready=slack_ready)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+    "script_path": "resources\\compare_previous\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "import os\nimport re\n\nheader = dict(input[\"proto_header\"] or {})\nbackup = dict(header.get(\"backup\") or input[\"proto_data\"] or {})\nproblems, size = list(backup.get(\"problems\") or []), int(backup.get(\"size_bytes\") or 0)\nfolder, name = str(backup.get(\"folder\") or \"\"), str(backup.get(\"file_name\") or \"\")\npattern = re.compile(r\"^backup-\\d{8}-\\d{6}-\\d{3}\\.json\\.gz$\")\nearlier = sorted(n for n in os.listdir(folder) if pattern.match(n) and n < name) if os.path.isdir(folder) else []\nif earlier and size:\n    previous = os.path.getsize(os.path.join(folder, earlier[-1]))\n    backup[\"previous_size_bytes\"] = previous\n    # A backup that suddenly shrinks by half or more is suspicious: data may have been lost.\n    if size * 2 < previous:\n        problems.append(f\"the archive is less than half the size of the previous one ({size} against {previous} bytes)\")\nok = not problems\nif not ok and size:\n    # A bad archive is kept for inspection under another name, so it is never taken for a backup.\n    os.replace(backup[\"path\"], backup[\"path\"] + \".failed\")\n    backup[\"file_name\"], backup[\"path\"] = name + \".failed\", backup[\"path\"] + \".failed\"\nslack_ready = os.environ.get(\"SLACK_WEBHOOK_URL\", \"\").startswith(\"https://hooks.slack.com/services/\")\nbackup.update(problems=problems, ok=ok, slack_ready=slack_ready)\nheader[\"backup\"] = backup\noutput[\"proto_header\"] = header\noutput[\"body\"] = backup\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "compare_previous"
+}

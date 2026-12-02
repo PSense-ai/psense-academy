@@ -1,6 +1,6 @@
 # 1 · One job, one node
 
-The rule behind all four workflows: **give each job to the node made for it**, and keep code out of the flow.
+The rule behind workflows 01 to 04: **give each job to the node made for it**, and keep code out of the flow.
 
 | Job | Node | In these workflows |
 |---|---|---|

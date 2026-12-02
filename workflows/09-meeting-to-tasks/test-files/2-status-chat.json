@@ -1,0 +1,10 @@
+{
+  "meeting_id": "MTG-1119-02",
+  "title": "Friday status chat",
+  "held_on": "2026-11-19",
+  "attendees": [
+    "Priya",
+    "Neha"
+  ],
+  "transcript": "Priya: Short one today. How did the release go?\nNeha: It went well. The deployment finished at ten and there were no errors in the logs.\nPriya: Good. The client wrote this morning to say they are happy with the speed of the new pages.\nNeha: Nice to hear. Nothing is open on my side.\nPriya: Same here. Nothing to follow up then. Have a good weekend."
+}

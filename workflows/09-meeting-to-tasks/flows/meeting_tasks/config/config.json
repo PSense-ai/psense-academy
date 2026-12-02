@@ -1,0 +1,6 @@
+{
+  "flow_name": "meeting_tasks",
+  "flow_description": "Turns a meeting transcript or recording into one ticket per action item, with a local AI model; a meeting sent twice creates nothing new, and a summary goes to Slack when set up.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

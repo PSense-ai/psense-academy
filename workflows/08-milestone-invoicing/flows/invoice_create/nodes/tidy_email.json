@@ -1,0 +1,16 @@
+{
+  "id": "node_1e8aa915-d5d6-4df3-ba1f-1d4c57faf588",
+  "node_name": "tidy_email",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "The client's email address without spaces, in lower case.",
+  "node_config": {
+    "expression": "str(record.get('client_email') or '').strip().lower()",
+    "output_field": "client_email"
+  },
+  "node_vendor": "GENERIC",
+  "label": "tidy_email",
+  "image": ""
+}

@@ -1,0 +1,5 @@
+{
+  "doc_id": "kb-001",
+  "title": "Reset your password",
+  "text": "Reset your password. To reset your password, open the sign-in page and click Forgot password. Enter the email address of your account. We send a reset link that works for 30 minutes. Open the link, choose a new password of at least 12 characters, and sign in again. If the email does not arrive within five minutes, check your spam folder. If your company uses single sign-on, passwords are managed by your company and you must ask your own IT team."
+}

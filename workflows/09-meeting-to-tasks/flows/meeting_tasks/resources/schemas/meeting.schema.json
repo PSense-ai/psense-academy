@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meeting transcript or recording",
+  "type": "object",
+  "required": [
+    "meeting_id"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "transcript"
+      ]
+    },
+    {
+      "required": [
+        "audio_path"
+      ]
+    }
+  ],
+  "properties": {
+    "meeting_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{2,60}$"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "held_on": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attendees": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "transcript": {
+      "type": "string",
+      "minLength": 40
+    },
+    "audio_path": {
+      "type": "string",
+      "minLength": 4
+    }
+  }
+}

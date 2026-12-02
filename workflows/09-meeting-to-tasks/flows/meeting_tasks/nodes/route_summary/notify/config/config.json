@@ -1,0 +1,4 @@
+{
+  "path_name": "notify",
+  "condition": "slack_ready == `true`"
+}

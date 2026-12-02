@@ -1,0 +1,16 @@
+{
+  "id": "node_de8608ff-962e-47df-b9c2-96c36c6440e4",
+  "node_name": "make_query",
+  "node_nature": "UTILITY",
+  "node_type": "EXPRESSION",
+  "module_path": "pipelines.psense.util.expression_node",
+  "class_name": "ExpressionNode",
+  "description": "What the help-article search looks for: the customer's own subject and words.",
+  "node_config": {
+    "expression": "(str(record.get('subject') or '').strip() + '. ' + str(record.get('body') or '').strip())[:1500]",
+    "output_field": "query"
+  },
+  "node_vendor": "GENERIC",
+  "label": "make_query",
+  "image": ""
+}

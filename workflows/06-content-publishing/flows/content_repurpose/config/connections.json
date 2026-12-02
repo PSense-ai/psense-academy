@@ -1,0 +1,64 @@
+{
+    "connections": [
+        {
+            "from_node": "start_marker",
+            "to_node": "content_listener",
+            "connection_name": "start_marker_to_content_listener",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "content_listener",
+            "to_node": "draft_posts",
+            "connection_name": "content_listener_to_draft_posts",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "draft_posts",
+            "to_node": "build_ticket",
+            "connection_name": "draft_posts_to_build_ticket",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "build_ticket",
+            "to_node": "raise_approval",
+            "connection_name": "build_ticket_to_raise_approval",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "raise_approval",
+            "to_node": "await_decision",
+            "connection_name": "raise_approval_to_await_decision",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "await_decision",
+            "to_node": "apply_decision",
+            "connection_name": "await_decision_to_apply_decision",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "apply_decision",
+            "to_node": "route_publish",
+            "connection_name": "apply_decision_to_route_publish",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "route_publish",
+            "to_node": "record_result",
+            "connection_name": "route_publish_to_record_result",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "record_result",
+            "to_node": "save_result",
+            "connection_name": "record_result_to_save_result",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "save_result",
+            "to_node": "end_marker",
+            "connection_name": "save_result_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

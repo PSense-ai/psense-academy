@@ -1,0 +1,37 @@
+{
+  "id": "node_b771883d-d325-4df0-9073-7bd871dbe3aa",
+  "node_name": "transformer_node_3",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "image": "transform",
+  "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path) that maps input → output. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+  "node_config": {
+    "optional_properties": {
+      "script_path": "",
+      "language": "python",
+      "entrypoint": "auto",
+      "execution_timeout_seconds": 30,
+      "isolation": "in_process",
+      "allow_network": false,
+      "preserve_strings": true
+    },
+    "operation": {},
+    "script_content": "pd = input[\"proto_data\"] or {}\nlane = next(iter(pd), None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\nlane_header = data.get(\"proto_header\") or {}\nlane_body = data.get(\"proto_data\")\nif lane == \"business_alert\":\n    reply = dict(lane_header.get(\"lead_reply\") or {})\n    failed = isinstance(lane_body, dict) and \"_psense_error\" in lane_body\n    reply[\"alert\"] = \"failed\" if failed else \"sent\"\nelse:\n    reply = dict(lane_body) if isinstance(lane_body, dict) else {}\n    reply[\"alert\"] = \"not configured\" if lane == \"business_quiet\" else \"not needed\"\nreply.pop(\"slack_ready\", None)\nreply[\"route\"] = \"other\" if lane == \"other\" else \"business\"\noutput[\"body\"] = reply\n",
+    "script_path": "resources\\transformer_node_3\\scripts\\script.py"
+  },
+  "input_schema": {
+    "type": "object"
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "node_vendor": "GENERIC",
+  "nodeFormat": "custom",
+  "modulePath": "node.psense.transformer.transformer",
+  "script_content": "pd = input[\"proto_data\"] or {}\nlane = next(iter(pd), None)\ndata = (pd.get(lane) or {}).get(\"data\") or {}\nlane_header = data.get(\"proto_header\") or {}\nlane_body = data.get(\"proto_data\")\nif lane == \"business_alert\":\n    reply = dict(lane_header.get(\"lead_reply\") or {})\n    failed = isinstance(lane_body, dict) and \"_psense_error\" in lane_body\n    reply[\"alert\"] = \"failed\" if failed else \"sent\"\nelse:\n    reply = dict(lane_body) if isinstance(lane_body, dict) else {}\n    reply[\"alert\"] = \"not configured\" if lane == \"business_quiet\" else \"not needed\"\nreply.pop(\"slack_ready\", None)\nreply[\"route\"] = \"other\" if lane == \"other\" else \"business\"\noutput[\"body\"] = reply\n",
+  "script_input": "",
+  "script_output": "",
+  "label": "transformer_node_3"
+}

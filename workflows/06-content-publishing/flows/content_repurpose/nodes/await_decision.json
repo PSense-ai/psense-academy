@@ -1,0 +1,22 @@
+{
+    "id": "node_d39ce965-96b6-4607-afb8-17b412c03fe3",
+    "node_name": "await_decision",
+    "node_nature": "USER_INPUT",
+    "node_type": "HUMAN",
+    "module_path": "workflow.psense.human_node",
+    "class_name": "HumanNode",
+    "label": "await_decision",
+    "node_config": {
+        "engine_config": {
+            "env": "dev",
+            "connection_string": "mongodb://localhost:27017",
+            "db_name": "ticket_db",
+            "collection_name": "tickets"
+        },
+        "operation": {
+            "operation_type": "WAIT",
+            "operation_name": "await_content_decision"
+        },
+        "enable_flow_recovery": true
+    }
+}
