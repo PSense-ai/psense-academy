@@ -1,0 +1,31 @@
+{
+    "node_name": "Order_Sync__Email_ops_6",
+    "node_nature": "COMMUNICATION_PROTOCOL",
+    "node_type": "OUTBOUND",
+    "module_path": "node.psense.smtp.smtp_outbound",
+    "class_name": "SMTPOutbound",
+    "node_config": {
+        "operation": {
+            "operation_type": "SEND_EMAIL",
+            "operation_params": {
+                "from_address": "boomi-alerts@demo.local",
+                "to_addresses": "integration-ops@demo.local",
+                "template_path": "try_catch_exception.yaml"
+            }
+        },
+        "optional_properties": {
+            "host_name": "127.0.0.1",
+            "smtp_port": 1025,
+            "username": "",
+            "use_tls": false
+        },
+        "placeholders": {
+            "subject": "Order sync failed",
+            "recipient_name": "Team",
+            "sender_name": "PSense Runtime",
+            "sender_position": "Order_Sync",
+            "sender_contact_info": "",
+            "current_date": ""
+        }
+    }
+}

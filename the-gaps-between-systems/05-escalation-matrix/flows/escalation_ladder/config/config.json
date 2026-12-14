@@ -1,0 +1,6 @@
+{
+  "flow_name": "escalation_ladder",
+  "flow_description": "The escalation ladder for big order releases, built from nodes: every 15 s the open releases are read, the Escalation Dispatcher asks the engine which level of the matrix each one is at, and each new level's contact is e-mailed once, with a note on the ticket.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

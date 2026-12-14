@@ -1,0 +1,33 @@
+# The outside systems the series uses, all on this machine (every port binds to 127.0.0.1 only).
+#   docker compose -f setup/docker-compose.yml up -d
+# Add --profile main-mongo if nothing runs on localhost:27017 yet (PSense's own tickets live there).
+name: psense-gaps
+
+services:
+  main-mongo:            # the workflow engine's database: tickets, deadlines, history
+    image: mongo:7
+    profiles: ["main-mongo"]
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["main-mongo-data:/data/db"]
+    restart: unless-stopped
+
+  orders-db:             # the target system: orders land here. Episode 1 stops it on purpose.
+    image: mongo:7
+    container_name: psense-demo-orders-db
+    ports: ["127.0.0.1:27118:27017"]
+
+  mailpit:               # catches every e-mail (SMTP :1025, web page http://localhost:8025)
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+    restart: unless-stopped
+
+  postgres:              # episode 4: the imported Boomi process writes here. No password: local only.
+    image: postgres:16
+    environment:
+      POSTGRES_DB: psense_test_suite
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ["127.0.0.1:35432:5432"]
+    volumes: ["./postgres-init.sql:/docker-entrypoint-initdb.d/10-tables.sql:ro"]
+
+volumes:
+  main-mongo-data:

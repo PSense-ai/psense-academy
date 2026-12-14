@@ -1,0 +1,16 @@
+{
+  "connections": [
+    {
+      "connection_name": "c_m",
+      "connection_type": "link",
+      "from_node": "container_tc",
+      "to_node": "mongodb_outbound"
+    },
+    {
+      "connection_name": "m_e",
+      "connection_type": "link",
+      "from_node": "mongodb_outbound",
+      "to_node": "end_marker"
+    }
+  ]
+}

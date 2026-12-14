@@ -1,0 +1,36 @@
+{
+  "id": "d1d9a3cd-7274-58db-972d-5363d93d616d",
+  "node_name": "new_level",
+  "node_nature": "CONTAINER",
+  "node_type": "GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "if_else",
+      "default_path": "already_told"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "tell",
+          "condition": "operation_result.matched_count == `0`"
+        },
+        {
+          "path_name": "already_told",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "new_level",
+  "node_format": "subflow"
+}

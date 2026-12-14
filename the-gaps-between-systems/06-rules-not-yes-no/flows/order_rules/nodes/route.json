@@ -1,0 +1,40 @@
+{
+  "id": "430c8063-596b-558d-bc1d-a477727af2f6",
+  "node_name": "route",
+  "node_nature": "CONTAINER",
+  "node_type": "GATE",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "selection": {
+      "mode": "if_else",
+      "default_path": "person"
+    },
+    "operation": {
+      "paths": [
+        {
+          "path_name": "fulfil",
+          "condition": "_decision.decision == 'fulfil'"
+        },
+        {
+          "path_name": "duplicate",
+          "condition": "_decision.decision == 'duplicate'"
+        },
+        {
+          "path_name": "person",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    }
+  },
+  "label": "route",
+  "node_format": "subflow"
+}

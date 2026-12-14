@@ -1,0 +1,34 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "every_15s",
+      "connection_name": "start_marker_to_every_15s",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "every_15s",
+      "to_node": "open_releases",
+      "connection_name": "every_15s_to_open_releases",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "open_releases",
+      "to_node": "release_list",
+      "connection_name": "open_releases_to_release_list",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "release_list",
+      "to_node": "each_release",
+      "connection_name": "release_list_to_each_release",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "each_release",
+      "to_node": "end_marker",
+      "connection_name": "each_release_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

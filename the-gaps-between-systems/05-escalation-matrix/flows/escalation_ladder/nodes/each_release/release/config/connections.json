@@ -1,0 +1,34 @@
+{
+  "connections": [
+    {
+      "from_node": "each_release",
+      "to_node": "the_ticket",
+      "connection_name": "each_release_to_the_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "the_ticket",
+      "to_node": "who_now",
+      "connection_name": "the_ticket_to_who_now",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "who_now",
+      "to_node": "told_once",
+      "connection_name": "who_now_to_told_once",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "told_once",
+      "to_node": "new_level",
+      "connection_name": "told_once_to_new_level",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "new_level",
+      "to_node": "end_marker",
+      "connection_name": "new_level_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# order_release.yaml: who may decide an order release (ticket type ORDER_RELEASE).
+#
+# The requester raises the release; only a MANAGER may approve, reject or resolve it.
+# PSense SCD's demo personas: demo.requester = employee, demo.manager = manager,
+# demo.ops = operator.
+#
+# Two readers, so keep the two copies identical:
+#   * the project (src/shared/transitions/domains/): the ticket's actions carry
+#     the role, so the assistant refuses the requester before anything is sent;
+#   * the workflow engine, when its transitionsDir (or the app's
+#     PSENSE_TRANSITIONS_ROOT) points at setup/transitions: the engine answers
+#     403 to an approve without the manager role.
+extends: industries/ticketing_generic
+domain: order_release
+
+intents:
+  approve:
+    target_status: APPROVED
+    requires_role: [manager]
+    description: "Release the order (manager only — the requester cannot approve their own release)"
+  reject:
+    target_status: REJECTED
+    requires_role: [manager]
+    description: "Hold the order (manager only)"
+  # _core's resolve reaches APPROVED too (target category CLOSING) — guard it
+  # like approve, or it is an unguarded path around the maker-checker.
+  resolve:
+    target_category: CLOSING
+    requires_role: [manager]
+    requires_field: [resolutionNotes]
+    description: "Close the release (manager only)"

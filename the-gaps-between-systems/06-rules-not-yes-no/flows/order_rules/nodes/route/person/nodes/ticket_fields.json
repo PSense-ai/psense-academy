@@ -1,0 +1,72 @@
+{
+  "id": "f11a6fcf-d252-5f5f-949c-aafeaa569f25",
+  "node_name": "ticket_fields",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "ticket_fields",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "user_id",
+            "compute": {
+              "op": "expr",
+              "expr": "'guest:demo.requester'"
+            }
+          },
+          {
+            "target": "registered_process_id",
+            "compute": {
+              "op": "expr",
+              "expr": "'order-release-demo'"
+            }
+          },
+          {
+            "target": "ticket_type",
+            "compute": {
+              "op": "expr",
+              "expr": "'ORDER_REVIEW'"
+            }
+          },
+          {
+            "target": "assigned_to",
+            "compute": {
+              "op": "expr",
+              "expr": "'guest:demo.ops'"
+            }
+          },
+          {
+            "target": "priority",
+            "compute": {
+              "op": "expr",
+              "expr": "'HIGH'"
+            }
+          },
+          {
+            "target": "ticket_name",
+            "compute": {
+              "op": "expr",
+              "expr": "{'hold': 'Credit hold', 'review': 'Sales check'}.get((record.get('_decision') or {}).get('decision'), 'Needs a person') + ' \u00b7 ' + str(record.get('order_id')) + ' \u00b7 ' + str(record.get('customer')) + ' \u00b7 USD ' + ('{:,}'.format(record.get('amount')) if record.get('amount') is not None else '?')"
+            }
+          },
+          {
+            "target": "domain_payload",
+            "compute": {
+              "op": "expr",
+              "expr": "{'order_id': record.get('order_id'), 'customer': record.get('customer'), 'amount': record.get('amount'), 'currency': record.get('currency'), 'credit': record.get('credit'), 'route': (record.get('_decision') or {}).get('decision'), 'rule': (record.get('_decision') or {}).get('rule_id') or 'no rule fitted', 'why': (record.get('_decision') or {}).get('reason'), 'rule_table': 'order_rules.dmn'}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "ticket_fields"
+}

@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "from_node": "route",
+      "to_node": "ticket_fields",
+      "connection_name": "route_to_ticket_fields",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "ticket_fields",
+      "to_node": "open_ticket",
+      "connection_name": "ticket_fields_to_open_ticket",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "open_ticket",
+      "to_node": "end_marker",
+      "connection_name": "open_ticket_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

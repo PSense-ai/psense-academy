@@ -1,0 +1,25 @@
+{
+  "id": "ae2b41bd-1caf-58cf-9da0-6c803be3d074",
+  "node_name": "every_15s",
+  "node_nature": "SCHEDULAR",
+  "node_type": "SCHEDULAR",
+  "module_path": "node.psense.scheduler.scheduler_node",
+  "class_name": "SchedulerNode",
+  "node_config": {
+    "operation": {
+      "operation_name": "ladder_tick"
+    },
+    "schedule_type": "interval",
+    "interval_config": {
+      "value": 15,
+      "unit": "seconds",
+      "start_immediately": true
+    },
+    "payload": {
+      "job": "escalation_ladder"
+    },
+    "retry_on_failure": false,
+    "enabled": "${ESCALATION_LADDER_ENABLED:true}"
+  },
+  "label": "every_15s"
+}

@@ -1,0 +1,16 @@
+{
+  "user_id": "guest:demo.requester",
+  "registered_process_id": "order-sync-demo",
+  "ticket_name": "Order ORD-1001 · Cascade Industrial · sync exception queue",
+  "ticket_type": "INTEGRATION_EXCEPTION",
+  "assigned_to": "guest:demo.requester",
+  "priority": "HIGH",
+  "domain_payload": {
+    "order_id": "ORD-1001",
+    "customer": "Cascade Industrial Supply",
+    "amount": 4200,
+    "currency": "USD",
+    "source": "ERP-onprem",
+    "target": "orders-db"
+  }
+}

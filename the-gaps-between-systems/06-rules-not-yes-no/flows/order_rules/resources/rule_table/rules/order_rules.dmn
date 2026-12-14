@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Order routing rules (episode 6). Read by the rule_table step of the order_rules flow.
+     First matching row wins. If no row fits, or a value a row needs is missing,
+     the Decision node answers "escalate" with the reason, and a person decides. -->
+<definitions xmlns="http://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="order_rules" name="Order routing rules"
+             namespace="https://psense.ai/demo/order-release-demo/rules">
+  <decision id="order_route" name="Order route">
+    <decisionTable id="order_route_table" hitPolicy="FIRST">
+      <input id="in_times" label="Times received">
+        <inputExpression id="in_times_expr" typeRef="number"><text>times_received</text></inputExpression>
+      </input>
+      <input id="in_credit" label="Customer credit">
+        <inputExpression id="in_credit_expr" typeRef="string"><text>credit</text></inputExpression>
+      </input>
+      <input id="in_amount" label="Amount (USD)">
+        <inputExpression id="in_amount_expr" typeRef="number"><text>amount</text></inputExpression>
+      </input>
+      <output id="out_route" label="Route" name="route" typeRef="string"/>
+      <output id="out_reason" label="Why" name="reason" typeRef="string"/>
+      <rule id="duplicate">
+        <description>The ERP sent the same order number again</description>
+        <inputEntry id="duplicate_1"><text>&gt; 1</text></inputEntry>
+        <inputEntry id="duplicate_2"><text>-</text></inputEntry>
+        <inputEntry id="duplicate_3"><text>-</text></inputEntry>
+        <outputEntry id="duplicate_o1"><text>"duplicate"</text></outputEntry>
+        <outputEntry id="duplicate_o2"><text>"Seen before: not written twice"</text></outputEntry>
+      </rule>
+      <rule id="credit_hold">
+        <description>Credit on hold: finance decides</description>
+        <inputEntry id="credit_hold_1"><text>-</text></inputEntry>
+        <inputEntry id="credit_hold_2"><text>"on hold"</text></inputEntry>
+        <inputEntry id="credit_hold_3"><text>-</text></inputEntry>
+        <outputEntry id="credit_hold_o1"><text>"hold"</text></outputEntry>
+        <outputEntry id="credit_hold_o2"><text>"Credit on hold: finance checks"</text></outputEntry>
+      </rule>
+      <rule id="new_account_limit">
+        <description>A new account's first big order: sales checks it</description>
+        <inputEntry id="new_account_limit_1"><text>-</text></inputEntry>
+        <inputEntry id="new_account_limit_2"><text>"new account"</text></inputEntry>
+        <inputEntry id="new_account_limit_3"><text>&gt; 10000</text></inputEntry>
+        <outputEntry id="new_account_limit_o1"><text>"review"</text></outputEntry>
+        <outputEntry id="new_account_limit_o2"><text>"New account: sales checks it"</text></outputEntry>
+      </rule>
+      <rule id="fulfil">
+        <description>Everything else with good credit goes straight through</description>
+        <inputEntry id="fulfil_1"><text>-</text></inputEntry>
+        <inputEntry id="fulfil_2"><text>"good","new account"</text></inputEntry>
+        <inputEntry id="fulfil_3"><text>-</text></inputEntry>
+        <outputEntry id="fulfil_o1"><text>"fulfil"</text></outputEntry>
+        <outputEntry id="fulfil_o2"><text>"Within the rules: written now"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

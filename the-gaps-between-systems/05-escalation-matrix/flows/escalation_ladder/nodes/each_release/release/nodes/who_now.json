@@ -1,0 +1,14 @@
+{
+  "id": "d9ed1b19-144d-50ba-8dda-8074dc39a718",
+  "node_name": "who_now",
+  "node_nature": "UTILITY",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.escalation_dispatcher",
+  "class_name": "EscalationDispatcher",
+  "node_config": {
+    "escalation": {
+      "operation": "decide"
+    }
+  },
+  "label": "who_now"
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "order_release",
+  "flow_description": "Order release: HTTP in -> route on amount -> [below the limit: write to orders-db | at or above: release ticket -> wait for an ops decision (detached) -> approved: write to orders-db; rejected: hold, nothing written]",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

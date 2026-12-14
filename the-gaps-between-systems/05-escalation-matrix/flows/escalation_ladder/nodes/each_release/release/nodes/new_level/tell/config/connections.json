@@ -1,0 +1,40 @@
+{
+  "connections": [
+    {
+      "from_node": "new_level",
+      "to_node": "read_notice",
+      "connection_name": "new_level_to_read_notice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_notice",
+      "to_node": "email_fields",
+      "connection_name": "read_notice_to_email_fields",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "email_fields",
+      "to_node": "send_notice",
+      "connection_name": "email_fields_to_send_notice",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "send_notice",
+      "to_node": "add_note",
+      "connection_name": "send_notice_to_add_note",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "add_note",
+      "to_node": "mark_sent",
+      "connection_name": "add_note_to_mark_sent",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "mark_sent",
+      "to_node": "end_marker",
+      "connection_name": "mark_sent_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

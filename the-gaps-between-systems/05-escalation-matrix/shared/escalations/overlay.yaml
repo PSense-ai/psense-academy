@@ -1,0 +1,38 @@
+# The escalation matrix for big order releases (episode 5).
+# Read by the Escalation Dispatcher node in the escalation_ladder flow, from the
+# runtime's PSENSE_ESCALATIONS_ROOT (set in Run ▸ Run Flow ▸ Environment overrides).
+# Each level's clock starts when the one before it runs out.
+# Grace times are DEMO values (minutes), short enough to watch.
+schema_version: 1
+
+chains:
+  order_release_ladder:
+    description: "A big order waiting for release: the approver, then the head of sales, then the finance director."
+    applies_to:
+      ticket_type: ORDER_RELEASE
+    levels:
+      - level: 0
+        name: "Approver"
+        grace_minutes: 3            # demo; e.g. 48h in production
+        contacts:
+          - actor_id: "manager@demo.local"
+            channels: [email]
+            primary: true
+            label: "Approver (manager)"
+      - level: 1
+        name: "Head of sales"
+        grace_minutes: 2            # demo; e.g. 24h in production
+        trigger_status: ESCALATED
+        contacts:
+          - actor_id: "sales-head@demo.local"
+            channels: [email]
+            primary: true
+            label: "Head of sales"
+      - level: 2
+        name: "Finance director"
+        grace_minutes: 60
+        contacts:
+          - actor_id: "finance-director@demo.local"
+            channels: [email]
+            primary: true
+            label: "Finance director"

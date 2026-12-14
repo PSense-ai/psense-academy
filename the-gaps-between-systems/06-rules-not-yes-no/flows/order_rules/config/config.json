@@ -1,0 +1,6 @@
+{
+  "flow_name": "order_rules",
+  "flow_description": "Order routing by a decision table, built from nodes: each order is logged by its number, the facts go to the Decision node, and the table order_rules.dmn picks fulfil, duplicate, hold or review. If the table cannot decide, a person does.",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

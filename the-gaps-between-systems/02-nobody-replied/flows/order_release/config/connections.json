@@ -1,0 +1,7 @@
+{
+  "connections": [
+    {"connection_name": "s_l", "connection_type": "link", "from_node": "start_marker", "to_node": "http_listener"},
+    {"connection_name": "l_r", "connection_type": "link", "from_node": "http_listener", "to_node": "container_route"},
+    {"connection_name": "r_e", "connection_type": "link", "from_node": "container_route", "to_node": "end_marker"}
+  ]
+}

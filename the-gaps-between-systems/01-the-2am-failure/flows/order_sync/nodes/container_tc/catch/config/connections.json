@@ -1,0 +1,22 @@
+{
+  "connections": [
+    {
+      "connection_name": "c_t",
+      "connection_type": "link",
+      "from_node": "container_tc",
+      "to_node": "task_node"
+    },
+    {
+      "connection_name": "t_s",
+      "connection_type": "link",
+      "from_node": "task_node",
+      "to_node": "smtp_outbound"
+    },
+    {
+      "connection_name": "s_e",
+      "connection_type": "link",
+      "from_node": "smtp_outbound",
+      "to_node": "end_marker"
+    }
+  ]
+}

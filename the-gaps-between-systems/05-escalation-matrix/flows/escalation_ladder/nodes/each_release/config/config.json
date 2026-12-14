@@ -1,0 +1,6 @@
+{
+  "flow_name": "each_release",
+  "flow_description": "Container node - each_release",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

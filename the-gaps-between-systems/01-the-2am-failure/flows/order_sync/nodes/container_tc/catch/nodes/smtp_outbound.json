@@ -1,0 +1,34 @@
+{
+  "node_name": "smtp_outbound",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.smtp.smtp_outbound",
+  "class_name": "SMTPOutbound",
+  "on_error": "skip",
+  "node_config": {
+    "operation": {
+      "operation_type": "SEND_EMAIL",
+      "operation_params": {
+        "template_path": "try_catch_exception.yaml",
+        "from_address": "psense-alerts@demo.local",
+        "to_addresses": "integration-ops@demo.local"
+      }
+    },
+    "optional_properties": {
+      "host_name": "127.0.0.1",
+      "smtp_port": 1025,
+      "username": "",
+      "password": "",
+      "use_tls": false,
+      "from_address": "psense-alerts@demo.local"
+    },
+    "placeholders": {
+      "subject": "Order sync",
+      "recipient_name": "Integration Ops",
+      "sender_name": "PSense Runtime",
+      "sender_position": "Order Sync flow",
+      "sender_contact_info": "ops-console",
+      "current_date": "today"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "connections": [
+    {"connection_name": "r_t", "connection_type": "link", "from_node": "container_route", "to_node": "task_node"},
+    {"connection_name": "t_h", "connection_type": "link", "from_node": "task_node", "to_node": "await_release"},
+    {"connection_name": "h_d", "connection_type": "link", "from_node": "await_release", "to_node": "route_decision"},
+    {"connection_name": "d_e", "connection_type": "link", "from_node": "route_decision", "to_node": "end_marker"}
+  ]
+}

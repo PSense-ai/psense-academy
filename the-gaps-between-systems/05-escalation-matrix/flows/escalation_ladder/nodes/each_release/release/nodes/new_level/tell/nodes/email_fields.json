@@ -1,0 +1,112 @@
+{
+  "id": "76d43eeb-ce24-53dc-8c72-94586a72e710",
+  "node_name": "email_fields",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "email_fields",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "to",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('contact')"
+            }
+          },
+          {
+            "target": "subject",
+            "compute": {
+              "op": "expr",
+              "expr": "'Escalation level ' + str(((record.get('operation_result') or {}).get('document') or {}).get('level')) + ': ' + str(((record.get('operation_result') or {}).get('document') or {}).get('ticket_name'))"
+            }
+          },
+          {
+            "target": "message",
+            "compute": {
+              "op": "expr",
+              "expr": "'Nobody has decided this order release yet. It is now with you: level ' + str(((record.get('operation_result') or {}).get('document') or {}).get('level')) + ', ' + str(((record.get('operation_result') or {}).get('document') or {}).get('level_label')) + '.'"
+            }
+          },
+          {
+            "target": "ticket_name",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('ticket_name')"
+            }
+          },
+          {
+            "target": "level",
+            "compute": {
+              "op": "expr",
+              "expr": "str(((record.get('operation_result') or {}).get('document') or {}).get('level'))"
+            }
+          },
+          {
+            "target": "level_label",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('level_label')"
+            }
+          },
+          {
+            "target": "start_time",
+            "compute": {
+              "op": "expr",
+              "expr": "str(((record.get('operation_result') or {}).get('document') or {}).get('start_time'))[:19]"
+            }
+          },
+          {
+            "target": "chain",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('chain')"
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "notice_id",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('_id')"
+            }
+          },
+          {
+            "target": "path_params",
+            "compute": {
+              "op": "expr",
+              "expr": "{'ticket_id': ((record.get('operation_result') or {}).get('document') or {}).get('ticket_id')}"
+            }
+          },
+          {
+            "target": "query_params",
+            "compute": {
+              "op": "expr",
+              "expr": "{'note': 'Escalation level ' + str(((record.get('operation_result') or {}).get('document') or {}).get('level')) + ' (' + str(((record.get('operation_result') or {}).get('document') or {}).get('level_label')) + '): e-mailed ' + str(((record.get('operation_result') or {}).get('document') or {}).get('contact')), 'added_by': 'escalation-ladder'}"
+            }
+          },
+          {
+            "target": "headers",
+            "compute": {
+              "op": "expr",
+              "expr": "{'X-User-Id': 'escalation-ladder', 'Content-Type': 'application/json'}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "email_fields"
+}

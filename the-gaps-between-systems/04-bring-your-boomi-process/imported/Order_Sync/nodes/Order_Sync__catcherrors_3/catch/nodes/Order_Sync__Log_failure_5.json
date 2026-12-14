@@ -1,0 +1,8 @@
+{
+    "node_name": "Order_Sync__Log_failure_5",
+    "node_nature": "LOGGER",
+    "node_type": "ORTHOGONAL",
+    "module_path": "node.psense.logger.console.console_logger",
+    "class_name": "ConsoleLogger",
+    "node_config": {}
+}

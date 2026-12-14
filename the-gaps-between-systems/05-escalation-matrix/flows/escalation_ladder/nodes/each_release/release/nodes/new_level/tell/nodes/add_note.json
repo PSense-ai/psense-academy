@@ -1,0 +1,30 @@
+{
+  "id": "3481d3f6-b7df-57dd-84f3-28aaf7ed25a2",
+  "node_name": "add_note",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.http.http_outbound",
+  "class_name": "HTTPOutbound",
+  "node_config": {
+    "operation": {
+      "operation_type": "POST",
+      "operation_name": "tickets/{ticket_id}/note",
+      "operation_params": {
+        "headers": {
+          "Content-Type": "application/json",
+          "X-User-Id": "escalation-ladder"
+        }
+      }
+    },
+    "optional_properties": {
+      "host": "${WORKFLOW_API_HOST:127.0.0.1}",
+      "port": "${WORKFLOW_API_PORT:8888}",
+      "ssl": false,
+      "timeout": 15,
+      "retries": 1,
+      "response_type": "auto",
+      "best_effort": true
+    }
+  },
+  "label": "add_note"
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "new_level",
+  "flow_description": "Container node - new_level",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

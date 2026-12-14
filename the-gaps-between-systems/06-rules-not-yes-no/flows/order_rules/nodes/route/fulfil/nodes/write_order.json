@@ -1,0 +1,43 @@
+{
+  "id": "06166ff6-9a4f-5eb9-969a-93e69cc0a106",
+  "node_name": "write_order",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "${ORDERS_MONGO_URI:mongodb://localhost:27118/?serverSelectionTimeoutMS=2000}",
+      "database": "demo_orders",
+      "collection": "orders",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 8,
+        "backoff_strategy": "exponential"
+      },
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      }
+    },
+    "operation": {
+      "operation_type": "INSERT",
+      "operation_name": "write_order",
+      "data": {
+        "document": {}
+      }
+    }
+  },
+  "label": "write_order"
+}

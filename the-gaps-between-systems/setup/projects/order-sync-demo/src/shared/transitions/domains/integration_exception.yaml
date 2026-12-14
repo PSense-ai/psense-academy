@@ -1,0 +1,32 @@
+# integration_exception.yaml: who may work an integration exception (ticket type INTEGRATION_EXCEPTION).
+#
+# Resolve and escalate need the OPERATOR or MANAGER role. PSense SCD's demo personas:
+# demo.ops = operator, demo.manager = manager, demo.requester = employee (refused).
+# Approve and reject are guarded the same way, so they can't be used to get round it.
+#
+# Two readers, so keep the two copies identical:
+#   * the project (src/shared/transitions/domains/): the ticket's actions carry the roles;
+#   * the workflow engine, when its transitionsDir (or the app's
+#     PSENSE_TRANSITIONS_ROOT) points at setup/transitions.
+# Not covered by either: the drawer's Resolve and the deadline's automatic escalation.
+extends: industries/ticketing_generic
+domain: integration_exception
+
+intents:
+  resolve:
+    target_category: CLOSING
+    requires_role: [operator, manager]
+    requires_field: [resolutionNotes]
+    description: "Work completed; close the exception (ops or manager)"
+  escalate:
+    target_status: ESCALATED
+    requires_role: [operator, manager]
+    description: "Escalate the exception (ops or manager)"
+  approve:
+    target_status: APPROVED
+    requires_role: [operator, manager]
+    description: "Approve and close the exception (ops or manager)"
+  reject:
+    target_status: REJECTED
+    requires_role: [operator, manager]
+    description: "Reject the exception (ops or manager)"

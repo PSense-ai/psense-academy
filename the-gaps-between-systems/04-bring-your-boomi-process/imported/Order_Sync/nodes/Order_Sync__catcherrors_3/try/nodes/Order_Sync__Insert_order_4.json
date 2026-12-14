@@ -1,0 +1,25 @@
+{
+    "node_name": "Order_Sync__Insert_order_4",
+    "node_nature": "DATA_PROTOCOL",
+    "node_type": "OUTBOUND",
+    "module_path": "node.psense.db.postgresql.db_outbound",
+    "class_name": "PostgreDBOutbound",
+    "node_config": {
+        "optional_properties": {
+            "host_name": "localhost",
+            "postgres_port": 35432,
+            "user": "postgres",
+            "db_schema": "psense_test_suite",
+            "db_table": "boomi_orders",
+            "password": "${credential:Orders_DB__password}"
+        },
+        "operation": {
+            "operation_name": "insert_boomi_orders",
+            "operation_type": "INSERT",
+            "fields": [
+                "id",
+                "total"
+            ]
+        }
+    }
+}

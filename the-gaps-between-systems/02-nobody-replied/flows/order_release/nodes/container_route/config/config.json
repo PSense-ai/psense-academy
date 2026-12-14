@@ -1,0 +1,1 @@
+{ "flow_name": "container_route_inner", "flow_description": "Route on the order amount (release limit USD 50,000).", "flow_type": "INTEGRATION", "flow_nature": "MAIN_FLOW" }

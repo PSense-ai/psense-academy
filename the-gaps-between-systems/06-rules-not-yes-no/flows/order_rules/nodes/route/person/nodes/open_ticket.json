@@ -1,0 +1,21 @@
+{
+  "id": "5ea55635-79da-50b8-b6ff-05974dc9a8b4",
+  "node_name": "open_ticket",
+  "node_nature": "TASK",
+  "node_type": "TASK",
+  "module_path": "workflow.psense.task_node",
+  "class_name": "TaskNode",
+  "node_config": {
+    "ticket_type": "ORDER_REVIEW",
+    "engine_config": {
+      "env": "DEMO",
+      "connection_string": "${WORKFLOW_MONGO_URI:mongodb://localhost:27017}",
+      "db_name": "psense_demo",
+      "collection_name": "tickets"
+    },
+    "operation": {
+      "operation_type": "CREATE_TICKET"
+    }
+  },
+  "label": "open_ticket"
+}

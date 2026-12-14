@@ -1,0 +1,19 @@
+{
+  "node_name": "await_release",
+  "node_nature": "USER_INPUT",
+  "node_type": "HUMAN",
+  "module_path": "workflow.psense.human_node",
+  "class_name": "HumanNode",
+  "node_config": {
+    "engine_config": {
+      "env": "DEMO",
+      "connection_string": "mongodb://localhost:27017",
+      "db_name": "psense_demo",
+      "collection_name": "tickets"
+    },
+    "operation": {
+      "operation_type": "WAIT"
+    },
+    "enable_flow_recovery": true
+  }
+}

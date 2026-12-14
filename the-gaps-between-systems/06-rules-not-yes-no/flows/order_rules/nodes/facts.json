@@ -1,0 +1,65 @@
+{
+  "id": "63f71767-8345-549f-8abb-41ddaa61f957",
+  "node_name": "facts",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "facts",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "order_id",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('_id')"
+            }
+          },
+          {
+            "target": "customer",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('document') or {}).get('order') or {}).get('customer')"
+            }
+          },
+          {
+            "target": "amount",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('document') or {}).get('order') or {}).get('amount')"
+            }
+          },
+          {
+            "target": "currency",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('document') or {}).get('order') or {}).get('currency') or 'USD'"
+            }
+          },
+          {
+            "target": "credit",
+            "compute": {
+              "op": "expr",
+              "expr": "(((record.get('operation_result') or {}).get('document') or {}).get('order') or {}).get('credit')"
+            }
+          },
+          {
+            "target": "times_received",
+            "compute": {
+              "op": "expr",
+              "expr": "((record.get('operation_result') or {}).get('document') or {}).get('times_received')"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "facts"
+}

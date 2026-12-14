@@ -1,0 +1,39 @@
+{
+  "process_id": "order_release_demo",
+  "process_name": "order-release-demo",
+  "process_description": "Order release with a human in the middle: orders at or above the release limit wait for an ops approval (a detached wait - the flow keeps taking orders); smaller orders go straight to orders-db.",
+  "global_config": {
+    "http_listener_config": {
+      "host_name": "0.0.0.0",
+      "http_port": 18250
+    },
+    "process_api_config": {
+      "host_name": "0.0.0.0",
+      "port": 8082
+    },
+    "bus_config": {
+      "event_bus_type": "IN_MEMORY",
+      "host": "0.0.0.0",
+      "protocol": {
+        "port": 18258
+      }
+    },
+    "engine_config": {
+      "connection_string": "mongodb://localhost:27017",
+      "db_name": "psense_demo",
+      "collection_name": "tickets"
+    },
+    "workflow_client": {
+      "binding": "http",
+      "base_url": "http://127.0.0.1:8888",
+      "timeout_seconds": 5,
+      "max_retries": 1
+    },
+    "workflow_analytics": {
+      "registered_process_id": "order-release-demo",
+      "process_name": "order-release-demo",
+      "version": 1
+    }
+  },
+  "flows": []
+}

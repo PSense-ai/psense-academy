@@ -1,0 +1,26 @@
+{
+  "id": "eda27019-34aa-574f-a80e-f69b52136003",
+  "node_name": "send_notice",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.smtp.smtp_outbound",
+  "class_name": "SMTPOutbound",
+  "node_config": {
+    "operation": {
+      "operation_type": "SEND_EMAIL",
+      "operation_params": {
+        "template_path": "escalation_notice.yaml",
+        "from_address": "escalations@demo.local"
+      }
+    },
+    "optional_properties": {
+      "host_name": "${SMTP_HOST:127.0.0.1}",
+      "smtp_port": "${SMTP_PORT:1025}",
+      "username": "${SMTP_USER:}",
+      "password": "${env:SMTP_PASSWORD:}",
+      "use_tls": false,
+      "from_address": "${SMTP_FROM:escalations@demo.local}"
+    }
+  },
+  "label": "send_notice"
+}

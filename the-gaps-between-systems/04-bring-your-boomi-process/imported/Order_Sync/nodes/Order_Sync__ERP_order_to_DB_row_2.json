@@ -1,0 +1,13 @@
+{
+    "node_name": "Order_Sync__ERP_order_to_DB_row_2",
+    "node_nature": "TRANSFORMER",
+    "node_type": "TRANSFORMER",
+    "module_path": "node.psense.transformer.transformer",
+    "class_name": "Transformer",
+    "node_config": {
+        "operation": {
+            "operation_name": "ERP_order_to_DB_row",
+            "operation_type": "PASSTHROUGH"
+        }
+    }
+}

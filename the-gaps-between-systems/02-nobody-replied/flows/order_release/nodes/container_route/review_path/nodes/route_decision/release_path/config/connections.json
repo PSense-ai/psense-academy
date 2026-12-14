@@ -1,0 +1,6 @@
+{
+  "connections": [
+    {"connection_name": "d_m", "connection_type": "link", "from_node": "route_decision", "to_node": "mongodb_outbound"},
+    {"connection_name": "m_e", "connection_type": "link", "from_node": "mongodb_outbound", "to_node": "end_marker"}
+  ]
+}

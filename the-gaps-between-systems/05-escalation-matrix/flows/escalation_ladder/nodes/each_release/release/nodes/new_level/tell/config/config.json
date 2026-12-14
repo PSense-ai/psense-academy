@@ -1,0 +1,4 @@
+{
+  "path_name": "tell",
+  "condition": "operation_result.matched_count == `0`"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "b1eb1c49-6c4c-5b41-9bc6-8a5544580c77",
+  "node_name": "the_ticket",
+  "node_nature": "TRANSFORMER",
+  "node_type": "TRANSFORMER",
+  "module_path": "node.psense.transformer.transformer",
+  "class_name": "Transformer",
+  "node_config": {
+    "preserve_strings": true,
+    "operation": {
+      "operation_name": "the_ticket",
+      "operation_type": "TRANSFORM"
+    },
+    "mapping": {
+      "data_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "$",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "$"
+              ]
+            }
+          }
+        ]
+      },
+      "header_mapping": {
+        "_type": "declarative",
+        "mappings": [
+          {
+            "target": "ticket",
+            "compute": {
+              "op": "merge",
+              "args": [
+                "[0]"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "label": "the_ticket"
+}

@@ -1,0 +1,42 @@
+# SLA preset for the order-release demo (layered over the platform defaults).
+# Loaded by the workflow engine from this folder (Workflow API setting slaPresetsDir).
+# The targets below are DEMO values, short enough to watch.
+# In production the release profile would say 48h ("answer by Friday").
+schema_version: 1
+
+profiles:
+  order_release:
+    description: "Big orders waiting for a manager's release."
+    applies_to:
+      priority: [High, Critical]
+      ticket_type: ORDER_RELEASE
+    clocks:
+      - metric: resolution
+        start_event: 'ticket.created'
+        stop_event: 'status.entered:APPROVED'
+        target_duration: 3m          # demo value = 48h in production
+        warning_threshold_pct: 50
+
+  integration_exception:
+    description: "Integration exceptions from order sync (kept from the order-sync-demo preset)."
+    applies_to:
+      priority: [High, Critical]
+      ticket_type: INTEGRATION_EXCEPTION
+    clocks:
+      - metric: resolution
+        start_event: 'ticket.created'
+        stop_event: 'status.entered:COMPLETED'
+        target_duration: 2m          # demo value = 4h in production
+        warning_threshold_pct: 50
+
+  order_review:
+    description: "Orders the rules table sent to a person (credit hold, sales check, no rule fitted)."
+    applies_to:
+      priority: [High, Critical]
+      ticket_type: ORDER_REVIEW
+    clocks:
+      - metric: resolution
+        start_event: 'ticket.created'
+        stop_event: 'ticket.closed'
+        target_duration: 2m          # demo value = 4h in production
+        warning_threshold_pct: 50

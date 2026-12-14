@@ -1,0 +1,17 @@
+# SLA preset for order-sync-demo (layered over the platform defaults).
+# The Workflow API reads this folder: set its slaPresetsDir to <project>/presets/sla.
+# The 2-minute target is a demo value. In production this profile would say 4h. Same file, one value.
+schema_version: 1
+
+profiles:
+  integration_exception:
+    description: "Integration exceptions from order sync — HIGH/CRITICAL must be resolved fast."
+    applies_to:
+      priority: [High, Critical]
+      ticket_type: INTEGRATION_EXCEPTION
+    clocks:
+      - metric: resolution
+        start_event: 'ticket.created'
+        stop_event: 'status.entered:COMPLETED'
+        target_duration: 2m          # demo value = 4h in production
+        warning_threshold_pct: 50

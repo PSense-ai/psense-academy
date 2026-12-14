@@ -1,0 +1,22 @@
+{
+    "node_name": "task_node",
+    "node_nature": "TASK",
+    "node_type": "TASK",
+    "module_path": "workflow.psense.task_node",
+    "class_name": "TaskNode",
+    "node_config": {
+        "ticket_type": "ORDER_RELEASE",
+        "engine_config": {
+            "env": "DEMO",
+            "connection_string": "mongodb://localhost:27017",
+            "db_name": "psense_demo",
+            "collection_name": "tickets"
+        },
+        "operation": {
+            "operation_type": "CREATE_TICKET"
+        },
+        "ticket_config": {
+            "priority": "HIGH"
+        }
+    }
+}

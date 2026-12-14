@@ -1,4 +1,26 @@
-# PSense workflows that run a business
+# PSense Academy
+
+Videos and hands-on material for learning **PSense SCD**, the desktop app where you build, run and check flows.
+Every video has its files here: written guides, flows, test files and set-up steps, so you can do the same on your own computer.
+
+| Series | Lessons | Start with |
+|---|---|---|
+| **Tool tours**: where everything is, and the everyday buttons | 2 | [tool-tours](tool-tours/README.md) |
+| **Ten everyday workflows**: business workflows built from nodes | 10 | [workflows](workflows/README.md) and the table below |
+| **The gaps between systems**: what happens when an order fails, an approval waits, a process moves from Boomi | 7 | [the-gaps-between-systems](the-gaps-between-systems/README.md) |
+
+New to PSense SCD? Watch the two tool tours first, then pick a workflow.
+
+## Tool tours
+
+Two short videos, recorded on **PSense SCD 1.2.90**, for your first hour with the app. Each has a written guide with marked screenshots (a page here, plus PDF and Word).
+
+| # | Video | Length | Guide |
+|---|---|---|---|
+| 1 | Find your way around PSense SCD | 4:44 | [tool-tours/01-find-your-way-around](tool-tours/01-find-your-way-around/README.md) |
+| 2 | The everyday buttons: create, run, watch, stop | 3:40 | [tool-tours/02-the-everyday-buttons](tool-tours/02-the-everyday-buttons/README.md) |
+
+## Ten everyday workflows
 
 Ten everyday business workflows, built in **PSense SCD 1.2.84** from nodes: no code in 1 to 4, and a few short scripts in 5 to 10. Each one has a video on YouTube, and this repo has everything the video uses:
 - the flow files
@@ -19,15 +41,20 @@ Ten everyday business workflows, built in **PSense SCD 1.2.84** from nodes: no c
 | 9 | [Meeting to tasks](workflows/09-meeting-to-tasks/README.md) | a local model finds the action items in a meeting, written or recorded, and raises one ticket per item | link added after upload |
 | 10 | [Database backup](workflows/10-database-backup/README.md) | every night, MongoDB goes into one gzip file that is read back and checked; a second copy, and copies older than 30 days removed | link added after upload |
 
-## Start here
+### Start here
 
 1. [Set up once](workflows/setup/README.md). You need PSense SCD 1.2.84, MongoDB, and Ollama for the AI workflows (2, 4, 6, 7 and 9).
 2. Pick a workflow, and follow its README: copy the flows, launch, run `run_tests.py`, and compare with "What you should see".
 3. Read the [notes](workflows/notes/README.md) to understand the building blocks, or when something does not work.
 
+## The gaps between systems
+
+Seven videos, made on **PSense SCD 1.2.90**: what happens between systems when an order fails, an approval waits, a receipt doesn't add up, a Boomi process moves over, an escalation needs the next person, a rule decides, and a deadline changes. Every flow, preset and test file is in [the-gaps-between-systems](the-gaps-between-systems/README.md), with its own set-up.
+
 ## Layout
 
 ```text
+tool-tours/               the two tool tours: a guide page, PDF and Word for each
 workflows/
   setup/                  how to set up PSense, MongoDB and Ollama once; the project config and .env example
   01-orders-and-stock/    README.md · flows/ · test-files/ · run_tests.py
@@ -41,9 +68,10 @@ workflows/
   09-meeting-to-tasks/    README.md · flows/ · test-files/ · run_tests.py
   10-database-backup/     README.md · flows/ · test-files/ · run_tests.py
   notes/                  how the building blocks work, and troubleshooting
+the-gaps-between-systems/ the seven "gaps between systems" episodes, with their own setup/
 ```
 
-Every workflow README has the same parts:
+Every workflow README (in `workflows/`) has the same parts:
 1. what it does
 2. what you need
 3. what is in the folder
@@ -56,6 +84,6 @@ Every workflow README has the same parts:
 ## Good to know
 
 - **Everything runs on your own computer.** No cloud account is needed: only the optional Slack and LinkedIn steps send anything out. The AI models run locally, so receipts, articles, emails and meetings never leave your machine.
-- **All data is made up**: the shop, its customers, the receipts, the article, the leads, the support emails, the milestones and the meetings.
+- **All data is made up**: the tours' example project, the shop, its customers, the receipts, the article, the leads, the support emails, the milestones and the meetings.
 - **The `_v2` in flow names** (for example `order_fulfilment_v2`) is only the version in our project. It matches what you see in the videos.
 - **Questions or problems:** open an issue in this repo. Say which workflow, what you sent, and what came back.

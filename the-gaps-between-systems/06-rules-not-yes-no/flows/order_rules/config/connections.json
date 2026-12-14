@@ -1,0 +1,52 @@
+{
+  "connections": [
+    {
+      "from_node": "start_marker",
+      "to_node": "order_in",
+      "connection_name": "start_marker_to_order_in",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "order_in",
+      "to_node": "keep_order",
+      "connection_name": "order_in_to_keep_order",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "keep_order",
+      "to_node": "log_receipt",
+      "connection_name": "keep_order_to_log_receipt",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "log_receipt",
+      "to_node": "read_receipt",
+      "connection_name": "log_receipt_to_read_receipt",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "read_receipt",
+      "to_node": "facts",
+      "connection_name": "read_receipt_to_facts",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "facts",
+      "to_node": "rule_table",
+      "connection_name": "facts_to_rule_table",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "rule_table",
+      "to_node": "route",
+      "connection_name": "rule_table_to_route",
+      "connection_type": "link"
+    },
+    {
+      "from_node": "route",
+      "to_node": "end_marker",
+      "connection_name": "route_to_end_marker",
+      "connection_type": "link"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "flow_name": "order_sync",
+  "flow_description": "Order sync: HTTP in -> Mongo out; on failure: retry, DLQ, human task, email",
+  "flow_type": "INTEGRATION",
+  "flow_nature": "MAIN_FLOW"
+}

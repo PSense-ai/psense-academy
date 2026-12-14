@@ -1,0 +1,14 @@
+{
+  "node_name": "http_listener",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "LISTENER",
+  "module_path": "node.psense.http.http_listener",
+  "class_name": "HTTPListener",
+  "node_config": {
+    "config_ref": "http_listener_config",
+    "operation": {
+      "operation_name": "order_release",
+      "operation_type": "POST"
+    }
+  }
+}

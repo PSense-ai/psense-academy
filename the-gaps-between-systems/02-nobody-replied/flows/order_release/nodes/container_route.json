@@ -1,0 +1,28 @@
+{
+  "node_name": "container_route",
+  "node_nature": "CONTAINER",
+  "node_type": "FOR_EACH",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "records_per_batch": 1,
+    "operation": {
+      "paths": [
+        {"path_name": "auto_path", "condition": "domain_payload.amount < `50000`"},
+        {"path_name": "review_path", "condition": "domain_payload.amount >= `50000`"}
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    },
+    "selection": {
+      "mode": "if_else",
+      "default_path": "review_path"
+    }
+  }
+}

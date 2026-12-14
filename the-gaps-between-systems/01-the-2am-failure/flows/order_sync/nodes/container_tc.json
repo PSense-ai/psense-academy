@@ -1,0 +1,31 @@
+{
+  "node_name": "container_tc",
+  "node_nature": "CONTAINER",
+  "node_type": "TRY_CATCH",
+  "module_path": "integ.psense.container.container",
+  "class_name": "ContainerNode",
+  "node_config": {
+    "records_per_batch": 1,
+    "operation": {
+      "paths": [
+        {
+          "path_name": "try",
+          "condition": "`true`"
+        },
+        {
+          "path_name": "catch",
+          "condition": "`true`"
+        }
+      ],
+      "return_type": {
+        "node_name": "result_node",
+        "node_nature": "RESULT",
+        "node_type": "RESULT",
+        "module_path": "integ.psense.container.result",
+        "class_name": "ResultNode",
+        "node_config": {}
+      }
+    },
+    "on_error_continue": false
+  }
+}

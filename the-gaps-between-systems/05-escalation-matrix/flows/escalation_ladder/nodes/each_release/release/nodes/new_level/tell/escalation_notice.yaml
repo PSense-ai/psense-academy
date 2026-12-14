@@ -1,0 +1,13 @@
+email_template:
+  subject: "${subject}"
+  body: |
+    <p>Hello,</p>
+    <p>${message}</p>
+    <ul>
+      <li><b>Ticket:</b> ${ticket_name}</li>
+      <li><b>Escalation level:</b> ${level} · ${level_label}</li>
+      <li><b>Waiting since:</b> ${start_time} UTC</li>
+      <li><b>Matrix:</b> ${chain}</li>
+    </ul>
+    <p>Open it in PSense SCD ▸ Tools ▸ Workflow.</p>
+    <p>— the escalation ladder (order-release-demo)</p>

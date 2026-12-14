@@ -1,0 +1,36 @@
+{
+  "node_name": "mongodb_outbound",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "host": "localhost",
+      "port": 27118,
+      "database": "demo_orders",
+      "collection": "orders",
+      "connection_string": "mongodb://localhost:27118/?serverSelectionTimeoutMS=2000",
+      "auto_timestamp": "true",
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1.0,
+        "max_delay": 8.0,
+        "backoff_strategy": "exponential"
+      },
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60,
+        "half_open_requests": 3
+      }
+    },
+    "operation": {
+      "operation_type": "INSERT_MANY",
+      "data": {
+        "document": {}
+      }
+    }
+  }
+}

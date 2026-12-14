@@ -1,0 +1,16 @@
+{
+  "user_id": "guest:demo.requester",
+  "registered_process_id": "order-release-demo",
+  "ticket_name": "Approve release · ORD-2001 · Rainier Tooling Co. · USD 240,000",
+  "ticket_type": "ORDER_RELEASE",
+  "assigned_to": "guest:demo.manager",
+  "priority": "HIGH",
+  "domain_payload": {
+    "order_id": "ORD-2001",
+    "customer": "Rainier Tooling Co.",
+    "amount": 240000,
+    "currency": "USD",
+    "source": "ERP-onprem",
+    "target": "orders-db"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "e3adebd5-3448-50ba-a71b-7aa4af3bbbb8",
+  "node_name": "read_notice",
+  "node_nature": "DATA_PROTOCOL",
+  "node_type": "OUTBOUND",
+  "module_path": "node.psense.db.mongodb.db_outbound",
+  "class_name": "MongoDBOutbound",
+  "node_config": {
+    "optional_properties": {
+      "connection_string": "${MONGO_URI:mongodb://localhost:27017/}",
+      "auth_source": "admin",
+      "database": "psense_demo",
+      "auto_timestamp": true,
+      "upsert_default": false,
+      "return_inserted_documents": true,
+      "return_updated_document": false,
+      "batch_size": 1000,
+      "ordered_bulk": false,
+      "write_concern": {
+        "w": 1
+      },
+      "read_preference": "primary",
+      "max_pool_size": 100,
+      "retry_writes": true,
+      "circuit_breaker": {
+        "enabled": true,
+        "failure_threshold": 5,
+        "recovery_timeout": 60
+      },
+      "retry_policy": {
+        "enabled": true,
+        "max_attempts": 3,
+        "initial_delay": 1,
+        "max_delay": 30,
+        "backoff_strategy": "exponential"
+      },
+      "collection": "escalation_notices"
+    },
+    "operation": {
+      "operation_type": "FIND_ONE",
+      "operation_name": "read_notice",
+      "data": {
+        "filter": {
+          "_id": "${input.operation_result.upserted_id}"
+        }
+      }
+    }
+  },
+  "label": "read_notice"
+}

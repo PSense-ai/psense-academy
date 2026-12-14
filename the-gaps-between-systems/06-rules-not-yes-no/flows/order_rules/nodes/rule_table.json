@@ -1,0 +1,16 @@
+{
+  "id": "bc4bb502-4ac9-5931-a954-5560dd65438a",
+  "node_name": "rule_table",
+  "node_nature": "UTILITY",
+  "node_type": "DECISION",
+  "module_path": "node.psense.decision.decision_node",
+  "class_name": "DecisionNode",
+  "node_config": {
+    "rule_engine": "dmn",
+    "rule_file": "resources/rule_table/rules/order_rules.dmn",
+    "output_shape": "enrich",
+    "domain_mode": "generic",
+    "note": "The decision table order_rules.dmn picks the route. If it cannot decide, the answer is escalate, with the reason, and a person decides."
+  },
+  "label": "rule_table"
+}

@@ -1,0 +1,6 @@
+{
+    "flow_name": "Order_Sync",
+    "flow_description": "Imported flow (workflow).",
+    "flow_type": "WORKFLOW",
+    "flow_nature": "MAIN_FLOW"
+}

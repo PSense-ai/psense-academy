@@ -1,0 +1,16 @@
+{
+  "id": "383c4cc4-ffda-59a2-9c75-036476588509",
+  "node_name": "order_in",
+  "node_nature": "COMMUNICATION_PROTOCOL",
+  "node_type": "LISTENER",
+  "module_path": "node.psense.http.http_listener",
+  "class_name": "HTTPListener",
+  "node_config": {
+    "config_ref": "http_listener_config",
+    "operation": {
+      "operation_name": "order_rules",
+      "operation_type": "POST"
+    }
+  },
+  "label": "order_in"
+}
