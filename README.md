@@ -6,7 +6,7 @@ Every video has its files here: written guides, flows, test files and set-up ste
 | Series | Lessons | Start with |
 |---|---|---|
 | **Tool tours**: where everything is, and the everyday buttons | 2 | [tool-tours](tool-tours/README.md) |
-| **Your first flow**: one flow built by hand, then with the assistant | 1 of 2 | [your-first-flow](your-first-flow/README.md) |
+| **Your first flow**: one flow built by hand, then with the assistant | 2 | [your-first-flow](your-first-flow/README.md) |
 | **Ten everyday workflows**: business workflows built from nodes | 10 | [workflows](workflows/README.md) and the table below |
 | **The gaps between systems**: what happens when an order fails, an approval waits, a process moves from Boomi | 7 | [the-gaps-between-systems](the-gaps-between-systems/README.md) |
 
@@ -23,12 +23,12 @@ Two short videos, recorded on **PSense SCD 1.2.90**, for your first hour with th
 
 ## Your first flow
 
-One small flow, built by hand on **PSense SCD 1.2.90**: a website sends a new customer, the Transformer maps its fields, and MongoDB saves it. It ends with **Try it**: seven more small flows that use the same MongoDB node to read, change, delete, find, count, insert many and upsert.
+One small flow, built by hand and then with the assistant on **PSense SCD 1.2.90**: a website sends a new customer, the Transformer maps its fields, and MongoDB saves it. It ends with **Try it**: seven more small flows that use the same MongoDB node to read, change, delete, find, count, insert many and upsert.
 
 | # | Video | Length | Folder |
 |---|---|---|---|
-| 1 | Build it by hand: save a customer in MongoDB | 6:16 | [your-first-flow/01-build-it-by-hand](your-first-flow/01-build-it-by-hand/README.md) |
-| 2 | Build it with the assistant | coming next | |
+| 1 | Build it by hand: save a customer in MongoDB | 6:17 | [your-first-flow/01-build-it-by-hand](your-first-flow/01-build-it-by-hand/README.md) |
+| 2 | Build it with the assistant: the same flow, from a request in plain words | 3:54 | [your-first-flow/02-build-it-with-the-assistant](your-first-flow/02-build-it-with-the-assistant/README.md) |
 
 ## Ten everyday workflows
 

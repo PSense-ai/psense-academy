@@ -1,0 +1,266 @@
+{
+    "process_name": "customers-ai",
+    "process_id": "172d8eaa-d2dc-4fb6-9b3f-df115e67e628",
+    "global_config": {
+        "bus_config": {
+            "execution_mode": "IN_MEMORY"
+        },
+        "mongodb": {
+            "connection_string": "${MONGO_URI:mongodb://localhost:27017}",
+            "database": "${MONGO_DB:appdb}"
+        },
+        "http_listener_config": {
+            "http_port": 8088
+        },
+        "process_api_config": {
+            "port": 8082
+        },
+        "engine_config": {
+            "pools": {
+                "primary_mongo": {
+                    "engine": "mongo",
+                    "url": "${env:MONGO_URL:mongodb://localhost:27017}",
+                    "db_name": "academy"
+                }
+            }
+        },
+        "ml_inspector": {
+            "enabled": true,
+            "governance_enabled": true,
+            "monitoring_enabled": true,
+            "streaming_endpoints": true,
+            "compliance_tracking": true
+        },
+        "model_visualizer_integration": {
+            "enabled": true,
+            "base_url": "http://localhost:8000",
+            "api_key": null,
+            "auto_bridge": true,
+            "bridge_timeout": 30
+        },
+        "api_registration": {
+            "enabled": true,
+            "mcp_server_url": "http://localhost:9000",
+            "api_key": null,
+            "auto_register": false,
+            "manual_control": true,
+            "registration_delay": 5,
+            "retry_attempts": 3,
+            "retry_delay": 5,
+            "timeout": 120,
+            "business_unit": "global",
+            "department": "it",
+            "organization": "demo",
+            "environment": "dev"
+        }
+    },
+    "bus_config": {
+        "execution_mode": "IN_MEMORY",
+        "event_bus_type": "IN_MEMORY",
+        "protocol": {
+            "protocol": "WEBSOCKET",
+            "host": "localhost",
+            "port": 8889
+        },
+        "host": "localhost",
+        "port": "8889",
+        "redis": {
+            "host": "localhost",
+            "port": 6379
+        }
+    },
+    "flows": [
+        {
+            "flow_name": "map_the_fields_of",
+            "flow_description": "",
+            "flow_type": "INTEGRATION",
+            "flow_nature": "MAIN_FLOW",
+            "nodes": [
+                {
+                    "node_name": "start_marker",
+                    "node_nature": "MARKER",
+                    "node_type": "MARKER",
+                    "module_path": "sdk.psense.node.marker",
+                    "class_name": "Marker",
+                    "node_config": {},
+                    "id": "node_1797320736982_lix54dzgr"
+                },
+                {
+                    "node_name": "end_marker",
+                    "node_nature": "MARKER",
+                    "node_type": "MARKER",
+                    "module_path": "sdk.psense.node.marker",
+                    "class_name": "Marker",
+                    "node_config": {},
+                    "id": "node_1797320736982_zg91oazfx"
+                },
+                {
+                    "node_name": "http_listener",
+                    "node_nature": "COMMUNICATION_PROTOCOL",
+                    "node_type": "LISTENER",
+                    "module_path": "node.psense.http.http_listener",
+                    "class_name": "HTTPListener",
+                    "node_config": {
+                        "optional_properties": {
+                            "http_port": 8088,
+                            "schema_validation_enabled": false,
+                            "rate_limiting": {
+                                "enabled": true,
+                                "requests_per_second": 100,
+                                "requests_per_minute": 6000,
+                                "burst_size": 50
+                            },
+                            "circuit_breaker": {
+                                "enabled": true,
+                                "failure_threshold": 5,
+                                "recovery_timeout": 60
+                            }
+                        },
+                        "operation": {
+                            "operation_name": "map_the_fields_of",
+                            "operation_type": "POST"
+                        },
+                        "config_ref": "http_listener_config",
+                        "schema_path": "resources/http_listener/schemas/request.schema.json",
+                        "_schema_inline": {
+                            "$schema": "http://json-schema.org/draft-07/schema#",
+                            "title": "RequestSchema",
+                            "type": "object",
+                            "properties": {}
+                        }
+                    },
+                    "id": "node_1797320736982_dn5bwh80r"
+                },
+                {
+                    "node_name": "map_the_fields_of",
+                    "class_name": "Transformer",
+                    "node_config": {
+                        "operation": {
+                            "operation_name": "map_the_fields_of"
+                        },
+                        "optional_properties": {}
+                    },
+                    "module_path": "node.psense.transformer.transformer",
+                    "node_nature": "TRANSFORMER",
+                    "node_type": "TRANSFORMER",
+                    "_prefilled_from_project": [
+                        "operation_name"
+                    ],
+                    "id": "node_1797320736982_p4gnzumco"
+                },
+                {
+                    "node_name": "insert_the_customer_into",
+                    "class_name": "MongoDBOutbound",
+                    "node_config": {
+                        "operation": {
+                            "operation_type": "INSERT_ONE",
+                            "operation_name": "insert_the_customer_into"
+                        },
+                        "optional_properties": {
+                            "collection": "customers",
+                            "collection_name": "customers",
+                            "database": "academy",
+                            "pool_ref": "primary_mongo",
+                            "retry_policy": {
+                                "enabled": true,
+                                "max_attempts": 3,
+                                "initial_delay": 1,
+                                "max_delay": 30,
+                                "backoff_strategy": "exponential"
+                            },
+                            "circuit_breaker": {
+                                "enabled": true,
+                                "failure_threshold": 5,
+                                "recovery_timeout": 60
+                            },
+                            "startup_probe": {
+                                "enabled": true,
+                                "timeout_seconds": 5,
+                                "required": true
+                            },
+                            "host": "localhost",
+                            "auth_source": "admin",
+                            "auto_timestamp": true,
+                            "upsert_default": false,
+                            "return_inserted_documents": true,
+                            "return_updated_document": false,
+                            "batch_size": 1000,
+                            "ordered_bulk": false,
+                            "read_preference": "primary",
+                            "max_pool_size": 100,
+                            "retry_writes": true
+                        },
+                        "host": "localhost",
+                        "database": "academy"
+                    },
+                    "_stated": [
+                        "database"
+                    ],
+                    "module_path": "node.psense.db.mongodb.db_outbound",
+                    "node_nature": "DATA_PROTOCOL",
+                    "node_type": "OUTBOUND",
+                    "id": "node_1797320736982_6zzog91b8"
+                }
+            ],
+            "connections": [
+                {
+                    "from_node": "start_marker",
+                    "to_node": "http_listener",
+                    "connection_name": "start_marker_to_http_listener",
+                    "connection_type": "link"
+                },
+                {
+                    "from_node": "http_listener",
+                    "to_node": "map_the_fields_of",
+                    "connection_name": "http_listener_to_map_the_fields_of",
+                    "connection_type": "link"
+                },
+                {
+                    "from_node": "map_the_fields_of",
+                    "to_node": "insert_the_customer_into",
+                    "connection_name": "map_the_fields_of_to_insert_the_customer_into",
+                    "connection_type": "link"
+                },
+                {
+                    "from_node": "insert_the_customer_into",
+                    "to_node": "end_marker",
+                    "connection_name": "insert_the_customer_into_to_end_marker",
+                    "connection_type": "link"
+                }
+            ]
+        }
+    ],
+    "project_type": "integration",
+    "compliance": {
+        "enabled": true,
+        "debug_mode": false,
+        "level": "GDPR",
+        "data_types": {
+            "personal": {
+                "level": "STRICT",
+                "pii_handling": "anonymize",
+                "retention_days": 30
+            },
+            "financial": {
+                "level": "PCI_DSS",
+                "pii_handling": "encrypt",
+                "retention_days": 7
+            },
+            "academic": {
+                "level": "FERPA",
+                "pii_handling": "mask",
+                "retention_days": 90
+            }
+        },
+        "results_handling": "compliance_aware",
+        "user_visibility": "clean",
+        "audit_enabled": true,
+        "fallback_strategy": "continue_with_warning",
+        "anomaly_logging": {
+            "enabled": true,
+            "separate_logs": true,
+            "structured_format": true,
+            "human_readable": true
+        }
+    }
+}

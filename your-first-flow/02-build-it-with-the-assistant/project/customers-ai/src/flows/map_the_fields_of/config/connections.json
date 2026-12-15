@@ -1,0 +1,28 @@
+{
+    "connections": [
+        {
+            "from_node": "start_marker",
+            "to_node": "http_listener",
+            "connection_name": "start_marker_to_http_listener",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "http_listener",
+            "to_node": "map_the_fields_of",
+            "connection_name": "http_listener_to_map_the_fields_of",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "map_the_fields_of",
+            "to_node": "insert_the_customer_into",
+            "connection_name": "map_the_fields_of_to_insert_the_customer_into",
+            "connection_type": "link"
+        },
+        {
+            "from_node": "insert_the_customer_into",
+            "to_node": "end_marker",
+            "connection_name": "insert_the_customer_into_to_end_marker",
+            "connection_type": "link"
+        }
+    ]
+}

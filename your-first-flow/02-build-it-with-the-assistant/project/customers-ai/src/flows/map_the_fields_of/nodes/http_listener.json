@@ -1,0 +1,25 @@
+{
+    "id": "node_1797320736982_dn5bwh80r",
+    "node_name": "http_listener",
+    "node_nature": "COMMUNICATION_PROTOCOL",
+    "node_type": "LISTENER",
+    "module_path": "node.psense.http.http_listener",
+    "class_name": "HTTPListener",
+    "node_config": {
+        "optional_properties": {
+            "port": 8000,
+            "listener_port": 8000,
+            "hitl_response": "accepted",
+            "response_timeout_seconds": 300,
+            "ssl_enabled": false,
+            "delivery_guarantee": "best_effort",
+            "auth_enabled": false
+        },
+        "operation": {
+            "operation_name": "customers",
+            "operation_type": "POST"
+        }
+    },
+    "label": "http_listener",
+    "hasError": false
+}

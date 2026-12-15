@@ -1,0 +1,38 @@
+{
+    "id": "node_1797320736982_p4gnzumco",
+    "node_name": "map_the_fields_of",
+    "class_name": "Transformer",
+    "node_config": {
+        "operation": {
+            "operation_name": "map_the_fields_of"
+        },
+        "optional_properties": {
+            "mapping_path": "resources/map_the_fields_of/mappings/mapping.json"
+        },
+        "mapping": {
+            "customer_id": "id",
+            "name": "full_name",
+            "city": "city",
+            "plan": "plan"
+        },
+        "mapping_path": "resources/map_the_fields_of/mappings/mapping.json"
+    },
+    "module_path": "node.psense.transformer.transformer",
+    "node_nature": "TRANSFORMER",
+    "node_type": "TRANSFORMER",
+    "_prefilled_from_project": [
+        "operation_name"
+    ],
+    "label": "map_the_fields_of",
+    "mappingScript": {
+        "customer_id": "id",
+        "name": "full_name",
+        "city": "city",
+        "plan": "plan"
+    },
+    "sourceSchema": [],
+    "targetSchema": [],
+    "mappings": [],
+    "sourceFormat": "unknown",
+    "targetFormat": "unknown"
+}
