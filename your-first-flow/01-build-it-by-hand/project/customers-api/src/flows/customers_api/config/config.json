@@ -1,0 +1,6 @@
+{
+    "flow_name": "customers_api",
+    "flow_description": "Save new customers in MongoDB",
+    "flow_type": "INTEGRATION",
+    "flow_nature": "MAIN_FLOW"
+}

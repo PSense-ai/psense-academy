@@ -6,10 +6,11 @@ Every video has its files here: written guides, flows, test files and set-up ste
 | Series | Lessons | Start with |
 |---|---|---|
 | **Tool tours**: where everything is, and the everyday buttons | 2 | [tool-tours](tool-tours/README.md) |
+| **Your first flow**: one flow built by hand, then with the assistant | 1 of 2 | [your-first-flow](your-first-flow/README.md) |
 | **Ten everyday workflows**: business workflows built from nodes | 10 | [workflows](workflows/README.md) and the table below |
 | **The gaps between systems**: what happens when an order fails, an approval waits, a process moves from Boomi | 7 | [the-gaps-between-systems](the-gaps-between-systems/README.md) |
 
-New to PSense SCD? Watch the two tool tours first, then pick a workflow.
+New to PSense SCD? Watch the two tool tours first, then build your first flow, then pick a workflow.
 
 ## Tool tours
 
@@ -19,6 +20,15 @@ Two short videos, recorded on **PSense SCD 1.2.90**, for your first hour with th
 |---|---|---|---|
 | 1 | Find your way around PSense SCD | 4:44 | [tool-tours/01-find-your-way-around](tool-tours/01-find-your-way-around/README.md) |
 | 2 | The everyday buttons: create, run, watch, stop | 3:40 | [tool-tours/02-the-everyday-buttons](tool-tours/02-the-everyday-buttons/README.md) |
+
+## Your first flow
+
+One small flow, built by hand on **PSense SCD 1.2.90**: a website sends a new customer, the Transformer maps its fields, and MongoDB saves it. It ends with **Try it**: seven more small flows that use the same MongoDB node to read, change, delete, find, count, insert many and upsert.
+
+| # | Video | Length | Folder |
+|---|---|---|---|
+| 1 | Build it by hand: save a customer in MongoDB | 6:16 | [your-first-flow/01-build-it-by-hand](your-first-flow/01-build-it-by-hand/README.md) |
+| 2 | Build it with the assistant | coming next | |
 
 ## Ten everyday workflows
 
@@ -55,6 +65,7 @@ Seven videos, made on **PSense SCD 1.2.90**: what happens between systems when a
 
 ```text
 tool-tours/               the two tool tours: a guide page, PDF and Word for each
+your-first-flow/          your first flow: the finished project, test files, Try-it list, guide (PDF and Word)
 workflows/
   setup/                  how to set up PSense, MongoDB and Ollama once; the project config and .env example
   01-orders-and-stock/    README.md · flows/ · test-files/ · run_tests.py

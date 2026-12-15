@@ -1,0 +1,125 @@
+{
+    "id": "node_91359acd-ea5c-4a0c-8ea5-8bca7a76d408",
+    "node_name": "Transformer",
+    "node_nature": "TRANSFORMER",
+    "node_format": "custom",
+    "module_path": "node.psense.transformer.transformer",
+    "class_name": "Transformer",
+    "node_type": "TRANSFORMER",
+    "install": {
+        "library": "psense-transformer",
+        "version": "0.1",
+        "status": "active"
+    },
+    "node_config": {
+        "operation": {
+            "operation_params": {
+                "headers": {
+                    "source_mime": "application/json",
+                    "target_mime": "application/json"
+                }
+            }
+        },
+        "language": "python",
+        "entrypoint": "auto",
+        "execution_timeout_seconds": 30,
+        "isolation": "in_process",
+        "allow_network": false,
+        "script_source": "",
+        "script_target": "",
+        "script_content": "",
+        "mapping": {
+            "customer_id": "id",
+            "name": "full_name",
+            "city": "city",
+            "plan": "plan"
+        },
+        "sourceSchema": "",
+        "targetSchema": "",
+        "mappings": "",
+        "optional_properties": {
+            "mapping_path": "resources/Transformer/mappings/mapping.json"
+        },
+        "mapping_path": "resources/Transformer/mappings/mapping.json"
+    },
+    "image": "/api/v1/docs/images/transformer.svg",
+    "description": "Shape-mapping transformation node. Runs a user-supplied Python or JavaScript script (script_path / script_content) and/or a JSON mapping to map input → output: a file (mapping_path) or the same JSON inline (mapping: an object, a list of declarative entries, or JSON text; mapping_path wins when both are set). Declarative entries can compute values, e.g. op 'merge' shallow-merges PARALLEL_GATE lane payloads into one record without a script. language is 'python' (default) or 'javascript'. isolation picks where the script runs: 'in_process' (default for Python: exec inside the runtime) or 'host' (a separate supervised function-host process — the Python host, or the Node host for JavaScript — with a killable timeout, a scrubbed environment and no network unless allow_network is true; failures are coded L2A_BF_TIMEOUT / L2A_BF_FN_RAISED). JavaScript always runs with isolation 'host' (script_path .js/.mjs/.cjs); generated scripts should set isolation 'host'. The script runs as a module with input = {proto_data, proto_header} and output = {body}; entrypoint picks how its result is read — 'module' (the script assigns output['body']), 'transform' (the runtime calls transform(input['proto_data']) and the return value becomes the body), or 'auto' (default: module when the script set an output, else transform() when defined). execution_timeout_seconds (default 30) bounds the script; timeout_seconds is accepted as an alias. For shape-mapping only; do not embed HTTP/DB/decision logic — use Business Function for business logic.",
+    "node_vendor": "GENERIC",
+    "nodeFormat": "custom",
+    "modulePath": "node.psense.transformer.transformer",
+    "label": "Transformer",
+    "mappingScript": {
+        "customer_id": "id",
+        "name": "full_name",
+        "city": "city",
+        "plan": "plan"
+    },
+    "sourceSchema": [
+        {
+            "name": "id",
+            "type": "string"
+        },
+        {
+            "name": "full_name",
+            "type": "string"
+        },
+        {
+            "name": "city",
+            "type": "string"
+        },
+        {
+            "name": "plan",
+            "type": "string"
+        }
+    ],
+    "targetSchema": [
+        {
+            "name": "customer_id",
+            "type": "string"
+        },
+        {
+            "name": "name",
+            "type": "string"
+        },
+        {
+            "name": "city",
+            "type": "string"
+        },
+        {
+            "name": "plan",
+            "type": "string"
+        }
+    ],
+    "mappings": [
+        {
+            "id": "id->customer_id",
+            "sourceFieldPath": "id",
+            "targetFieldPath": "customer_id",
+            "expression": "Direct mapping",
+            "status": "valid"
+        },
+        {
+            "id": "full_name->name",
+            "sourceFieldPath": "full_name",
+            "targetFieldPath": "name",
+            "expression": "Direct mapping",
+            "status": "valid"
+        },
+        {
+            "id": "city->city",
+            "sourceFieldPath": "city",
+            "targetFieldPath": "city",
+            "expression": "Direct mapping",
+            "status": "valid"
+        },
+        {
+            "id": "plan->plan",
+            "sourceFieldPath": "plan",
+            "targetFieldPath": "plan",
+            "expression": "Direct mapping",
+            "status": "valid"
+        }
+    ],
+    "sourceFormat": "unknown",
+    "targetFormat": "unknown"
+}

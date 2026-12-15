@@ -1,0 +1,6 @@
+{
+  "customer_id": "id",
+  "name": "full_name",
+  "city": "city",
+  "plan": "plan"
+}

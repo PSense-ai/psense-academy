@@ -1,0 +1,6 @@
+.psense/
+node_modules/
+__pycache__/
+*.pyc
+_secrets/
+.env
